@@ -395,6 +395,87 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: Tick by Tick",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Both start at $2,000. A tick means that it’s on both pages. Look at what’s left."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "On both",
+       "text": "Deposit $600 ✓ · Check 101, −$250 ✓"
+      },
+      {
+       "title": "Bank only",
+       "text": "Fee −$15 · Interest +$2"
+      },
+      {
+       "title": "Books only",
+       "text": "Check 102, −$300 · Deposit on the 30th, +$180"
+      },
+      {
+       "title": "Not the same",
+       "text": "Paper & Twine: bank −$62, books −$26"
+      },
+      {
+       "title": "The bank’s side",
+       "text": "$2,275 − $300 + $180 = $2,155"
+      },
+      {
+       "title": "The books’ side",
+       "text": "$2,204 − $15 + $2 − $36 = $2,155"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "$2,155 and $2,155. The difference is zero, and you can explain every line."
+    }
+   ],
+   "notes": "Let's do a whole one. It's a small account, and both pages start at two thousand. Two lines are on both, so they get a tick. Now, what's left? The bank's got a fee, and some interest, and you haven't. You've got a check and a deposit, and the bank hasn't. And there's one that's on both pages, but it isn't the same. The bank says sixty-two, and you typed twenty-six. So do the bank's side first. It ends at two thousand, two hundred and seventy-five. Take off the check, and add the deposit. Two thousand, one hundred and fifty-five. Now your side. You've got two thousand, two hundred and four. Take off the fee. Add the interest. And take off another thirty-six, because the payment was bigger than you'd typed. Two thousand, one hundred and fifty-five. They're the same. And what matters is that you can explain every single line.",
+   "check": {
+    "q": "After matching, the bank shows a $9 fee that isn't in the books. Which side do you change?",
+    "options": [
+     "The books",
+     "The bank's",
+     "Neither. It's only late"
+    ],
+    "answer": 0,
+    "why": "It really happened, and the books don't have it yet."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Template: The Reconciliation Sheet",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Account: [name, last 4 digits]. Month: [May]. Done by: [you], on [date]",
+      "A. The bank’s closing balance: $____",
+      "B. Take off checks that haven’t cleared (date, number, who, amount): − $____",
+      "C. Add deposits that aren’t there yet (date, amount): + $____",
+      "D. Adjusted bank balance (A − B + C): $____",
+      "E. What the books say: $____",
+      "F. What I added or fixed in the books (each one, and why): $____",
+      "G. The books now (E + F): $____",
+      "H. Difference (D − G): $0.00"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Save it with the statement: “2026-05 Checking reconciled”."
+    }
+   ],
+   "notes": "And here's the page to copy. Your software makes one like it, but you should be able to do it by hand, because that's how you find out what's wrong. At the top, which account, which month, and who did it. A is what the bank says. B is the checks that haven't cleared, one by one. C's the deposits that aren't there yet. D is the bank's number, after that. Then E is what your books say. F is everything that you added or fixed, and you say why. And G's the books now. And H is D, take away G, and it's got to be zero. And then save it, with the statement, and start the name with the year and the month, so that they line up in the folder. In two years' time, somebody'll ask about May, and you'll find it in ten seconds."
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: The Math",
    "blocks": [
     {
@@ -528,7 +609,7 @@
      "text": "Record the full sale and the fee. Not just what arrived."
     }
    ],
-   "notes": "Do the same for each credit card and each payment app. With apps like Stripe or Square there's one trap. A customer pays one hundred dollars, and ninety-seven arrives. Don't record ninety-seven of sales. Record one hundred of sales and three dollars of fees. If you don't, income is too low, and the fees are invisible.",
+   "notes": "Do the same for each credit card and each payment app. With apps like Stripe or Square there's one trap. A customer pays one hundred dollars, and ninety-six eighty arrives. Don't record ninety-six eighty of sales. Record one hundred dollars of sales, and three dollars, twenty of fees. If you don't, income is too low, and the fees are invisible.",
    "check": {
     "q": "A customer pays $200 by card and $193.90 arrives. What are the sales?",
     "options": [
@@ -540,6 +621,105 @@
     "why": "The sale is the full price. The $6.10 is a fee, recorded on its own line."
    },
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: The Payout That Doesn’t Match",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Square sends one deposit: $1,143.60. There’s no sale for $1,143.60 anywhere."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Sales, $1,143.60.” It matches the bank, and three things are hidden"
+      },
+      {
+       "title": "Open the payout report",
+       "text": "Sales $1,240.00. Refunds $60.00. Fees $36.40"
+      },
+      {
+       "title": "Good",
+       "text": "Sales +$1,240.00 · Refunds −$60.00 · Fees −$36.40"
+      },
+      {
+       "title": "Check",
+       "text": "$1,240.00 − $60.00 − $36.40 = $1,143.60"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "One deposit can hold 30 sales, and two days",
+      "Sales on the last night arrive next month. That’s a deposit in transit"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never add up the sales by hand. The app has a report called “Payouts” or “Transfers”."
+    }
+   ],
+   "notes": "Now the harder one, and you'll meet it every week. There's a deposit from Square, and it's one thousand, one hundred and forty-three dollars, sixty. And you look for a sale of that size, and there isn't one. And it's so easy to type, sales, one thousand one hundred and forty-three sixty. It'd match the bank! And it'd be wrong. So open the payout report. Every app's got one. And it says, the sales were one thousand, two hundred and forty. There was a refund, for sixty dollars. And the app kept thirty-six forty. So you enter all three. And twelve forty, take away sixty, take away thirty-six forty, is exactly what came in. One payout can have thirty sales in it, from two different days. And if it's the last night of the month, the money comes next month. And you know what that is. It's a deposit in transit.",
+   "check": {
+    "q": "A payout is $482. The report shows $510 in sales and $13 in fees. What else is there?",
+    "options": [
+     "A $15 refund",
+     "A $28 bank fee",
+     "A mistake by the bank"
+    ],
+    "answer": 0,
+    "why": "510 - 13 - 15 = 482."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Reconciling a Credit Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s the same five steps. But the balance is what she owes, so it turns around."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "She owed at the start",
+       "text": "$900"
+      },
+      {
+       "title": "Plus what she bought",
+       "text": "+ $740"
+      },
+      {
+       "title": "Minus what she paid",
+       "text": "− $400"
+      },
+      {
+       "title": "She owes now",
+       "text": "$1,240. The statement should say the same"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "The closing date’s often the middle of the month. Use the statement’s dates",
+      "A refund from a shop makes the debt smaller. It isn’t income",
+      "The payment’s a transfer. It leaves the bank, and it arrives at the card"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check the card’s payment on both pages: the bank’s and the card’s."
+    }
+   ],
+   "notes": "A credit card's got a page, too, and a lot of people forget to check it. It's the same five steps. But everything's turned around, because the number isn't what she's got. It's what she owes. She owed nine hundred. She bought seven hundred and forty dollars' worth. She paid four hundred. So now she owes one thousand, two hundred and forty. And that's what the statement should say. Watch out for three things. The card's month often ends in the middle of a real month, so use the dates on the statement. If a shop gives her money back, the debt gets smaller, and it isn't income. And the payment shows up twice, once at the bank, and once on the card. It's one payment. So it's a transfer, and it should be there on both sides."
   },
   {
    "layout": "choose",
@@ -613,6 +793,45 @@
    ],
    "notes": "Your software will offer you a tempting button. It says, create an adjustment. It makes the difference disappear. Please don't press it to go home early. It doesn't fix the error. It buries it, and next month's you will pay for it. If you truly can't find it, write down what you tried, and ask for help.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "When the Books Are Six Months Behind",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s a real job, and it pays well. Nobody does it all at once."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Find the last month that was truly finished",
+      "2. Get every statement since then: bank, cards, loans, apps",
+      "3. Do the oldest month first. Reach zero. Lock it. Then the next one",
+      "4. Put what you don’t know on one list, with dates and amounts",
+      "5. Show the owner the list once for each month, not once for each line"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "How long?",
+       "text": "Do one month, and time it. Then tell the client: “About 3 hours a month, so 18 hours”"
+      },
+      {
+       "title": "Before you start",
+       "text": "Agree the price, and who can answer questions"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t start in the middle. Each month stands on the one before."
+    }
+   ],
+   "notes": "Sometimes you open the books, and the last thing that anybody did was in January. Don't panic. It's called a catch-up, and clients pay well for it. But you can't do it all at once. First, find the last month that was truly finished. Then get every statement since then. And then you do the oldest month. Only that one. You get it to zero, and you lock it, and you go on to the next one. If you start in the middle, you're building on nothing. Put everything that you don't know on one list, and give it to the owner once for each month. And how long will it take? Don't guess. Do one month, and time it. If it's three hours, and there are six months, it's about eighteen. Tell them that before you go on, and agree the price. And ask who's going to answer your questions, because without that, you'll stop."
   },
   {
    "layout": "choose",
@@ -763,6 +982,53 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Fix It So That People Can See It",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A typing mistake, this month",
+       "text": "Open the entry, and correct it. Add a note: “Was $540. Receipt says $450”"
+      },
+      {
+       "title": "The same thing, in twice",
+       "text": "Keep the one with the receipt. Void the other one"
+      },
+      {
+       "title": "It should never have happened",
+       "text": "Void it. Don’t delete it"
+      },
+      {
+       "title": "It’s in a month that’s closed",
+       "text": "Don’t touch it. Tell the accountant. They may want a new entry, dated today"
+      },
+      {
+       "title": "A bank mistake",
+       "text": "Rare. Send the bank the proof. List it until they fix it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Void keeps the line, and makes it zero. Delete makes it vanish, and so does the story."
+    }
+   ],
+   "notes": "So you've found it. Now how do you fix it? If it's a typing mistake, and the month's still open, open the line, and put it right, and leave a little note. It was five forty, and the receipt says four fifty. If something's in there twice, keep the one with the receipt, and void the other one. And what's void? It keeps the line, and it makes it nought. So in a year's time, you can still see that it was there, and who changed it. If you delete it, it's gone, and so's the story. And if it's in a month that's already closed, don't touch it. That month may be in a tax return. Tell the accountant, and they may ask you for a new entry, with today's date. And if it really is the bank's mistake, send them the proof, and keep it on your list until they've fixed it.",
+   "check": {
+    "q": "You find a double entry in a month that was closed and sent to the accountant. What do you do?",
+    "options": [
+     "Tell the accountant before you change anything",
+     "Delete it quietly",
+     "Add the same amount to this month"
+    ],
+    "answer": 0,
+    "why": "Closed months may already be in a tax return."
+   }
+  },
+  {
+   "layout": "content",
    "title": "Read It Like a Detective",
    "blocks": [
     {
@@ -784,6 +1050,33 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "When It Might Be Fraud",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nobody knows this charge: “ELX DIGITAL, $149.99”."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Search the name, and the emails for that day. Old subscriptions have odd names",
+      "2. Ask the owner, and only the owner, today. “Is this yours?”",
+      "3. If it isn’t, the owner calls the bank, on the number on the card",
+      "4. Write down the date, who they spoke to, and the case number",
+      "5. Look back 3 months for small “test” charges",
+      "6. When the money comes back, match it to the charge"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Be quick. Business accounts often get less time and less protection than personal ones. Ask the bank."
+    }
+   ],
+   "notes": "And sometimes, it isn't a mistake. There's a charge, and nobody knows it. So you don't shout, and you don't wait. First, look it up. A lot of subscriptions have got a strange name on the statement. Look at the emails for that day. Then ask the owner. Only the owner, and today. Is this yours? You don't ask the whole team, and you don't say who you think it was. Remember Sam. If it isn't hers, then she calls the bank, and she uses the number on the back of the card. You write down when, and who, and the case number. Then you look back, for small ones. Thieves often try one dollar first, to see if anybody's looking. And be quick. A business account often has less time to complain than a personal one does. So the bank will tell you how long you've got, but today's always the right answer."
+  },
+  {
+   "layout": "content",
    "title": "Lock It and Write the Note",
    "blocks": [
     {
@@ -797,6 +1090,78 @@
    ],
    "notes": "When the month is done, save the reconciliation report, and close the month so nobody changes it by accident. Then send the owner a short note. Not a lecture. What's done, what you found, and what you need. That note is how a client learns that they can stop worrying.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Skipping the opening balance",
+       "text": "Check it first. If it’s wrong, stop"
+      },
+      {
+       "title": "Changing the books to copy the bank",
+       "text": "Ask why they’re different, one line at a time"
+      },
+      {
+       "title": "Only doing the main account",
+       "text": "Cards, savings, loans and apps, too"
+      },
+      {
+       "title": "Leaving old checks on the list",
+       "text": "Over 60 days? Call and ask"
+      },
+      {
+       "title": "Deleting to make it work",
+       "text": "Void it, and leave a note"
+      },
+      {
+       "title": "Doing it once a year",
+       "text": "Every month, by the same date"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are six that cost people their evenings. They skip the opening balance, and they spend two hours in the wrong month. Check it first. They change their books to copy the bank, without asking why, and then the double charge looks perfectly fine. They only do the main account, and the strange charge is on the card. Do all of them. They leave an old check on the list, for a year, and it was lost in the mail. If it's over sixty days, call and ask. They delete something, to make it work. And they do it once a year. In June, you remember what you did in May. In December, you don't even remember May."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "50 minutes, in Google Sheets. Make two tabs: “Bank” and “Books”. Both start at $4,000."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Bank: +1,500, −1,200, −84, −18 fee, −45, −45, +3 interest. It ends at $4,111",
+      "Books: +1,500, −1,200, −48, −45, check −250, deposit +320",
+      "Tick off each match. Find the swapped digits, and the double charge",
+      "Fill in the reconciliation sheet, and get to zero",
+      "Write the note: done, found, needed"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A finished reconciliation, with a note. It’s just what a client will ask you for"
+      },
+      {
+       "title": "Check it",
+       "text": "The bank’s side: 4,111 − 250 + 320 = 4,181. The books: 4,277 − 36 − 18 + 3 − 45 = 4,181"
+      }
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It's about fifty minutes. Make a sheet with two tabs, one for the bank, and one for the books. They both start at four thousand. Type in the lines from the slide, and give them any dates that you like. Then match them, one by one. There are some swapped digits in there, and there's something that was charged twice. There's a fee, and a bit of interest. And there are two things that are only late. Fill in the sheet that I gave you. And here's how you check it. The bank's side comes to four thousand, one hundred and eighty-one. And so does yours, when you've put in everything that really left the bank. Yes, and that means the double charge, too. It did leave. When they give it back, that's another line. Then write the note. What's done, what you found, and what you need."
   },
   {
    "layout": "content",
@@ -825,7 +1190,7 @@
     "tool": "lab",
     "pack": "bookkeeping-02-reconciling",
     "title": "Close May for Fern and Oak",
-    "note": "8 tasks · about 30 minutes"
+    "note": "8 tasks · about 35 minutes"
    },
    "title": "Practical: Close May for Fern and Oak",
    "blocks": [
@@ -840,7 +1205,7 @@
       "Add it or list it?",
       "Do the math",
       "Hunt the difference",
-      "Name the problem",
+      "Open the payout",
       "The tempting button",
       "Read the month",
       "The month-end note"

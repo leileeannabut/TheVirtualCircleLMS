@@ -1,0 +1,264 @@
+{
+ "title": "The Numbers at Halden Shoes",
+ "skill": "Topics, medians, CSAT, articles, reviews and reports",
+ "minutes": 30,
+ "brief": "Halden Shoes sells shoes online. Priya’s the manager. You’ve got last week’s tickets, and she’d like to know how it’s going.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Count the week",
+   "prompt": "50 tickets. Work it out.",
+   "points": 14,
+   "source": {
+    "title": "Last week’s topics",
+    "text": "Which size do I need? 15\nThe zip’s broken (boot model Fjord) 8\nWhere’s my order? 10\nHow do I send them back? 12\nOther 5\nTotal: 50"
+   },
+   "fields": [
+    {
+     "label": "Which topic came up most?",
+     "kind": "text",
+     "accept": [
+      "size",
+      "which size",
+      "which size do I need",
+      "sizes",
+      "sizing"
+     ],
+     "why": "15 times."
+    },
+    {
+     "label": "What percent of all the tickets was it?",
+     "kind": "number",
+     "accept": [
+      "30",
+      "30%"
+     ],
+     "why": "15 ÷ 50 = 30%."
+    },
+    {
+     "label": "One article on sizes, and one on sending back. How many of last week’s tickets could they answer?",
+     "kind": "number",
+     "accept": [
+      "27"
+     ],
+     "why": "15 + 12. That’s more than half of them."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Article, or something else?",
+   "prompt": "What does each topic need?",
+   "points": 14,
+   "buckets": [
+    "A help article",
+    "Tell the product team",
+    "A person answers it"
+   ],
+   "items": [
+    {
+     "text": "“Which size do I need?” 15 times",
+     "bucket": 0,
+     "why": "It’s the same answer for everybody: a size table."
+    },
+    {
+     "text": "“The zip on my Fjord boots broke.” 8 times",
+     "bucket": 1,
+     "why": "Eight times, the same model. It’s the boot."
+    },
+    {
+     "text": "“Why was I charged $12 more?”",
+     "bucket": 2,
+     "why": "It’s about one person’s account."
+    },
+    {
+     "text": "“How do I send them back?” 12 times",
+     "bucket": 0,
+     "why": "The same steps for everybody."
+    },
+    {
+     "text": "“My parcel says delivered, and it isn’t here.”",
+     "bucket": 2,
+     "why": "Somebody has to look for that one."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Speed and score",
+   "prompt": "Work out the two numbers. Don’t round until the end.",
+   "points": 16,
+   "source": {
+    "title": "Seven tickets",
+    "text": "Minutes until the first reply: 12, 240, 18, 25, 9, 31, 22\nRatings: good, good, bad, good, good, (none), (none)"
+   },
+   "fields": [
+    {
+     "label": "What’s the middle wait (the median)?",
+     "kind": "number",
+     "accept": [
+      "22"
+     ],
+     "why": "In order: 9, 12, 18, 22, 25, 31, 240. It’s the fourth of seven."
+    },
+    {
+     "label": "What was the longest wait?",
+     "kind": "number",
+     "accept": [
+      "240",
+      "4 hours"
+     ],
+     "why": "4 hours. Go and read that ticket."
+    },
+    {
+     "label": "How many people gave a rating?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "Two of them didn’t."
+    },
+    {
+     "label": "What’s the CSAT, in percent?",
+     "kind": "number",
+     "accept": [
+      "80",
+      "80%"
+     ],
+     "why": "4 ÷ 5. Not 4 ÷ 7."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the article",
+   "prompt": "The title is “How to send your shoes back”. Mark the lines that have to change.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Open the email that says Your order is on its way.”",
+     "bad": false,
+     "why": "A verb, and something that they can find."
+    },
+    {
+     "text": "“Utilize the returns functionality as appropriate.”",
+     "bad": true,
+     "why": "Nobody talks like that. What do they press?"
+    },
+    {
+     "text": "“Print the label. No printer? Show the code at the post office.”",
+     "bad": false,
+     "why": "It knows what people ask next."
+    },
+    {
+     "text": "“Send them back within a reasonable time.”",
+     "bad": true,
+     "why": "How many days? Say 30."
+    },
+    {
+     "text": "“Your money is back in 5 to 10 business days.”",
+     "bad": false,
+     "why": "A real number."
+    },
+    {
+     "text": "“If you have problems, try again later.”",
+     "bad": true,
+     "why": "Say who to write to, and with what."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The public review",
+   "prompt": "“★ Zip broke after a week. They took NINE days to answer.” It’s all true. Priya says that you can answer. Which one?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“You’re right. Nine days is far too long, and a zip should last for years. I’m sorry. Please write to help@halden.example and ask for me, and we’ll put it right.”",
+     "best": true,
+     "feedback": "It’s honest, it’s short, and it moves somewhere private."
+    },
+    {
+     "text": "“Hi! You ordered on March 2 to Elm Court, and we answered on March 11, and that’s eight days.”",
+     "best": false,
+     "feedback": "You’ve told everybody what she bought, and where she lives. And you’re arguing about a day."
+    },
+    {
+     "text": "“We’ll send you a free pair if you change this to five stars.”",
+     "best": false,
+     "feedback": "Never buy a review. It’s dishonest, and it can break the law."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From question to article",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "See that the same question keeps coming back",
+    "Collect the facts, and the words that people use",
+    "Write the draft",
+    "Ask the expert to check the facts",
+    "Publish it, and use the link in your replies",
+    "Count: do they still ask?"
+   ],
+   "why": "If they still ask, it isn’t clear yet, or they can’t find it."
+  },
+  {
+   "type": "write",
+   "title": "The five lines",
+   "prompt": "Write the report for Priya. 50 solved (44 the week before). 6 still open, and the oldest has waited 4 days. CSAT 80%, 4 of 5 ratings. Most asked: sizes, 15 times. The bad one: eight broken zips on the Fjord boot. Give one idea.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Solved, and what’s still open",
+     "points": 4,
+     "keywords": [
+      "50",
+      "6",
+      "open"
+     ]
+    },
+    {
+     "criterion": "The score, with the count",
+     "points": 4,
+     "keywords": [
+      "80",
+      "4 of 5"
+     ]
+    },
+    {
+     "criterion": "What they asked most",
+     "points": 3,
+     "keywords": [
+      "size",
+      "15"
+     ]
+    },
+    {
+     "criterion": "The bad one, and what you’ve done",
+     "points": 5,
+     "keywords": [
+      "zip",
+      "fjord",
+      "8",
+      "eight"
+     ]
+    },
+    {
+     "criterion": "One idea, and a question",
+     "points": 4,
+     "keywords": [
+      "idea",
+      "may i",
+      "could"
+     ]
+    }
+   ],
+   "model": "Priya, last week: 50 solved (44 the week before). 6 are still open, and the oldest has waited 4 days. I’m calling her today. Happy: 80%, but that’s only 4 of 5 ratings. Asked most: sizes, 15 times. The bad one: the zip on the Fjord boot broke 8 times, so eight people are angry. I’ve sent the photos to the product team. Idea: put a size table on every shoe’s page. May I write it?"
+  }
+ ],
+ "lesson": "customer-support-03-improve",
+ "pass": 80
+}

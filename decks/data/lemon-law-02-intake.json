@@ -204,6 +204,53 @@
    "kicker": "Lemon Law for Legal VAs"
   },
   {
+   "layout": "content",
+   "title": "When She's Crying, or Shouting",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "He’s shouting",
+       "text": "Let him finish. “You’ve taken it back four times. I’d be angry, too. Can I get this down properly?”"
+      },
+      {
+       "title": "She’s crying",
+       "text": "“Take your time. I’m not going anywhere.” Then be quiet"
+      },
+      {
+       "title": "He talks for twenty minutes",
+       "text": "“I want to get that exactly right. Which visit was that?”"
+      },
+      {
+       "title": "She says nothing",
+       "text": "One small question: “Where were you when it last happened?”"
+      },
+      {
+       "title": "He’s rude to YOU",
+       "text": "“I want to help. I can’t, if we’re shouting. Shall I call you at three?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t have to fix how they feel. You have to still be there when they’ve finished."
+    }
+   ],
+   "notes": "These people have had a terrible time, and you're the first person who's picked up the phone. So some of them shout. Let him finish. Really finish. And then say what he's told you. You've taken it back four times. I'd be angry, too. And it usually stops, because that's all that he wanted. Some of them cry. And you don't have to say anything clever. Take your time, I'm not going anywhere. Some of them talk for twenty minutes, and you bring them back with one small question. Which visit was that? And some of them are rude to you. And you're allowed to stop that. Kindly. I want to help, and I can't if we're shouting. Shall I call you at three?",
+   "check": {
+    "q": "A caller's shouting about the dealer. What do you say first?",
+    "options": [
+     "\"Four times. I'd be angry, too\"",
+     "\"Calm down\"",
+     "\"That's not our fault\""
+    ],
+    "answer": 0,
+    "why": "Show that you heard it. Then ask your question."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "She’s Quiet",
@@ -290,6 +337,61 @@
     "answer": 2,
     "why": "I, O and Q are left out, because they look like 1 and 0."
    }
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Check a VIN in One Minute",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "She reads: “One, C, O, seven, S, two…”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Read it back in threes",
+       "text": "“1-C-zero. 7-S-2…” A VIN never has I, O or Q, so it’s a zero"
+      },
+      {
+       "title": "Count",
+       "text": "17. If it’s 16, she’s skipped one"
+      },
+      {
+       "title": "The 10th character",
+       "text": "It’s the model year. S = 2025, R = 2024, T = 2026"
+      },
+      {
+       "title": "The free decoder",
+       "text": "Put it into NHTSA’s VIN decoder. Does it say the car that she said?"
+      },
+      {
+       "title": "Get a photo",
+       "text": "The sticker in the driver’s door, or the plate under the windshield"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “VIN: 1CO7S2… (client’s reading)”. Good: “VIN checked: 17 characters, 10th = S (2025), decoder says Corvane Aster, photo saved.”"
+    },
+    {
+     "type": "callout",
+     "text": "One wrong letter, and you’ve asked the dealer for somebody else’s repair orders."
+    }
+   ],
+   "notes": "Here's how you check a VIN, and it takes a minute. She reads it to you. And you read it back in threes, because nobody can hold seventeen. If there's an O, it's a zero. Count them. Seventeen. And then there's a trick. The tenth one's the year. S is twenty twenty-five. So if she says that it's a twenty twenty-five, and the tenth letter's an R, something's wrong. Then put it in the decoder. The government's got a free one. Does it say the same car? And then ask for a photo, of the sticker inside the door. And it sounds like a lot, for one number. But if it's wrong, the dealer's going to send you the history of somebody else's car. And you might not notice.",
+   "check": {
+    "q": "The client says that it's a 2025. The 10th character is R. What do you do?",
+    "options": [
+     "Ask for a photo of the sticker",
+     "Change the R to an S",
+     "Ignore it"
+    ],
+    "answer": 0,
+    "why": "R is 2024. Either the year or the VIN is wrong."
+   },
+   "kicker": "Lemon Law for Legal VAs"
   },
   {
    "layout": "content",
@@ -494,6 +596,46 @@
    }
   },
   {
+   "layout": "content",
+   "title": "Ask for a Video, Safely",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Could you film it next time?” Be careful. She’s driving."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. “Never film while you’re driving. A passenger can, or a dash cam”",
+      "2. “If it happens, get somewhere safe first. Then film the dashboard: the lights, and the miles”",
+      "3. “Say the date, the time and the road, out loud”",
+      "4. “Don’t try to make it happen”",
+      "5. “Send the original file. Don’t crop it, and don’t put it on social media”"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Save it as: 2025-11-29_Flores_engine-light_12,611mi.mp4"
+    },
+    {
+     "type": "callout",
+     "text": "If it’s dangerous, it isn’t a video that you need. It’s the attorney, now."
+    }
+   ],
+   "notes": "A video's wonderful. The dealer says, we couldn't find it, and she says, here it is. But she's driving! So you've got to be careful how you ask. Never film while you're driving. A passenger can do it. If it happens, get somewhere safe first, and then film the dashboard. The lights, and the miles. And say the date out loud, and the road. And don't try to make it happen. Somebody will. They'll go up and down the freeway at sixty-five, with a phone in their hand. Ask for the original, and please don't put it on the internet. And give it a name that anybody can find. And if it's dangerous, you don't want a video. You want Miss Calloway.",
+   "check": {
+    "q": "The client says, \"I'll film it on the freeway tonight!\" What do you say?",
+    "options": [
+     "\"Please don't film while you're driving\"",
+     "\"Great! Get the speed, too\"",
+     "\"Use a good camera\""
+    ],
+    "answer": 0,
+    "why": "No video is worth a crash. A passenger, or a dash cam."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "About June",
@@ -639,6 +781,57 @@
    }
   },
   {
+   "layout": "content",
+   "title": "When the Answer Is No",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The attorney’s read it, and she can’t take the case. Somebody has to tell him."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Sorry, you haven’t got a case. Good luck!”"
+      },
+      {
+       "title": "What’s wrong",
+       "text": "That’s a legal opinion. And he may stop, and lose his time limit"
+      },
+      {
+       "title": "Good, and the attorney approves it",
+       "text": "“We can’t take your case. That doesn’t mean that you don’t have one. There are time limits, so please talk to another attorney soon. Your state bar can help you find one. I’m sending your papers back today”"
+      },
+      {
+       "title": "Then",
+       "text": "Send it in writing. Save it. Note the date"
+      },
+      {
+       "title": "Never",
+       "text": "Guess why. “I think it’s because of the crash”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "He’ll remember how you said no. And his sister’s got a bad car, too."
+    }
+   ],
+   "notes": "Sometimes, it's no. And then somebody has to tell him, and it's often you. So look at the bad one. Sorry, you haven't got a case. That's legal advice. And it might not even be true! Another office might take it. And if he believes you, he'll stop, and his time will run out. So the good one's careful, and the attorney's read it. We can't take your case. And that doesn't mean that you don't have one. There are time limits, so please talk to somebody else soon. And here's how to find them. And here are your papers. Then send it in writing, too, and save it. And don't guess at the reason. And be nice. He's had a bad year, and he's got a sister.",
+   "check": {
+    "q": "You're telling a caller that the office can't take the case. What must be in it?",
+    "options": [
+     "\"There are time limits, so please see another attorney soon\"",
+     "\"You'd never win\"",
+     "\"It's because of the crash\""
+    ],
+    "answer": 0,
+    "why": "Don't let him think that it's over when it isn't."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Half Past Five",
@@ -719,6 +912,53 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Chasing the Papers",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Monday, same night",
+       "text": "“Thank you, Nadia. Two things, when you can: (1) the purchase contract, (2) any repair orders in the glove box. A phone photo’s fine”"
+      },
+      {
+       "title": "Thursday, noon",
+       "text": "“The contract’s here, thank you! I’m still missing July and September. Shall I ask the dealer? I’d need your OK”"
+      },
+      {
+       "title": "Next Monday",
+       "text": "Call. “I know that you start at six. Shall we do it together now? Open the glove box…”"
+      },
+      {
+       "title": "Next Thursday",
+       "text": "Ask the dealer, with her signed OK. Tell the attorney what’s still missing"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “Please send all documents ASAP.” Sent four times, the same."
+    },
+    {
+     "type": "callout",
+     "text": "Ask for two things at a time. Thank her for what came. Then change the WAY that you ask."
+    }
+   ],
+   "notes": "Nobody sends you everything the first time. So here's how Mia does it. On the same night, she asks for two things. Two. Not eleven. And a photo's fine. On Thursday, she says thank you, and she says what's still missing, by name. And she offers to do it herself. Then on the next Monday, she doesn't write. She calls. Shall we do it together, now? Open the glove box. And it takes three minutes. And if it still isn't there, she asks the dealer, with Nadia's signature. And now look at the bad one. Please send all documents, as soon as possible. And he sent it four times! If somebody doesn't answer, don't say it again, louder. Say it another way.",
+   "check": {
+    "q": "You've emailed twice, and nothing's come. What now?",
+    "options": [
+     "Call, and do it together",
+     "Send the same email again",
+     "Close the file"
+    ],
+    "answer": 0,
+    "why": "Change the way that you ask."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "If She Has No Repair Orders",
    "blocks": [
     {
@@ -778,6 +1018,99 @@
     }
    ],
    "notes": "Now write it up. Five lines that the attorney can read in one minute. Who and what. The problem, in her words. The visits. What's urgent. What's missing. Facts and opinions go in different places. Write, client says it lost power about eight times. Don't write, the dealer is lying.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Intake Notes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Nice lady. Her car is super dangerous and the dealer keeps lying to her. She’s been like 4 or 5 times. She has a kid!! Definitely a lemon. Will send papers.”"
+      },
+      {
+       "title": "Good",
+       "text": "“Client says: engine loses power at about 65, after about 20 minutes. Once or twice a week. Last: yesterday. Visits: 4, by memory. Daughter, 6, is often in the car. Told the maker? She doesn’t know. Missing: July, September. Next: call Thursday, noon.”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "“Super dangerous”: what happens, and how often?",
+      "“Lying”: an opinion. What did the paper say?",
+      "“4 or 5”: which? Who says so?",
+      "“Will send papers”: which, and when’s the call?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The other side may read your note one day. Write it for them, too."
+    }
+   ],
+   "notes": "Two notes, about the same call. And the first one's so warm! Nice lady, super dangerous, the dealer's lying. But what happens to the car? I don't know. How many times? Four, or five. And definitely a lemon. Well, that isn't ours to say. Now the second one. It starts with, client says. At about sixty-five, after about twenty minutes. Once or twice a week. Four visits, by memory. And that's honest, because we haven't checked. Told the maker? She doesn't know. And that's a fact, too. And then what's missing, and what's next. And it's a bit cold. But one day, somebody from the other side might read it. And which one would you want them to read?",
+   "check": {
+    "q": "Which line belongs in the note?",
+    "options": [
+     "\"Client says: loses power at about 65\"",
+     "\"The dealer's lying\"",
+     "\"Definitely a lemon\""
+    ],
+    "answer": 0,
+    "why": "Who said it, and what happens. No opinions."
+   },
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Intake Form",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Names",
+       "text": "Caller, other names, maker, dealer. Conflict check: done / date"
+      },
+      {
+       "title": "2. Car",
+       "text": "VIN (checked?), new / used / leased, where, use, who owns it"
+      },
+      {
+       "title": "3. Dates",
+       "text": "Delivered, miles then. Warranty ends. Miles today"
+      },
+      {
+       "title": "4. Problem A, problem B",
+       "text": "What, when, how often, last time. One box each"
+      },
+      {
+       "title": "5. Visits",
+       "text": "About when, days, what they said, paper? One line each"
+      },
+      {
+       "title": "6. Maker told?",
+       "text": "Date, how, case number. Any offer?"
+      },
+      {
+       "title": "7. Hard facts",
+       "text": "Crash, changed parts, missed service, other attorney"
+      },
+      {
+       "title": "8. This week",
+       "text": "“Are you planning to do anything with the car?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Then: missing papers, urgent yes / no, next call. And only ONE question at a time."
+    }
+   ],
+   "notes": "This is the whole call, on one page, and you can copy it. But don't read it out! Ask what's been happening, and listen, and then fill in the holes. The names first, for the conflict check. The car, and did you check the VIN? The dates. Then each problem has its own box. Each visit has its own line. Did she tell the maker? And the hard facts. A crash, or some changes, or another attorney. And then number eight. Are you planning to do anything with the car this week? That's the last question, on purpose, because that's when people tell you things. When their hand's on the button.",
    "kicker": "Lemon Law for Legal VAs"
   },
   {
@@ -885,6 +1218,75 @@
   },
   {
    "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Reading the form aloud",
+       "text": "One open question. Then fill in the holes"
+      },
+      {
+       "title": "Writing “weird”",
+       "text": "“If I were next to you, what would I see?”"
+      },
+      {
+       "title": "An invented date: “June 1”",
+       "text": "“About June, by memory. Check”"
+      },
+      {
+       "title": "Saving the danger for the end of the day",
+       "text": "Attorney, now. Then finish the note"
+      },
+      {
+       "title": "“You don’t have a case”",
+       "text": "“The attorney will review it, and I’ll call you on Thursday”"
+      },
+      {
+       "title": "Promising a call, and not making it",
+       "text": "Call at noon, even with no news"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Most callers have been promised a call before. Be the one who calls."
+    }
+   ],
+   "notes": "Six mistakes. Reading out the form, like a robot. Ask one question, and be quiet. Writing down weird. What would I see? Making up a date, because the box was empty. Say about, and say who remembers it. Leaving the dangerous thing for the end of the day, because you wanted to finish your notes first. No. The attorney, now. Telling somebody that they haven't got a case. That isn't yours to say. And then the small one, that's really the big one. You said that you'd call on Thursday. Everybody's told these people that they'd call. So be the one who does.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, and a friend. Free: a Google Doc, your phone, NHTSA’s VIN decoder."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Copy the Intake Form into a doc",
+      "2. Ask a friend to be the caller, with a made-up bad car. Tell them to hide one dangerous fact",
+      "3. Do a 15-minute call. Start with one open question. Don’t read the form",
+      "4. Look at a parked car’s VIN (yours, or a friend’s). Check it: 17, no I, O or Q, the 10th, the decoder",
+      "5. Write the intake note in ten lines",
+      "6. Write two messages: the first papers request, and the follow-up",
+      "7. Ask your friend: “What did I miss?”"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: did you find the hidden fact? Does every “Client says” have a who and a when? Delete the real VIN afterwards."
+    }
+   ],
+   "notes": "For this one, you need a friend. Tell them to make up a terrible car, and a person who owns it. And tell them to hide something. One dangerous thing, that they'll only say if you ask the right question. Then call them. Fifteen minutes. Start with, what's been happening, and don't read from the page. It's much harder than it looks! Then check a real VIN, on a real car. Write your note, in ten lines. And write the two messages. And then ask them, what did I miss? And they'll love telling you. If you found the hidden thing, well done. And if you didn't, you'll never forget to ask again.",
+   "kicker": "Lemon Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -952,7 +1354,7 @@
       "Today or tomorrow?",
       "Better questions",
       "Check the VIN note",
-      "The call, in order",
+      "The new VA’s note",
       "The brake call",
       "The missing papers",
       "The follow-up email"

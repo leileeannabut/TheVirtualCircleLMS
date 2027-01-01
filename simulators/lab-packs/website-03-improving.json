@@ -6,29 +6,29 @@
  "tasks": [
   {
    "type": "choose",
-   "title": "The page title",
-   "prompt": "Pick the best title for the page about beginner classes.",
+   "title": "What the search report says",
+   "prompt": "In one month, “beginner yoga port alder” showed Nadia’s page 640 times. 6 people clicked. The page is called “Our Offerings”. What do you do first?",
    "points": 10,
    "options": [
     {
-     "text": "Home",
+     "text": "Buy links, so that it’s shown more often.",
      "best": false,
-     "feedback": "It says nothing."
+     "feedback": "It breaks the rules. And it’s already shown 640 times."
     },
     {
-     "text": "Yoga yoga best yoga cheap yoga yoga near me",
+     "text": "Call it “Yoga yoga best yoga cheap yoga”.",
      "best": false,
-     "feedback": "Repeating words harms it, and people don't trust it."
+     "feedback": "Repeating words harms it, and nobody trusts it."
     },
     {
-     "text": "Beginner Yoga Classes in Port Alder | Harbor Yoga",
+     "text": "Call it “Beginner Yoga in Port Alder | Harbor Yoga”, write the date, and look again in four weeks.",
      "best": true,
-     "feedback": "It says what, where and who, in people's own words."
+     "feedback": "It’s what they typed. And search takes time to change."
     },
     {
-     "text": "Our Offerings",
+     "text": "Delete the page. Nobody wants it.",
      "best": false,
-     "feedback": "Nobody types that."
+     "feedback": "640 people were looking for just that."
     }
    ]
   },
@@ -114,7 +114,7 @@
    "points": 12,
    "source": {
     "title": "The test",
-    "text": "June 24: test message sent from the contact form.\nForm settings: send to info@oldharbor.example\nNadia's real address: hello@harboryoga.example\nForm records: 7 messages since May 20"
+    "text": "June 9: test message sent from the contact form. The page said “Thank you!”\nForm settings: send to kevin@harboryoga.example\nKevin’s mailbox: closed in February\nNadia's real address: hello@harboryoga.example\nForm records: 7 messages that nobody received"
    },
    "fields": [
     {
@@ -123,7 +123,7 @@
      "accept": [
       "hello@harboryoga.example"
      ],
-     "why": "The old address isn't used any more."
+     "why": "Kevin's mailbox is closed. And a shared address still works when somebody leaves."
     },
     {
      "label": "How many people are waiting for a reply?",
@@ -138,36 +138,36 @@
   {
    "type": "fields",
    "title": "Read the numbers",
-   "prompt": "Work out June's results.",
+   "prompt": "Work out June's results. Bookings are up. Is everything better?",
    "points": 12,
    "source": {
     "title": "June",
-    "text": "Visitors: 500\nBookings: 65\nMay: 480 visitors, 48 bookings"
+    "text": "May: 500 visitors, 64 bookings\nJune: 568 visitors, 71 bookings"
    },
    "fields": [
-    {
-     "label": "What percent of June visitors booked? (number only)",
-     "kind": "number",
-     "accept": [
-      "13"
-     ],
-     "why": "65 / 500 = 13%."
-    },
-    {
-     "label": "What percent booked in May? (number only)",
-     "kind": "number",
-     "accept": [
-      "10"
-     ],
-     "why": "48 / 480 = 10%."
-    },
     {
      "label": "How many more bookings than in May?",
      "kind": "number",
      "accept": [
-      "17"
+      "7"
      ],
-     "why": "65 - 48."
+     "why": "71 - 64."
+    },
+    {
+     "label": "What percent of June visitors booked? (one decimal)",
+     "kind": "number",
+     "accept": [
+      "12.5"
+     ],
+     "why": "71 / 568 = 12.5%."
+    },
+    {
+     "label": "What percent booked in May? (one decimal)",
+     "kind": "number",
+     "accept": [
+      "12.8"
+     ],
+     "why": "64 / 500 = 12.8%. So more people came, and about the same share of them booked."
     }
    ]
   },
@@ -227,7 +227,7 @@
   {
    "type": "write",
    "title": "The care report",
-   "prompt": "Write June's report. Daily backups ran. You updated 4 tools and tested booking. You fixed the contact form (7 people were waiting). Bookings: 65, up from 48. The prices page is slow on phones: 1 hour to fix.",
+   "prompt": "Write June's report. Daily backups ran. You updated 4 tools and tested booking. You fixed the contact form (7 people were waiting). Bookings: 71, up from 64. The prices page is slow on phones: 1 hour to fix.",
    "points": 20,
    "rubric": [
     {
@@ -254,8 +254,8 @@
      "criterion": "Gives the booking numbers, compared with May",
      "points": 5,
      "keywords": [
-      "65",
-      "48",
+      "71",
+      "64",
       "may",
       "bookings"
      ]
@@ -272,7 +272,7 @@
      ]
     }
    ],
-   "model": "Hi Nadia, here's June:\nLooked after: backups ran each day. I updated 4 tools and tested booking after each one.\nFixed: the contact form was sending messages to an old address. 7 people were waiting. The list is attached, and the form now works.\nResults: 65 bookings, up from 48 in May.\nNext: the prices page is slow on phones. It needs about 1 hour. Shall I go ahead?"
+   "model": "Hi Nadia, here's June:\nLooked after: backups ran each day. I updated 4 tools and tested booking after each one.\nFixed: the contact form was sending messages to an old address. 7 people were waiting. The list is attached, and the form now works.\nResults: 71 bookings, up from 64 in May.\nNext: the prices page is slow on phones. It needs about 1 hour. Shall I go ahead?"
   }
  ],
  "lesson": "website-03-improving",

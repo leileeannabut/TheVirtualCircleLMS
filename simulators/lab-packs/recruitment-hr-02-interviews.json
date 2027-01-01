@@ -1,0 +1,254 @@
+{
+ "title": "From Hello to Hired at Juniper",
+ "skill": "Time zones, questions, scores, references and offers",
+ "minutes": 30,
+ "brief": "Juniper Café, in Portland (Pacific time), is interviewing three people for the morning shift: Viktor, Lena and Omar. Theresa’s the owner. The job pays $22 to $25 an hour. It’s June, so there’s daylight saving time.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Whose eleven?",
+   "prompt": "Theresa’s free at 11:00 AM Pacific, on Tuesday, June 16. Write the time for each person, like this: 3:00 PM",
+   "points": 16,
+   "source": {
+    "title": "Where they live",
+    "text": "Viktor: Portland (Pacific)\nLena: Denver (Mountain, one hour ahead of Pacific)\nOmar: Atlanta (Eastern, three hours ahead of Pacific)\nYou: Manila (15 hours ahead of Pacific in June)"
+   },
+   "fields": [
+    {
+     "label": "Lena’s time",
+     "kind": "text",
+     "accept": [
+      "12:00 PM",
+      "noon",
+      "12 PM",
+      "12:00",
+      "12 noon"
+     ],
+     "why": "11:00 + 1."
+    },
+    {
+     "label": "Omar’s time",
+     "kind": "text",
+     "accept": [
+      "2:00 PM",
+      "2 PM",
+      "2:00",
+      "14:00"
+     ],
+     "why": "11:00 + 3."
+    },
+    {
+     "label": "Your time in Manila",
+     "kind": "text",
+     "accept": [
+      "2:00 AM",
+      "2 AM",
+      "2:00",
+      "02:00"
+     ],
+     "why": "11:00 + 15. And it’s already Wednesday."
+    },
+    {
+     "label": "Which zone’s name do you write in Omar’s invitation?",
+     "kind": "text",
+     "accept": [
+      "Eastern",
+      "Eastern time",
+      "ET",
+      "EDT"
+     ],
+     "why": "His zone, by name."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Turn it round",
+   "prompt": "Match the bad question to what Theresa really needs to know.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Have you got kids?”",
+     "right": "“The shift starts at 5:30. Can you do that?”"
+    },
+    {
+     "left": "“Is your back OK?”",
+     "right": "“You’d lift 30-pound bags, with or without an accommodation. Can you do that?”"
+    },
+    {
+     "left": "“Where’s that accent from?”",
+     "right": "“Are you allowed to work in the US?”"
+    },
+    {
+     "left": "“What year did you finish school?”",
+     "right": "“Have you got a food handler’s card?”"
+    }
+   ],
+   "why": "Nearly every bad question has a good one inside it. And you ask everybody."
+  },
+  {
+   "type": "fields",
+   "title": "The hole in the scorecard",
+   "prompt": "Four questions, 1 to 5 each.",
+   "points": 14,
+   "source": {
+    "title": "The scores",
+    "text": "Viktor: 4, 5, 4, 3\nLena: 5, 4, 4, 4\nOmar: 5, 5, (not asked), (not asked)"
+   },
+   "fields": [
+    {
+     "label": "Viktor’s total, of 20",
+     "kind": "number",
+     "accept": [
+      "16"
+     ],
+     "why": "4 + 5 + 4 + 3."
+    },
+    {
+     "label": "Lena’s total, of 20",
+     "kind": "number",
+     "accept": [
+      "17"
+     ],
+     "why": "5 + 4 + 4 + 4."
+    },
+    {
+     "label": "How many questions does Omar still need?",
+     "kind": "number",
+     "accept": [
+      "2",
+      "two"
+     ],
+     "why": "An empty box isn’t a low score."
+    },
+    {
+     "label": "Can you choose yet? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "Omar could still get 20."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The reference note",
+   "prompt": "Mark what shouldn’t be in it, or what’s missing its facts.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“June 18, 10:20 AM. Spoke to Ruth Oyelaran, manager.”",
+     "bad": false,
+     "why": "Who, and when."
+    },
+    {
+     "text": "“I used the cell number that Omar gave me.”",
+     "bad": true,
+     "why": "Find the company’s own number."
+    },
+    {
+     "text": "“Shift lead, 2021 to 2024, six people.”",
+     "bad": false,
+     "why": "It’s about the job."
+    },
+    {
+     "text": "“She said that he was off a lot with his asthma.”",
+     "bad": true,
+     "why": "Don’t ask about health, and don’t write it down."
+    },
+    {
+     "text": "“Would hire him again: ‘Yes, tomorrow.’”",
+     "bad": false,
+     "why": "It’s in her own words."
+    },
+    {
+     "text": "“I think that he’s hiding something.”",
+     "bad": true,
+     "why": "It’s a feeling. Write what was said."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Yes, and no",
+   "prompt": "Theresa’s chosen Lena. Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Write the offer, with Theresa’s numbers",
+    "Theresa reads it, and signs it",
+    "Send it to Lena, with a date to answer by",
+    "Lena says yes, in writing",
+    "Tell Viktor and Omar, the same day"
+   ],
+   "why": "Written, approved, sent. And the others hear when she’s said yes."
+  },
+  {
+   "type": "choose",
+   "title": "Look at it once more",
+   "prompt": "It’s ready to send: “Morning Shift Lead. $26 an hour. Starts soon. Please let us know.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Stop. The range was up to $25, and there’s no first day, and no date to answer by. Ask Theresa.",
+     "best": true,
+     "feedback": "Three problems, and you found them before Lena did."
+    },
+    {
+     "text": "Send it. Theresa’s seen it",
+     "best": false,
+     "feedback": "She’s busy. That’s why she’s got you."
+    },
+    {
+     "text": "Change it to $25, and send it",
+     "best": false,
+     "feedback": "You’re probably right. It’s still her number."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Tell Viktor",
+   "prompt": "Lena’s said yes. Viktor was good. He told you how he’d kept a diner open in a snowstorm. Tell him.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Thank you, for something real",
+     "points": 5,
+     "keywords": [
+      "thank",
+      "snow",
+      "diner"
+     ]
+    },
+    {
+     "criterion": "A clear no, early",
+     "points": 6,
+     "keywords": [
+      "chosen",
+      "somebody else"
+     ]
+    },
+    {
+     "criterion": "Nothing that you can’t promise, and no names",
+     "points": 4,
+     "keywords": [
+      "this job"
+     ]
+    },
+    {
+     "criterion": "A kind last line",
+     "points": 5,
+     "keywords": [
+      "wish",
+      "good",
+      "luck"
+     ]
+    }
+   ],
+   "model": "Hello Viktor, thank you for talking to us. We’ve chosen somebody else for this job. I wanted to tell you today. We still talk about the diner, and the snow, and the soup that you made for the bus driver. I wish you all the best, and good luck."
+  }
+ ],
+ "lesson": "recruitment-hr-02-interviews",
+ "pass": 80
+}

@@ -199,6 +199,50 @@
    ]
   },
   {
+   "type": "fields",
+   "title": "The fifth visit",
+   "prompt": "RO 42903 has arrived. Update the numbers for “loses power”. Count both the day in and the day out.",
+   "points": 12,
+   "source": {
+    "title": "The old totals, and the new page",
+    "text": "Old totals: 4 visits, 3 with a repair, 35 days\nRO 42903: in 12 Aug 2025, out 14 Aug 2025, 8,205 miles\n“Tech drove 34 miles. Verified: engine lost power at 65.”\nNo repair. Returned to customer."
+   },
+   "fields": [
+    {
+     "label": "Visits now",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "4 + 1."
+    },
+    {
+     "label": "Visits with a repair now",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "They saw it, and they changed nothing."
+    },
+    {
+     "label": "Days now",
+     "kind": "number",
+     "accept": [
+      "38"
+     ],
+     "why": "35 + 3: August 12, 13 and 14."
+    },
+    {
+     "label": "Did the dealer see the problem? Yes or no",
+     "kind": "text",
+     "accept": [
+      "Yes"
+     ],
+     "why": "“Verified.” Put it in the summary."
+    }
+   ]
+  },
+  {
    "type": "write",
    "title": "Ask for the missing visit",
    "prompt": "RO 43590 says \"See RO 42903\", and you don't have it. Write to the dealer's service desk.",

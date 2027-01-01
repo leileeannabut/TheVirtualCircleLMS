@@ -1,8 +1,8 @@
 {
  "title": "Open Rosa's Claim",
  "skill": "PD and BI, evidence, storage, the first call and log notes",
- "minutes": 25,
- "brief": "You're a legal VA at Hale Law. Rosa Marin's sedan was hit at a red light on June 3. The other driver is insured by Northway. The attorney is Dana Hale. The car is at a tow yard.",
+ "minutes": 30,
+ "brief": "You're a legal VA at Hale Law. Rosa Marin's sedan was hit at a green light on June 3. The other driver is insured by Northway. The attorney is Dana Hale. The car is at a tow yard.",
  "tasks": [
   {
    "type": "sort",
@@ -193,6 +193,50 @@
     "Log it, then call Rosa with the next step"
    ],
    "why": "The storage clock and the evidence come first."
+  },
+  {
+   "type": "fields",
+   "title": "Read the policy page",
+   "prompt": "Use Rosa’s policy page to answer Ms. Hale’s questions.",
+   "points": 12,
+   "source": {
+    "title": "Declarations page",
+    "text": "Policy period: January 10 to July 10\nVehicle: 2019 sedan, VIN ending 4471\nCollision: $1,000 deductible\nComprehensive: $500 deductible\nRental: $30 a day, $900 maximum\nUninsured motorist property damage: $25,000\nLienholder: none"
+   },
+   "fields": [
+    {
+     "label": "The deductible for this crash",
+     "kind": "money",
+     "accept": [
+      "1000"
+     ],
+     "why": "It’s collision. Comprehensive is for theft, hail and so on."
+    },
+    {
+     "label": "The most days of rental that it pays for",
+     "kind": "number",
+     "accept": [
+      "30"
+     ],
+     "why": "900 / 30."
+    },
+    {
+     "label": "Was she covered on June 3? Yes or no",
+     "kind": "text",
+     "accept": [
+      "Yes"
+     ],
+     "why": "It’s between January 10 and July 10."
+    },
+    {
+     "label": "The repair’s $6,000. What does her own insurer pay at first?",
+     "kind": "money",
+     "accept": [
+      "5000"
+     ],
+     "why": "6,000 - 1,000."
+    }
+   ]
   },
   {
    "type": "write",

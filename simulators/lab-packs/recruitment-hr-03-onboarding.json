@@ -1,0 +1,274 @@
+{
+ "title": "The People Desk at Juniper",
+ "skill": "Start dates, forms, privacy, days off and fake requests",
+ "minutes": 30,
+ "brief": "Juniper Café, in Portland, Oregon, has 14 people. Theresa’s the owner. Kim does HR, two days a week. You keep the dates and the records. The office is closed on Saturdays and Sundays.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Lena’s dates",
+   "prompt": "Lena starts on Friday, July 10, 2026. The office is closed at weekends.",
+   "points": 16,
+   "source": {
+    "title": "What you know",
+    "text": "Section 1: by the end of her first day.\nSection 2: within 3 business days after her first day.\nNew hire report: within 20 days of July 10.\nA calendar: Fri July 10, Mon July 13, Tue July 14, Wed July 15, Thu July 16"
+   },
+   "fields": [
+    {
+     "label": "Section 1 is done by which date, at the latest?",
+     "kind": "date",
+     "accept": [
+      "July 10",
+      "7/10",
+      "2026-07-10",
+      "07/10/2026",
+      "July 10, 2026",
+      "Jul 10"
+     ],
+     "why": "Her first day."
+    },
+    {
+     "label": "Section 2 is done by which date?",
+     "kind": "date",
+     "accept": [
+      "July 15",
+      "7/15",
+      "2026-07-15",
+      "07/15/2026",
+      "July 15, 2026",
+      "Jul 15"
+     ],
+     "why": "Monday 13, Tuesday 14, Wednesday 15."
+    },
+    {
+     "label": "The state’s told by which date?",
+     "kind": "date",
+     "accept": [
+      "July 30",
+      "7/30",
+      "2026-07-30",
+      "07/30/2026",
+      "July 30, 2026",
+      "Jul 30"
+     ],
+     "why": "10 + 20. Aim for the first week."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Before the door opens",
+   "prompt": "Put Lena’s plan in order.",
+   "points": 12,
+   "steps": [
+    "Make her record, and send the welcome email",
+    "Ask for the logins that her job needs",
+    "Sign in with them, to see that they work",
+    "Somebody meets her at the door, and she does Section 1",
+    "Section 2: Kim looks at the papers that Lena’s chosen",
+    "Day 30: ask how it’s going"
+   ],
+   "why": "You try the logins before she comes. And somebody’s name is next to the door."
+  },
+  {
+   "type": "sort",
+   "title": "Who may know?",
+   "prompt": "Omar’s off for two weeks, after an operation. He’s sent a doctor’s note.",
+   "points": 14,
+   "buckets": [
+    "The whole team",
+    "Only his manager and HR",
+    "Only HR"
+   ],
+   "items": [
+    {
+     "text": "He’s back on August 3",
+     "bucket": 0,
+     "why": "They need it, to plan the shifts."
+    },
+    {
+     "text": "The name of the operation",
+     "bucket": 2,
+     "why": "It’s medical. It goes into a file of its own."
+    },
+    {
+     "text": "His last review",
+     "bucket": 1,
+     "why": "It’s about his work."
+    },
+    {
+     "text": "Which shifts need somebody",
+     "bucket": 0,
+     "why": "That’s what they need to know."
+    },
+    {
+     "text": "The doctor’s note",
+     "bucket": 2,
+     "why": "It never goes in with the reviews."
+    },
+    {
+     "text": "How his training’s going",
+     "bucket": 1,
+     "why": "It’s about his work."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "How many days?",
+   "prompt": "Viktor’s joined, too, and he works 8 hours a day. He asks, “How many DAYS can I still take?”",
+   "points": 14,
+   "source": {
+    "title": "Viktor’s record, in HOURS",
+    "text": "Earned so far: 60\nUsed: 20\nBooked for September, and not taken yet: 16\nHe’s asking for 4 days in October. He’ll earn 8 more hours before then"
+   },
+   "fields": [
+    {
+     "label": "How many hours are free today?",
+     "kind": "number",
+     "accept": [
+      "24"
+     ],
+     "why": "60 - 20 - 16."
+    },
+    {
+     "label": "How many days is that?",
+     "kind": "number",
+     "accept": [
+      "3",
+      "three"
+     ],
+     "why": "24 ÷ 8."
+    },
+    {
+     "label": "With the 8 hours that he’ll still earn, how many days can he take in October?",
+     "kind": "number",
+     "accept": [
+      "4",
+      "four"
+     ],
+     "why": "32 ÷ 8. It’s exactly enough."
+    },
+    {
+     "label": "Who says yes? (name)",
+     "kind": "text",
+     "accept": [
+      "Theresa",
+      "his manager",
+      "the manager"
+     ],
+     "why": "You do the sum. She decides."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The 4:40 email",
+   "prompt": "It’s Friday, and you pay everybody at 5:00. Mark every warning sign.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“From: Lena Brandt <lena@junipercafe-hr.example>”",
+     "bad": true,
+     "why": "The café’s address is junipercafe.example. There’s an “-hr” in this one."
+    },
+    {
+     "text": "“Hi, hope that you’re well.”",
+     "bad": false,
+     "why": "It’s only polite."
+    },
+    {
+     "text": "“I’ve changed banks. Please use this account from today.”",
+     "bad": true,
+     "why": "Money’s moving."
+    },
+    {
+     "text": "“It has to be before 5:00!”",
+     "bad": true,
+     "why": "A hurry stops you from checking."
+    },
+    {
+     "text": "“I’m in the kitchen, so I can’t talk. Just reply here.”",
+     "bad": true,
+     "why": "One call would stop it. That’s why."
+    },
+    {
+     "text": "“Thanks, Lena”",
+     "bad": false,
+     "why": "Anybody can write that."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The quiet message",
+   "prompt": "Ben writes: “Please don’t tell anyone. I cut my hand on the slicer again. The guard’s broken, and the boss said to work around it.” What do you do?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Ask if he’s OK now, and tell him that Kim has to know. Tell her today, in his words.",
+     "best": true,
+     "feedback": "Somebody’s hurt, and it can happen again. You’re honest about who you’ll tell."
+    },
+    {
+     "text": "Promise, and say nothing",
+     "best": false,
+     "feedback": "The next person could lose a finger."
+    },
+    {
+     "text": "Ask the boss if it’s true",
+     "best": false,
+     "feedback": "Now the boss knows that Ben wrote to you. That’s for Kim."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to Kim",
+   "prompt": "It’s 4:50. You’ve called Lena, on the number in her record. She didn’t write that email. Tell Kim what came in, what you checked, what you didn’t do, and what you need before 5:00.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "What came in",
+     "points": 5,
+     "keywords": [
+      "email",
+      "bank",
+      "lena"
+     ]
+    },
+    {
+     "criterion": "What you checked, and how",
+     "points": 5,
+     "keywords": [
+      "called",
+      "record"
+     ]
+    },
+    {
+     "criterion": "What you did NOT do",
+     "points": 4,
+     "keywords": [
+      "haven't",
+      "not changed",
+      "nothing",
+      "replied"
+     ]
+    },
+    {
+     "criterion": "What you need, and by when",
+     "points": 4,
+     "keywords": [
+      "payroll",
+      "5:00",
+      "warn",
+      "please"
+     ]
+    }
+   ],
+   "model": "Kim, it’s urgent. At 4:40, an email asked us to send Lena’s pay to a new bank account. I called Lena, on the number in her record, and she didn’t write it. I haven't changed anything, and I haven’t replied. Could you please tell payroll before 5:00 that her account stays the same, and warn the team? I’ve kept the email."
+  }
+ ],
+ "lesson": "recruitment-hr-03-onboarding",
+ "pass": 80
+}

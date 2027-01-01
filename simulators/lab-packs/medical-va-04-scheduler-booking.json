@@ -1,14 +1,14 @@
 {
  "title": "Run the Cedar Street Schedule",
  "skill": "Visit types, templates, finding the right patient, and confirming a visit",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You’re the medical scheduler for Cedar Street Family Medicine in Ohio. Dr. Sosa’s rules: new patients and annual visits get 45 minutes, follow-ups get 15, and sick visits go in the held same-day slots. Everybody here is made up.",
  "tasks": [
   {
    "type": "sort",
    "title": "Which visit is it?",
    "prompt": "Five calls this morning. Choose the visit type for each.",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "New patient (45 min)",
     "Follow-up (15 min)",
@@ -46,7 +46,7 @@
    "type": "fields",
    "title": "Read the template",
    "prompt": "A new patient, Devon Shaw, wants Thursday morning. Find the time that fits.",
-   "points": 16,
+   "points": 13,
    "source": {
     "title": "Thursday, Dr. Sosa",
     "text": "9:00–9:45 New patient: BOOKED\n9:45–10:00 Follow-up: open\n10:00–10:15 Follow-up: BOOKED\n10:15–10:30 Held, same-day\n10:30–11:15 New patient: open\n11:15–11:30 Follow-up: open\n11:30–12:00 Blocked: charts"
@@ -87,6 +87,44 @@
       "10:15am"
      ],
      "why": "Fifteen minutes before 10:30."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "The bookings from last night",
+   "prompt": "Five people booked themselves online. What do you do with each one?",
+   "points": 13,
+   "buckets": [
+    "Leave it as it is",
+    "Call and change it",
+    "Emergency steps, now"
+   ],
+   "items": [
+    {
+     "text": "“Follow-up”, 15 minutes. There’s no record of him anywhere.",
+     "bucket": 1,
+     "why": "He’s probably new, and he needs 45."
+    },
+    {
+     "text": "“Annual visit”, 45 minutes. Last one: 14 months ago. Plan’s active.",
+     "bucket": 0,
+     "why": "The right type, and the right length."
+    },
+    {
+     "text": "“Sick visit”, Friday. Reason: “chest feels tight”.",
+     "bucket": 2,
+     "why": "It’s on the list. It can’t wait for Friday."
+    },
+    {
+     "text": "The same lady, on Tuesday and on Thursday, for the same thing.",
+     "bucket": 1,
+     "why": "Ask which one she wants, and cancel the other."
+    },
+    {
+     "text": "“New patient”, for a boy of 6. This doctor only sees adults.",
+     "bucket": 1,
+     "why": "Offer the right doctor."
     }
    ]
   },
@@ -137,7 +175,7 @@
    "type": "spot",
    "title": "Check the booking sheet",
    "prompt": "Another scheduler left this sheet. Mark every line that breaks a rule.",
-   "points": 14,
+   "points": 13,
    "segments": [
     {
      "text": "Lena Ortiz, new patient, 45-minute slot, 9:00 AM",
@@ -204,7 +242,7 @@
    "type": "write",
    "title": "Confirm a first visit",
    "prompt": "Write a short message to Devon Shaw, a new patient. The visit is Thursday, August 20, at 10:30 AM, at 12 Cedar Street. Ask for the forms and the insurance card, and say how to change it. Don’t say why Devon’s coming.",
-   "points": 20,
+   "points": 12,
    "rubric": [
     {
      "criterion": "Gives the day, date and time",

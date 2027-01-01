@@ -220,6 +220,43 @@
    "kicker": "Medical Scheduling for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Template: Five Messages for the Whole Week",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A week before",
+       "text": "“[Office]: your visit is [day, date, time], [address]. Reply 1 for yes, 2 to change, or call [number].”"
+      },
+      {
+       "title": "The day before",
+       "text": "“[Office]: tomorrow, [time], [address]. Please bring [card, ID].”"
+      },
+      {
+       "title": "We missed you",
+       "text": "“[Office]: we missed you today. Is everything OK? Call [number], and we’ll find another time.”"
+      },
+      {
+       "title": "A slot’s open",
+       "text": "“[Office]: we have [day, time]. The first yes gets it. Reply 1 by [time].”"
+      },
+      {
+       "title": "Time to come back",
+       "text": "“[Office]: it’s time to book your next visit. Call [number], or book at [link].”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The address comes from the calendar, for that day. Don’t type it once and forget it."
+    }
+   ],
+   "notes": "Here are five messages, and they cover the whole week. The first one goes a week before, and there are three ways to answer. The next one's for the day before. It's short, and it says what to bring. The third one's for when they didn't come, and the first thing in it is, is everything okay? The fourth one's for the waitlist. And it says, the first yes gets it, so that nobody drives in and finds somebody else in the chair. And the last one's for people who should be coming back. It says, it's time to book. It doesn't say what for. And look at the little box that says, address. It should come from the calendar, for that day. Because if somebody types it once, and it stays there for ever, well. You'll see. And ask the office how each person's agreed to be contacted. Some people say, no texts. And then it's a phone call."
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "What’s Missing?",
@@ -323,6 +360,98 @@
   },
   {
    "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Worked Example: The Same Call, Two Ways",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Hi, you missed your 2:00. There’s a $25 fee. Do you want to rebook?”"
+      },
+      {
+       "title": "What he says",
+       "text": "“…No. It’s fine.” And he’s gone"
+      },
+      {
+       "title": "Good",
+       "text": "“Hi, it’s Mia from Cedar Street. We missed you at 2:00. Is everything OK?”"
+      },
+      {
+       "title": "What he says",
+       "text": "“My wife used to drive me. She’s in the hospital.”"
+      },
+      {
+       "title": "Then",
+       "text": "“I’m so sorry. Shall I ask if a video visit’s possible? Or is there a better day?”"
+      },
+      {
+       "title": "The log",
+       "text": "“2:20 PM. No ride, wife in hospital. Asked Dr. Sosa about video. Call back Thu.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Same minute, same man. One question found out why."
+    }
+   ],
+   "notes": "Here's one man, and one missed visit, and two phone calls. In the first one, it's all true. He did miss it, and there is a fee. But what does he say? He says, no, it's fine. And he doesn't come back. And nobody ever knows why. Now listen to the other one. We missed you. Is everything okay? And there's a little gap. And then he says, my wife used to drive me. And she's in the hospital. And now you know everything that you need. So you say that you're sorry, and you wait a second. And then you've got two ideas. Could it be a video visit? You'll ask the doctor. Or is there a better day? And you write it down, in a few words. No ride. And a day to call him back. And the fee? That's the manager's to think about. And when she reads that log, she'll know what to do.",
+   "check": {
+    "q": "He says, \"I was too scared to come.\" What do you do?",
+    "options": [
+     "Thank him for telling you, book again, and tell the nurse today",
+     "Tell him that there's nothing to be afraid of",
+     "Mark it \"refused\""
+    ],
+    "answer": 0,
+    "why": "The nurse can help with that. You can't promise him anything."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "When They’re Late",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "She’s booked at 10:00, for 15 minutes. It’s 10:12, and she’s just walked in."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Know the rule",
+       "text": "Many offices wait 10 or 15 minutes. Yours is written down somewhere"
+      },
+      {
+       "title": "Ask, don’t decide",
+       "text": "“Dr. Sosa, she’s here at 10:12. See her now, at 11:15, or another day?”"
+      },
+      {
+       "title": "Tell her kindly",
+       "text": "“The doctor can see you at 11:15. Would that work?”"
+      },
+      {
+       "title": "Is she unwell?",
+       "text": "New or worse: the nurse, before anything about time"
+      },
+      {
+       "title": "Tell the next people",
+       "text": "“We’re about 15 minutes behind. Thank you for waiting.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ten honest minutes are easier than thirty silent ones."
+    }
+   ],
+   "notes": "And in between, there are the ones who come late. She's booked at ten, and it's twelve minutes past, and she's running. So what do you do? First, know your office's rule. And then, you don't say, sorry, you're too late. You ask the doctor, and you give her the choices. Now, or at a quarter past eleven, or another day. And then you tell the patient what's possible, and you're kind about it, because she knows that she's late. But look at her first, or have Pam look at her. If she isn't well, that goes to the nurse, and nobody talks about the time. And there are other people, sitting there. So tell them. We're about fifteen minutes behind. People can be very patient when they know. It's when nobody says anything that they get angry. And you can text somebody who hasn't left home yet, and say, come a little later."
+  },
+  {
+   "layout": "content",
    "title": "The Reasons Are Gold",
    "blocks": [
     {
@@ -353,6 +482,61 @@
    ],
    "notes": "People have reasons. I had no ride. I couldn't get off work. I was scared of what she'd say. And you can do something about nearly all of them. But only if you ask, and only if you write it down. And then, once a month, look at the whole column. Is it always the same hour? Is it always the same doctor? Is it always the same kind of visit? One missed visit's bad luck. Four of the same kind is a clue.",
    "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Worked Example: Do the Numbers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "August at Cedar Street: 240 visits, and 18 no-shows."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The no-show rate",
+       "text": "18 ÷ 240 = 7.5%"
+      },
+      {
+       "title": "New patients",
+       "text": "40 booked, 8 didn’t come: 20%"
+      },
+      {
+       "title": "Everybody else",
+       "text": "200 booked, 10 didn’t come: 5%"
+      },
+      {
+       "title": "Bad",
+       "text": "“People are so rude in August.”"
+      },
+      {
+       "title": "Good",
+       "text": "“New patients miss four times as often. Could I call each one, two days before?”"
+      },
+      {
+       "title": "In September",
+       "text": "40 booked, 4 didn’t come: 10%. It worked"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Divide the ones who didn’t come by the ones who were booked. Then do it for each group."
+    }
+   ],
+   "notes": "Here's how you show somebody that it's getting better. In August, there were two hundred and forty visits, and eighteen people didn't come. Eighteen, divided by two hundred and forty, is seven and a half percent. And that's a number. It's all right. It doesn't tell you what to do. So cut it into groups. There were forty new patients, and eight of them didn't come. That's twenty percent! And for everybody else, it's only five. So it isn't August. And it isn't people being rude. It's the new ones. And now you've got an idea. What if somebody called each new patient, two days before, and said hello, and told them where to park? And you try it. And in September, it's ten percent. It's half. And you can put that on one line, and send it to the manager. And nobody asks again what you do all day.",
+   "check": {
+    "q": "50 booked at 8:00 AM, 10 didn't come. What's the no-show rate?",
+    "options": [
+     "20%",
+     "10%",
+     "5%"
+    ],
+    "answer": 0,
+    "why": "10 ÷ 50 = 0.20."
+   }
   },
   {
    "layout": "content",
@@ -640,6 +824,63 @@
    "kicker": "Medical Scheduling for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Worked Example: Fourteen Calls by 9:00",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "time",
+     "items": [
+      {
+       "icon": "lock",
+       "title": "7:08",
+       "text": "Close the day"
+      },
+      {
+       "icon": "stethoscope",
+       "title": "7:12",
+       "text": "The nurse’s list: 2 stars"
+      },
+      {
+       "icon": "phone",
+       "title": "7:15",
+       "text": "The stars: Dr. Patel"
+      },
+      {
+       "icon": "phone",
+       "title": "7:20",
+       "text": "Then the 8:00, the 8:15…"
+      },
+      {
+       "icon": "circle-check",
+       "title": "9:00",
+       "text": "12 reached, 2 not yet"
+      }
+     ],
+     "caption": "The stars first. Then the soonest visit."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad handover",
+       "text": "“I called everybody.”"
+      },
+      {
+       "title": "Good handover",
+       "text": "“14 visits: 2 with Dr. Patel, 10 moved, 2 not reached (Mr. Cole, Ana P.). One’s worse: with the nurse, 7:41.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "2 + 10 + 2 = 14. If it doesn’t add up, somebody’s standing at the door."
+    }
+   ],
+   "notes": "Here's that morning, with a clock. At eight minutes past seven, the day's closed. Four minutes later, the nurse has put two stars on it. And by a quarter past, those two are with Doctor Patel. And then it's the eight o'clock. And he's on the bus. So you call him, and the next one, and the next one. And by nine, you've reached twelve of them. And then somebody asks, how did it go? And the bad answer is, I called everybody. And did they all hear you? Now look at the good one. There were fourteen. Two are with the other doctor, and ten have moved, and two aren't reached, and here are their names. And it adds up. Two, and ten, and two. That's the test. If it comes to thirteen, then somewhere, there's somebody with a wet umbrella, pulling at a locked door. And one of them's got worse, and the nurse has her."
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Who Can Wait?",
@@ -769,6 +1010,70 @@
     "why": "The clinician decides what happens next."
    },
    "kicker": "Medical Scheduling for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "What You Say, and What You Leave",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "When they pick up",
+       "text": "“It’s Mia, from Dr. Sosa’s office. She’d like to see you again. Shall we find a day?” Check who it is first"
+      },
+      {
+       "title": "On a voicemail",
+       "text": "“This is Mia, from Cedar Street, for Ana. Please call me at [number].” And that’s all"
+      },
+      {
+       "title": "Bad voicemail",
+       "text": "“…about your overdue mammogram!”"
+      },
+      {
+       "title": "“I feel fine”",
+       "text": "“I’m glad. She still asked to see you. Is there anything that makes it hard to come?”"
+      },
+      {
+       "title": "“I go somewhere else now”",
+       "text": "“Thank you for telling me.” Log it, and tell the office"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Call at different times: one morning, one afternoon, one early evening."
+    }
+   ],
+   "notes": "So you've got the list, and you pick up the phone. And what do you say? If they answer, make sure that it's them. And then it's easy. She'd like to see you again. Shall we find a day? You aren't telling them off. It's an invitation. But most of the time, it's a machine. And you don't know who's going to listen to it. So you leave your name, and who it's for, and a number. And you stop. Listen to the bad one. About your overdue mammogram! And her son's in the kitchen. And when somebody says, oh, I feel fine, don't argue, and don't frighten them. Say, she still asked to see you. And then ask if something's making it hard. It may be the money, or the ride. And some of them have gone to another doctor, and that's fine. Write it down. And try at different times. If you always call at ten in the morning, you'll only ever reach people who don't work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "The Last Ten Minutes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before you close the laptop, go down this list:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Is there anybody from today who wasn’t seen, moved or called?",
+      "Tomorrow: all confirmed? Anyone who has to get ready?",
+      "Any open holes? Who on the waitlist fits?",
+      "Messages: anything that can’t wait until the morning?",
+      "Orders and referrals from today: all started, with a next date?",
+      "Write the handover: done, still open, who has it"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Done: 18 of 18. Open: Mr. Cole, no answer, try 8:15. Ruth has Ana’s question. 9:45 tomorrow is free.”"
+    }
+   ],
+   "notes": "And at the end, there are ten minutes that nobody sees. And they're worth more than any other ten. Was there anybody today who just disappeared? They weren't seen, and they weren't moved, and nobody called them. Then tomorrow. Is everybody confirmed? And is there anybody who can't have breakfast? Are there any holes, and who'd fit? Then the messages. You read them one last time, because there's sometimes something in there that can't wait until the morning. Then everything that the doctor ordered today. Has somebody started it? Has it got a date? And then three lines, for whoever's next. What's done. What's open. And who's got it. And you write it even if the next person's you. Because you, tomorrow morning, won't remember any of this."
   },
   {
    "layout": "content",
@@ -920,6 +1225,78 @@
   },
   {
    "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Never reading your own reminders",
+       "text": "Send each one to yourself, once a month, for every building"
+      },
+      {
+       "title": "“No-show”, and no reason",
+       "text": "Call, ask, and write their words"
+      },
+      {
+       "title": "Calling whoever calls the most",
+       "text": "Does it fit? Can they come? Who’s waited the longest?"
+      },
+      {
+       "title": "Choosing who can wait",
+       "text": "The nurse marks the list"
+      },
+      {
+       "title": "“I called everybody”",
+       "text": "Reached, moved, not yet. It has to add up"
+      },
+      {
+       "title": "“Call us in six months!”",
+       "text": "Book it, or put it on YOUR list"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the last six. They've never read their own reminders. And you'd be surprised how many offices haven't. Send each one to yourself, once a month, for every building. They press, no-show, and they don't ask. And then four people have the same reason, and nobody knows. They give the slot to the one who shouts. They look down a list, and they decide who can wait, because it looks obvious. And it does look obvious, until the day that it isn't. They say, I called everybody. And they say, call us in six months! And everybody means to. So it goes on your list, and not on hers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Scheduling for VAs",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, in Google Sheets and Docs. Make up an office with two buildings, and 30 visits."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make a log of 30 visits: day, time, building, new or not, came or not, reason",
+      "Give one group a secret problem. Work out each group’s rate: =no-shows/booked",
+      "Write the reminder for each building, and send both to your own phone",
+      "Make a waitlist of six, and choose who gets a 45-minute slot in 50 minutes. Say why",
+      "Write the day’s handover, and two lines for the manager: what you found, and one idea"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A month of scheduling on two pages, with a number and an idea"
+      },
+      {
+       "title": "Check it",
+       "text": "Each rate is no-shows divided by booked, for that group. Both addresses are right. The handover adds up"
+      }
+     ]
+    }
+   ],
+   "notes": "This is the last one, and it's a big one. It's about an hour. Make up an office with two buildings. And write down thirty visits, in a sheet. The day, and the time, and where, and if they're new, and if they came. And then hide something in it. Maybe everybody at eight o'clock's late, because of the bus. And then pretend that you don't know, and find it. Work out the rate for each group. It's the ones who didn't come, divided by the ones who were booked. Then write the two reminders, and really send them to your own phone. Read them on the bus. Is the address right? Then make a waitlist, and choose somebody, and say why. And then write the handover, and two lines for the manager. Here's what I found, and here's my idea. And if you put this next to the work from lessons four and five, you've got the whole job in one folder. Take it with you."
+  },
+  {
+   "layout": "content",
    "title": "Key Takeaways",
    "blocks": [
     {
@@ -945,24 +1322,25 @@
     "tool": "lab",
     "pack": "medical-va-06-scheduler-full-day",
     "title": "Keep the Day Full",
-    "note": "7 graded tasks"
+    "note": "8 tasks · about 25 minutes"
    },
    "title": "Practical: Keep the Day Full",
    "blocks": [
     {
      "type": "p",
-     "text": "At Cedar Street Family Medicine, a practice office, you’ll do 7 graded tasks:"
+     "text": "At Cedar Street Family Medicine, a practice office, you’ll do 8 graded tasks:"
     },
     {
      "type": "list",
      "items": [
       "Fix the reminders, and find the pattern in the no-shows",
+      "Work out the no-show rates",
       "Fill an empty slot from the waitlist",
       "Move a day when the doctor’s away"
      ]
     }
    ],
-   "notes": "This is the last Practical. In the Skills Lab, you've got a whole week at Cedar Street. Fix a reminder. Find out why people aren't coming. Fill a hole with the right person. And then the doctor's away, and there's a day to move. Everybody in there is made up. And when you're done, you can go back to Care Circle, and practice on a live calendar.",
+   "notes": "This is the last Practical. In the Skills Lab, you've got a whole week at Cedar Street. Fix a reminder. Find out why people aren't coming, and put a number on it. Fill a hole with the right person. And then the doctor's away, and there's a day to move. Everybody in there is made up. And when you're done, you can go back to Care Circle, and practice on a live calendar.",
    "part": "Practicals and Knowledge Check"
   },
   {

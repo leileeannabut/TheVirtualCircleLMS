@@ -1,0 +1,288 @@
+{
+ "title": "Three Hard Days at the Shoe Shop",
+ "skill": "Merging, calming, saying no, refunds and approvals",
+ "minutes": 25,
+ "brief": "Halden Shoes sells shoes online. You can refund up to $40. Above that, it’s Priya, the manager. Shoes can be changed for 30 days if they haven’t been worn outside. Refunds go back to the same card.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Two tickets, one man",
+   "prompt": "Read both. What goes in the note?",
+   "points": 16,
+   "source": {
+    "title": "Tickets 203 and 207",
+    "text": "203, MONDAY, 8:15 AM: “My shoes haven’t come. Order 5581. Tom Reyes”\n207, WEDNESDAY: “STILL NOTHING!!! Order 5581. I don’t want the money back. I need them by SATURDAY, it’s my daughter’s wedding. I’m at my sister’s now: 9 Elm Court, Dayton.”"
+   },
+   "fields": [
+    {
+     "label": "Which ticket do you keep?",
+     "kind": "exact",
+     "accept": [
+      "203",
+      "ticket 203",
+      "#203"
+     ],
+     "why": "The older one. It shows that he’s waited since Monday."
+    },
+    {
+     "label": "By which day does he need them?",
+     "kind": "text",
+     "accept": [
+      "Saturday",
+      "by Saturday",
+      "on Saturday"
+     ],
+     "why": "That’s the real deadline."
+    },
+    {
+     "label": "Where should they go now?",
+     "kind": "text",
+     "accept": [
+      "9 Elm Court",
+      "9 Elm Court, Dayton",
+      "Elm Court",
+      "Dayton",
+      "his sister's"
+     ],
+     "why": "It’s a new address, and it’s only in the second ticket. Check that it’s him before you change it."
+    },
+    {
+     "label": "Does he want his money back? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "He says so. He wants the shoes."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What’s under it?",
+   "prompt": "Match each message to what the person really wants.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "“Nobody EVER answers here!”",
+     "right": "To know that somebody has read it"
+    },
+    {
+     "left": "“My bank’s charged me twice, and my rent’s on Friday!”",
+     "right": "The extra money back before Friday"
+    },
+    {
+     "left": "“It’s the third pair with a broken zip. I’m tired.”",
+     "right": "A pair that lasts"
+    },
+    {
+     "left": "“I’ve explained this to four people!”",
+     "right": "Not to tell it again"
+    }
+   ],
+   "why": "Answer the wish, and the anger has nothing left to do."
+  },
+  {
+   "type": "spot",
+   "title": "Cool this reply down",
+   "prompt": "Priya’s nephew wrote this to Tom. Mark every line that makes it worse.",
+   "points": 16,
+   "segments": [
+    {
+     "text": "“Dear Tom,”",
+     "bad": false,
+     "why": "It’s his name. Good."
+    },
+    {
+     "text": "“We’re sorry you feel that way,”",
+     "bad": true,
+     "why": "It’s about his feelings, and not about the shoes."
+    },
+    {
+     "text": "“but it’s the delivery company’s fault.”",
+     "bad": true,
+     "why": "There’s a “but”, and there’s somebody else to blame."
+    },
+    {
+     "text": "“Your shoes are in Columbus tonight.”",
+     "bad": false,
+     "why": "It’s a fact, and it’s what he wanted to know."
+    },
+    {
+     "text": "“They’ll definitely be there tomorrow!”",
+     "bad": true,
+     "why": "He can’t promise that. It isn’t his van."
+    },
+    {
+     "text": "“I’ll write to you by noon tomorrow, either way.”",
+     "bad": false,
+     "why": "That’s a promise that he can keep."
+    },
+    {
+     "text": "“You should have ordered earlier.”",
+     "bad": true,
+     "why": "It’s for a wedding. Please."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Your decision, or Priya’s?",
+   "prompt": "Use the shop’s rules.",
+   "points": 14,
+   "buckets": [
+    "I can decide",
+    "Priya, today",
+    "Priya, NOW"
+   ],
+   "items": [
+    {
+     "text": "A $25 refund for a late delivery",
+     "bucket": 0,
+     "why": "It’s under $40."
+    },
+    {
+     "text": "$120 back for boots that have been worn outside",
+     "bucket": 1,
+     "why": "It’s over your limit, and it’s against the rule."
+    },
+    {
+     "text": "“I fell because of the heel. I’m at the hospital.”",
+     "bucket": 2,
+     "why": "Somebody’s hurt. It goes up at once."
+    },
+    {
+     "text": "Changing a size, after 10 days, never worn",
+     "bucket": 0,
+     "why": "It’s inside the 30 days."
+    },
+    {
+     "text": "“I’m a reporter. Is it true that…?”",
+     "bucket": 2,
+     "why": "The press always goes to the manager."
+    },
+    {
+     "text": "“I’ve disputed it with my card company”",
+     "bucket": 1,
+     "why": "The bank’s case has a deadline. Don’t refund it yourself."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The worn boots",
+   "prompt": "Ms. Falk wore her boots for six weeks, and now she wants to change them for another color. The rules say no. What do you write?",
+   "points": 10,
+   "options": [
+    {
+     "text": "“I can’t change them, because they’ve been worn outside. I can offer you 10% off another pair, if Priya agrees. Would you like me to ask?”",
+     "best": true,
+     "feedback": "It’s a clear no, a reason, and something that you can really do. And you’re asking before you promise."
+    },
+    {
+     "text": "“Unfortunately, it may not be possible at this time.”",
+     "best": false,
+     "feedback": "Is that a no? She’ll write again tomorrow."
+    },
+    {
+     "text": "“Sure, send them back!”",
+     "best": false,
+     "feedback": "You’re giving away something that isn’t yours."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Ask Priya",
+   "prompt": "Tom’s shoes are lost. New ones cost $95, and express delivery is $38. It’s Wednesday, and the last van for Saturday leaves on Thursday at 2:00 PM. Ask Priya for a yes, in one message.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "What you’re asking for, and how much",
+     "points": 4,
+     "keywords": [
+      "95",
+      "38",
+      "133"
+     ]
+    },
+    {
+     "criterion": "Why: lost, waiting since Monday, the wedding",
+     "points": 4,
+     "keywords": [
+      "lost",
+      "monday",
+      "wedding"
+     ]
+    },
+    {
+     "criterion": "By when you need the yes",
+     "points": 4,
+     "keywords": [
+      "thursday",
+      "2:00",
+      "noon"
+     ]
+    },
+    {
+     "criterion": "What you’ve told Tom",
+     "points": 4,
+     "keywords": [
+      "told",
+      "hear",
+      "tom"
+     ]
+    }
+   ],
+   "model": "Priya, please approve by noon on Thursday: a new pair for Tom Reyes ($95) and express delivery ($38). That’s $133. Ticket 203. His shoes are lost, he’s waited since Monday, and his daughter’s wedding is on Saturday. The last van leaves on Thursday at 2:00 PM. I’ve told Tom that he’ll hear from me by 1:00 on Thursday, either way."
+  },
+  {
+   "type": "write",
+   "title": "Nothing yet",
+   "prompt": "It’s 12:50 on Thursday. You told Tom, “by 1:00.” Priya hasn’t answered. You’ve called her office, and they’ll reach her by 1:30. Write to Tom.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "You kept your time",
+     "points": 4,
+     "keywords": [
+      "1:00",
+      "said",
+      "promised"
+     ]
+    },
+    {
+     "criterion": "The truth: there’s no answer yet",
+     "points": 4,
+     "keywords": [
+      "yet",
+      "don't have",
+      "waiting",
+      "no answer"
+     ]
+    },
+    {
+     "criterion": "What you’re doing about it",
+     "points": 4,
+     "keywords": [
+      "called",
+      "office",
+      "manager",
+      "1:30"
+     ]
+    },
+    {
+     "criterion": "A new time",
+     "points": 4,
+     "keywords": [
+      "1:45",
+      "2:00",
+      "by"
+     ]
+    }
+   ],
+   "model": "Hello Tom, I said that you’d hear from me by 1:00. I don't have an answer yet. I need my manager’s yes for a new pair, and I’ve called her office. They’ll reach her by 1:30. I’ll call you by 1:45, either way. I know that it’s for Saturday, and I haven’t stopped."
+  }
+ ],
+ "lesson": "customer-support-02-difficult",
+ "pass": 80
+}

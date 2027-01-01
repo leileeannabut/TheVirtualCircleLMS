@@ -1,0 +1,253 @@
+{
+ "title": "The Lamp Shop Inbox",
+ "skill": "Sorting, asking, ID checks, outages and handovers",
+ "minutes": 25,
+ "brief": "Brightside Lamps sells smart lamps online. You’re alone on the evening shift. Nora’s the manager. Urgent means that somebody could be hurt. High means money, or a device that’s dead.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Sort the inbox",
+   "prompt": "Which priority?",
+   "points": 16,
+   "buckets": [
+    "Urgent",
+    "High",
+    "Normal",
+    "Low"
+   ],
+   "items": [
+    {
+     "text": "“Small thing: the plug gets too hot to touch. Have a nice evening!”",
+     "bucket": 0,
+     "why": "A hot plug can start a fire. They’re only being polite."
+    },
+    {
+     "text": "“I WAS CHARGED TWICE!!!”",
+     "bucket": 1,
+     "why": "It’s money. Loud, and real, and nobody’s in danger."
+    },
+    {
+     "text": "“How do I change the color to warm white?”",
+     "bucket": 2,
+     "why": "A question, with an easy answer."
+    },
+    {
+     "text": "“You should make one shaped like a moon”",
+     "bucket": 3,
+     "why": "An idea. Say thank you."
+    },
+    {
+     "text": "“My lamp’s completely dead since Sunday”",
+     "bucket": 1,
+     "why": "Nothing works."
+    },
+    {
+     "text": "“IT SHOULD PLAY MUSIC, TOO!!!!”",
+     "bucket": 3,
+     "why": "It’s loud, and it’s still an idea."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Write the ticket",
+   "prompt": "Listen to the call, and fill in the ticket.",
+   "points": 16,
+   "source": {
+    "title": "The call, 7:40 PM",
+    "text": "“Hello, it’s Petra Lindqvist. I’ve moved, so my number’s 555-0177 now. My app says that the lamp’s ON. But it’s dark in here! It’s been like that since Tuesday, when we got the new router. I’ve changed the bulb twice. My husband says that it’s my fault.”"
+   },
+   "fields": [
+    {
+     "label": "What does she SEE in the app?",
+     "kind": "text",
+     "accept": [
+      "on",
+      "lamp on",
+      "the lamp is on",
+      "it says on",
+      "the lamp's on"
+     ],
+     "why": "The app says ON."
+    },
+    {
+     "label": "Since which day?",
+     "kind": "text",
+     "accept": [
+      "Tuesday",
+      "since Tuesday"
+     ],
+     "why": "And the next part of the sentence is the clue."
+    },
+    {
+     "label": "What changed on that day?",
+     "kind": "text",
+     "accept": [
+      "new router",
+      "router",
+      "the router",
+      "a new router",
+      "they got a new router"
+     ],
+     "why": "A new router. Start there."
+    },
+    {
+     "label": "What’s her new number?",
+     "kind": "exact",
+     "accept": [
+      "555-0177",
+      "5550177"
+     ],
+     "why": "Update the record that she’s already got."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "One question for everybody",
+   "prompt": "“My lamps aren’t working.” You can ask one thing first. Which one?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Is it all of them, or only one? And what color’s the light on the hub?”",
+     "best": true,
+     "feedback": "All of them means the internet or the hub. One means the lamp. It cuts the problem in half."
+    },
+    {
+     "text": "“Have you tried turning them off and on again?”",
+     "best": false,
+     "feedback": "Maybe they have. You don’t know what’s wrong yet."
+    },
+    {
+     "text": "“When did you buy them?”",
+     "best": false,
+     "feedback": "It’s useful for a warranty. It doesn’t tell you what’s wrong."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "The man in the rain",
+   "prompt": "Somebody wants to change an account. Mark every warning sign.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“Hi, it’s Oscar Dahl.”",
+     "bad": false,
+     "why": "A name isn’t a sign by itself. It doesn’t prove anything, either."
+    },
+    {
+     "text": "It comes from an address that isn’t on the account",
+     "bad": true,
+     "why": "Write to the one that’s on the record."
+    },
+    {
+     "text": "“Please change my email to this one”",
+     "bad": true,
+     "why": "Whoever has the email has the account."
+    },
+    {
+     "text": "“I need it in five minutes, I’m late!”",
+     "bad": true,
+     "why": "A hurry stops you from checking."
+    },
+    {
+     "text": "“I bought two lamps from you”",
+     "bad": false,
+     "why": "It’s ordinary. Lots of people have."
+    },
+    {
+     "text": "“Just tell me which email you’ve got, and I’ll say if it’s right”",
+     "bad": true,
+     "why": "He’s asking YOU for the answer."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Everybody at once",
+   "prompt": "Nine people write in 20 minutes: the app won’t open. Put your steps in order.",
+   "points": 14,
+   "steps": [
+    "Tell Nora now, with how many, and since when",
+    "Link the nine tickets to one main ticket",
+    "Send all nine the same message: we know, we’re on it, next news at 9:00",
+    "At 9:00, write again, even if it isn’t fixed",
+    "When it’s fixed, tell all of them, and then close the tickets"
+   ],
+   "why": "The manager first, because somebody has to start fixing it. And you keep the 9:00 promise, even with no news."
+  },
+  {
+   "type": "match",
+   "title": "Whose turn is it?",
+   "prompt": "Give each ticket its honest status.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "You’ve asked her for a photo",
+     "right": "Pending"
+    },
+    {
+     "left": "Nora has to approve a refund",
+     "right": "On hold"
+    },
+    {
+     "left": "You promised to call him at 8:00",
+     "right": "Open"
+    },
+    {
+     "left": "She wrote, “It works, thank you!”",
+     "right": "Solved"
+    }
+   ],
+   "why": "The status isn’t about how busy you are. It says whose turn it is."
+  },
+  {
+   "type": "write",
+   "title": "The handover",
+   "prompt": "Your shift’s over. Write the handover for Ben. 22 tickets are solved, and 5 are open. Ticket 77: the hot plug. You told her to unplug it, and Tier 2 will call her by 9:00 AM. You promised Petra an answer by noon. The app’s working again since 9:40.",
+   "points": 16,
+   "rubric": [
+    {
+     "criterion": "How many are solved and open",
+     "points": 3,
+     "keywords": [
+      "22",
+      "5 open",
+      "5"
+     ]
+    },
+    {
+     "criterion": "What to watch: the hot plug, and who has it",
+     "points": 5,
+     "keywords": [
+      "77",
+      "plug",
+      "tier 2",
+      "9:00"
+     ]
+    },
+    {
+     "criterion": "What you promised",
+     "points": 4,
+     "keywords": [
+      "petra",
+      "noon"
+     ]
+    },
+    {
+     "criterion": "The big problem, and that it’s over",
+     "points": 4,
+     "keywords": [
+      "app",
+      "9:40",
+      "working"
+     ]
+    }
+   ],
+   "model": "Hi Ben. 22 solved, 5 open. WATCH: ticket 77, a hot plug. She’s unplugged it, and Tier 2 calls her by 9:00 AM. Please check that they do. PROMISED: Petra Lindqvist gets an answer from us by noon. It’s probably her new router. FYI: the app was down, and it’s been working again since 9:40. All nine people have been told."
+  }
+ ],
+ "lesson": "customer-support-01-tickets",
+ "pass": 80
+}

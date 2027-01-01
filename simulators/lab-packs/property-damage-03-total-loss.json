@@ -164,29 +164,32 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Who gets what?",
-   "prompt": "Match the item to its meaning.",
+   "type": "choose",
+   "title": "They won’t move",
+   "prompt": "You’ve sent the right mileage, the sticker and three Sports. Northway says, “Our number is final.” Northway is the OTHER driver’s insurer. What do you give Ms. Hale?",
    "points": 12,
-   "pairs": [
+   "options": [
     {
-     "left": "Actual cash value",
-     "right": "What the car was worth just before the crash"
+     "text": "A note: “They’re impossible.”",
+     "best": false,
+     "feedback": "She can’t do anything with that."
     },
     {
-     "left": "Payoff letter",
-     "right": "What the lender is owed on a certain day"
+     "text": "The report, our three cars, both letters, every date, and the choices: a supervisor, a complaint to the state, or court.",
+     "best": true,
+     "feedback": "She can choose in five minutes."
     },
     {
-     "left": "Gap cover",
-     "right": "May pay when the loan is more than the value"
+     "text": "His policy, with the appraisal page marked.",
+     "best": false,
+     "feedback": "That’s for his own insurer. This is the other driver’s."
     },
     {
-     "left": "Salvage value",
-     "right": "What the wreck would sell for"
+     "text": "A note that Andre will take it.",
+     "best": false,
+     "feedback": "Nobody’s asked him, and it isn’t your decision."
     }
-   ],
-   "why": "Money questions come up on every total loss."
+   ]
   },
   {
    "type": "order",

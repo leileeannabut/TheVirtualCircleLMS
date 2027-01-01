@@ -42,29 +42,40 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Read the sign",
-   "prompt": "Match the sign to why it matters.",
+   "type": "fields",
+   "title": "Work backwards",
+   "prompt": "Tom wants 3 new customers. Use last month's numbers, and start at the end.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Last month",
+    "text": "1 call in 3 became a customer.\n1 reply in 2 became a call.\n10 of every 100 messages got a reply."
+   },
+   "fields": [
     {
-     "left": "Moved to a new office last month",
-     "right": "They're choosing new suppliers now"
+     "label": "How many calls do you need?",
+     "kind": "number",
+     "accept": [
+      "9"
+     ],
+     "why": "3 × 3."
     },
     {
-     "left": "12 job ads this month",
-     "right": "More people means more mess"
+     "label": "How many replies?",
+     "kind": "number",
+     "accept": [
+      "18"
+     ],
+     "why": "9 × 2."
     },
     {
-     "left": "A new office manager",
-     "right": "New people review old contracts"
-    },
-    {
-     "left": "A review: \"Great team, dirty kitchen\"",
-     "right": "The problem is already public"
+     "label": "How many messages?",
+     "kind": "number",
+     "accept": [
+      "180"
+     ],
+     "why": "18 is 10% of 180."
     }
-   ],
-   "why": "A sign gives you a reason to write."
+   ]
   },
   {
    "type": "fields",
@@ -73,7 +84,7 @@
    "points": 12,
    "source": {
     "title": "Three leads",
-    "text": "Harbor Design: 35 people, 2 miles. Moved last month. Office manager: Maria Chen.\nLumen Software: 60 people, 4 miles. No sign. Office manager: Joel Park.\nAsh & Co: 50 people, 6 miles. No sign. No name found."
+    "text": "Harbor Design: 35 people, 3 miles. Moved last month. Office manager: Maria Chen.\nLumen Software: 60 people, 8 miles. No sign. Office manager: Joel Park.\nAsh & Co: 50 people, 6 miles. No sign. No name found."
    },
    "fields": [
     {

@@ -160,6 +160,69 @@
    "kicker": "Bookkeeping for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: An Invoice, Before and After",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before: “Bright Street Cafe. Flowers. $303.10. Net 15. Thanks!”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Top",
+       "text": "Fern and Oak · Invoice 1051 · June 30, 2026"
+      },
+      {
+       "title": "To",
+       "text": "Accounts, Bright Street Cafe. Their order: Dana, May 28"
+      },
+      {
+       "title": "Line 1",
+       "text": "Table flowers, June 2, 9, 16 and 23: 4 × $60 = $240.00"
+      },
+      {
+       "title": "Line 2",
+       "text": "Delivery: 4 × $10 = $40.00"
+      },
+      {
+       "title": "Tax",
+       "text": "8.25% of $280.00 = $23.10"
+      },
+      {
+       "title": "Total",
+       "text": "$303.10. Due July 15, 2026"
+      },
+      {
+       "title": "How to pay",
+       "text": "[Pay now] or bank transfer. Use number 1051"
+      },
+      {
+       "title": "Questions?",
+       "text": "Mia, [email], [phone]"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "It’s the same $303.10. Now nobody has to ask a question before they pay."
+    }
+   ],
+   "notes": "Here's one invoice, before and after. Before, it says, flowers, three hundred and three dollars, ten, net fifteen. And the cafe's bookkeeper has never seen any flowers. So she's got to ask somebody, and it goes on a pile. Now look at the other one. It's got a number, and a date. It goes to accounts, and it says who ordered it, and when. Line one has the dates, and four times sixty. Line two's the delivery, four times ten. The tax is on its own line, and it's twenty-three dollars, ten. The total's the same. It's due on July fifteenth. And there's a button, and a name to call. It took three more minutes. And nobody at the cafe has to ask anybody anything. That's the whole secret. Every question that they've got to ask is another week.",
+   "check": {
+    "q": "3 deliveries at $40, plus 10% tax. What's the total?",
+    "options": [
+     "$132",
+     "$120",
+     "$130"
+    ],
+    "answer": 0,
+    "why": "3 × 40 = 120, and 10% of 120 is 12."
+   }
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "When’s It Due?",
@@ -242,6 +305,51 @@
    ],
    "notes": "The aging report sorts unpaid invoices by how late they are. Current, one to thirty days, thirty-one to sixty, sixty-one to ninety, and over ninety. Read it from the right. The oldest are the hardest to collect, so they come first. Check it every Friday. It takes five minutes, and it's often the most valuable five minutes of the week.",
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: Friday’s Aging Report",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Hill Hotel · $2,000",
+       "text": "Not due yet. Do nothing"
+      },
+      {
+       "title": "Bright Street Cafe · $600",
+       "text": "12 days late. Send the link again"
+      },
+      {
+       "title": "Mrs. Hale · $850",
+       "text": "47 days old. Call today"
+      },
+      {
+       "title": "Total owed",
+       "text": "$3,450"
+      },
+      {
+       "title": "Total late",
+       "text": "$600 + $850 = $1,450. That’s 42% of it"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Before you call, check that it wasn’t paid, and not matched",
+      "Does your report count from the due date, or the invoice date? Look at the settings",
+      "Write down each call: date, who, what they said"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad line for Lila: “Some people are late.” Good line: “$1,450’s late. I’m calling Mrs. Hale today.”"
+    }
+   ],
+   "notes": "Let's read a real one together. There are three names on it. Hill Hotel owes two thousand, and it isn't due yet, so leave them alone. The cafe owes six hundred, and it's twelve days late. That's a friendly little message, with the link. And Mrs. Hale owes eight hundred and fifty, and it's forty-seven days old. So she's the call. In all, people owe three thousand, four hundred and fifty. And one thousand, four hundred and fifty of it's late. Before you pick up the phone, check one thing. Did they already pay, and nobody matched it? Because that's a horrible phone call. And look at the settings, because some reports count from the day that it was due, and some count from the day that you sent it. Then tell the owner something that she can use. Not, some people are late. Say how much, and say what you're doing about it."
   },
   {
    "layout": "choose",
@@ -362,6 +470,39 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Template: Four Messages to Copy",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "3 days before",
+       "text": "“Hi [name], a quick note that invoice [number], $[amount], is due on [day]. Here’s the link: [link]. Thank you!”"
+      },
+      {
+       "title": "2 days late",
+       "text": "“Hi [name], this may have slipped by. Invoice [number], $[amount], was due on [day]. Here’s the link: [link].”"
+      },
+      {
+       "title": "After a call",
+       "text": "“Thank you for talking to me today. I’ve noted that you’ll pay $[amount] on [day].”"
+      },
+      {
+       "title": "30 days late (the owner says yes first)",
+       "text": "“We’ve written on [dates], and we haven’t heard from you. Please pay by [day], or call me, and we’ll work out a plan.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t threaten, and don’t add a late fee on your own. It has to be in the agreement, and the owner decides."
+    }
+   ],
+   "notes": "Here are four messages, and you can copy all of them. The first one goes out three days before. It's only a quick note, and there's the link. The second one's for two days late, and it says, this may have slipped by. It gives them a way to be forgetful, and not rude. The third one's for after a call. You write down what they promised, the amount and the day, and you send it to them. That's the one that gets you paid, because now it's in writing. And the last one's for when it's a month late, and the owner's said yes to it. It says when you've written, and it gives a day, and it still leaves the door open. Notice what isn't there. There's no threat. And there's no late fee, because you can't just make one up. It has to be in the agreement. And if anybody says the word lawyer, you stop, and you tell the owner."
+  },
+  {
+   "layout": "content",
    "title": "Worked Example: The Call",
    "blocks": [
     {
@@ -393,6 +534,57 @@
     "why": "A date is something you can write down and follow up. \"Soon\" isn't."
    },
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "When They Only Pay Some of It",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An $850 invoice. They’ve sent $500, and they say that one arch had the wrong roses."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Record what came",
+       "text": "Payment $500 on that invoice. It still shows $350"
+      },
+      {
+       "title": "2. Listen, and check",
+       "text": "Look at the order and the photos. Don’t argue, and don’t agree yet"
+      },
+      {
+       "title": "3. The owner decides",
+       "text": "Lila says: take off $90"
+      },
+      {
+       "title": "4. Make a credit note",
+       "text": "$90, for invoice 1042. Don’t change the old invoice"
+      },
+      {
+       "title": "5. What’s left",
+       "text": "$850 − $500 − $90 = $260. Send that, with a new date"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never just “fix” the invoice down to what they paid. Then nobody knows what happened."
+    }
+   ],
+   "notes": "Here's a harder one. The bill was eight hundred and fifty, and five hundred came. And the customer says, one of the arches had the wrong roses. So what do you do? One. Put in the five hundred that came, on that invoice, so it still shows three hundred and fifty. Two. Listen, and then look at the order, and at the photos. Don't argue, and don't say yes either, because it isn't your money. Three. Lila decides, and she says, take ninety off. Four. You make a credit note. It's like an invoice, backward. It says, ninety dollars off, for this reason. You don't go back and change the old invoice, because they've got a copy of it. And five, what's left? Eight fifty, minus five hundred, minus ninety, is two hundred and sixty. So you send them that, with a new date. And now anybody can see what happened.",
+   "check": {
+    "q": "A $600 invoice. They pay $400, and the owner agrees to take $50 off. What's still owed?",
+    "options": [
+     "$150",
+     "$200",
+     "$250"
+    ],
+    "answer": 0,
+    "why": "600 - 400 - 50 = 150."
+   }
   },
   {
    "layout": "choose",
@@ -601,6 +793,61 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Worked Example: Four Weeks of Cash",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Start with what’s in the bank. Add what should come in. Take off what has to go out."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Week 1",
+       "text": "$6,115 + $600 − $2,440 = $4,275"
+      },
+      {
+       "title": "Week 2",
+       "text": "$4,275 + $850 − $2,900 = $2,225"
+      },
+      {
+       "title": "Week 3",
+       "text": "$2,225 + $1,200 − $900 = $2,525"
+      },
+      {
+       "title": "Week 4",
+       "text": "$2,525 + $500 − $3,300 = −$275"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Only count money with a date on it. “Soon” is zero",
+      "Don’t forget the big, rare ones: insurance, tax, the loan",
+      "Update it every Friday. Put in what really happened"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "She’s $275 short in week 4. And it’s only week 1, so there’s time to fix it."
+    }
+   ],
+   "notes": "This is the page that owners love the most, and hardly anybody makes it for them. It's called a cash forecast, and it's only adding up. In week one, there's six thousand, one hundred and fifteen in the bank. Six hundred should come in, and two thousand, four hundred and forty has to go out. So you end with four thousand, two hundred and seventy-five. And that's where week two starts. And you keep going. And look at week four. It's minus two hundred and seventy-five. She's going to run out of money! And it's only week one, so it isn't a crisis. She can call a customer, or ask a supplier to wait for five days. Be strict about what you put in. If a customer says soon, that's nothing. It only counts when it's got a date. And look at last year, for the big bills that only come once. And every Friday, put in what really happened, and do it again.",
+   "check": {
+    "q": "The bank has $2,000. $700 is promised \"soon\", and bills of $2,300 are due this week. What do you show?",
+    "options": [
+     "$300 short",
+     "$400 left",
+     "Nothing until the $700 comes"
+    ],
+    "answer": 0,
+    "why": "2,000 - 2,300. \"Soon\" isn't a date, so it isn't counted."
+   }
+  },
+  {
+   "layout": "content",
    "title": "When Cash Is Tight",
    "blocks": [
     {
@@ -746,6 +993,48 @@
     "why": "Flowers are seasonal. Mother's Day falls in May, so compare it with another May."
    },
    "kicker": "Bookkeeping for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Reading a Balance Sheet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What she’s got",
+       "text": "Cash $3,675 + customers owe $3,450 + equipment $12,000 = $19,125"
+      },
+      {
+       "title": "What she owes",
+       "text": "Card $1,900 + suppliers $640 + loan $7,648 + sales tax $412 + deposits $500 = $11,100"
+      },
+      {
+       "title": "What’s hers",
+       "text": "$19,125 − $11,100 = $8,025"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Before you send it, ask four questions:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Does the cash match the reconciled bank balance?",
+      "Does “customers owe” match the aging report?",
+      "Does the loan match the bank’s letter?",
+      "Is anything below zero that shouldn’t be?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If one of them’s wrong, the Profit and Loss is probably wrong, too."
+    }
+   ],
+   "notes": "The Profit and Loss tells a story, and the balance sheet checks it. It's a photo of one day. On top, there's what she's got. Cash, and what customers owe her, and the cold room and the van. That's nineteen thousand, one hundred and twenty-five. Then there's what she owes, and that's eleven thousand, one hundred. And what's left is hers. Eight thousand and twenty-five. Most owners never look at it. But you should, because it's how you catch your own mistakes. So ask four questions. Is the cash the same as the bank, after you've reconciled it? Is what customers owe the same as the aging report? Is the loan the same as the bank's letter? And is anything below nought that can't be? If the cash says minus four hundred, something's in twice. Do that for five minutes before you send anything. It'll save you a red face."
   },
   {
    "layout": "content",
@@ -909,6 +1198,123 @@
   },
   {
    "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "The Folder for the Accountant",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once a year, the accountant needs it all. If you’ve kept up, it takes an hour."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The reports",
+       "text": "Profit and Loss, Balance Sheet, and the list of every entry, for the whole year"
+      },
+      {
+       "title": "The proof",
+       "text": "December statements and reconciliations: banks, cards, loans"
+      },
+      {
+       "title": "The big things",
+       "text": "Receipts for equipment. New loans, with the papers"
+      },
+      {
+       "title": "The people",
+       "text": "The contractor list with W-9s. Payroll reports"
+      },
+      {
+       "title": "The questions",
+       "text": "Anything still in “Ask My Accountant”"
+      },
+      {
+       "title": "The stock",
+       "text": "What was on the shelf on December 31"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Name it “2026 Year End, Fern and Oak”. Share it with a secure link, not by email."
+    }
+   ],
+   "notes": "And once a year, there's the big one. In January, the accountant's going to ask for everything. And if you've done every month, it's an hour of work. You need the reports, for the whole year. You need the proof, and that's the December statements for every bank account, and card, and loan, and your reconciliations. You need the receipts for anything big, like the new cooler, and the papers for any new loan. You need the contractor list, with the W nines. You need the list of things that nobody was sure about. And if it's a shop, somebody has to count what was on the shelves, on the last day of the year. Put it all in one folder, with a clear name. And share it with a secure link, because there are tax numbers in there. An accountant who gets a folder like that will tell all of their other clients about you. It happens a lot."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Waiting a month to send the invoice",
+       "text": "Send it on the day the work’s done"
+      },
+      {
+       "title": "Calling before you check",
+       "text": "Look for a payment that wasn’t matched"
+      },
+      {
+       "title": "Changing an invoice that’s been sent",
+       "text": "Make a credit note"
+      },
+      {
+       "title": "Paying a bill because it looks real",
+       "text": "Ordered? Arrived? Right price?"
+      },
+      {
+       "title": "Sending the report with no words",
+       "text": "Headline, why, coming up, one decision"
+      },
+      {
+       "title": "Telling the owner what to do",
+       "text": "Give two choices, with numbers. They choose"
+      }
+     ]
+    }
+   ],
+   "notes": "Six more, and then you're ready. People wait until the end of the month to send the invoice, and then they wait another month to be paid. Send it on the day. They call a customer who's already paid, and nobody had matched it. Look first. They go back and change an invoice that somebody's already got. Make a credit note. They pay a bill because it looks real, and it's got a logo. Ask the three questions. They send a report with forty-one pages, and not one word. Write five lines. And they tell the owner what to do. You've got the numbers, and she's got the shop. So give her two choices, and what each one costs. And let her choose."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bookkeeping for VAs",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes, in Google Docs and Sheets. Use a made-up cleaning company with three customers."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make an invoice: 3 visits at $120, 8% tax, a real due date",
+      "Make an aging report: $388.80 not due, $240 is 10 days late, $500 is 40 days late",
+      "Write the message for the $240, and what you’ll say on the phone about the $500",
+      "Make four weeks of cash from $2,000. Let one week go below zero",
+      "Write the owner’s one-page note, with one decision in it"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A whole month’s work to show: invoice, aging report, scripts, forecast and note"
+      },
+      {
+       "title": "Check it",
+       "text": "The invoice is $388.80. $1,128.80 is owed, and $740’s late"
+      }
+     ]
+    }
+   ],
+   "notes": "This is the last one, and it's the best one to show a client. It's about an hour. It's a made-up cleaning company, and it's got three customers. Make one good invoice. Three visits, at a hundred and twenty, and eight percent tax. And give it a real due date. Then make the aging report, with the three amounts on the slide. Write the little message for the one that's ten days late. And write down what you'll say on the phone, for the one that's forty days late. Then make four weeks of cash, and make one of them go wrong, on purpose, so that you've got something to warn her about. And then write the one page. To check it, the invoice should be three hundred and eighty-eight dollars, eighty. And seven hundred and forty's late. Then put it all in one folder, with the work from lessons one and two. Take it to an interview. Say that it's made up, and show them how you think."
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -961,7 +1367,7 @@
     "tool": "lab",
     "pack": "bookkeeping-03-reports",
     "title": "Get Fern and Oak Paid",
-    "note": "8 tasks · about 30 minutes"
+    "note": "8 tasks · about 35 minutes"
    },
    "title": "Practical: Get Fern and Oak Paid",
    "blocks": [
@@ -978,7 +1384,7 @@
       "Pay, hold or ask?",
       "Will it fit?",
       "Read the Profit and Loss",
-      "What Lila should hear",
+      "Four weeks of cash",
       "The one-page note"
      ]
     }

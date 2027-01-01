@@ -210,6 +210,61 @@
    "kicker": "Medical Admin for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Worked Example: Where $200 Goes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Leo’s visit. The practice’s list price is $200. The plan sends a letter called an EOB:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Charged",
+       "text": "$200"
+      },
+      {
+       "title": "The plan’s agreed price",
+       "text": "$160"
+      },
+      {
+       "title": "Taken off (“adjustment”)",
+       "text": "$200 − $160 = $40. Nobody pays it"
+      },
+      {
+       "title": "Leo’s copay",
+       "text": "$30"
+      },
+      {
+       "title": "The plan pays",
+       "text": "$160 − $30 = $130"
+      },
+      {
+       "title": "Check",
+       "text": "$40 + $30 + $130 = $200"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad: a $70 bill to Leo ($200 − $130). In network, he only owes the $30."
+    }
+   ],
+   "notes": "Here's what really happens to two hundred dollars. That's the practice's list price. But the practice is in Leo's network, and that means that they've agreed on a lower price with his plan. It's a hundred and sixty. So forty dollars just disappears. It's called an adjustment, and nobody pays it. Leo's copay's thirty. So the plan pays a hundred and thirty. And it all comes in a letter that's called an E O B. That's explanation of benefits. And it says at the top, this is not a bill, and everybody thinks that it's a bill. Now here's the mistake. Somebody sees two hundred, and a hundred and thirty paid, and they send Leo a bill for seventy. And that's wrong, and it usually breaks the agreement with the plan. He owes thirty. So always look for the agreed price, and check that the three parts add up.",
+   "check": {
+    "q": "Charge $180, agreed price $150, copay $25. What does the plan pay?",
+    "options": [
+     "$125",
+     "$155",
+     "$150"
+    ],
+    "answer": 0,
+    "why": "150 - 25. The other $30 is taken off."
+   }
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Who Picks the Code?",
@@ -286,6 +341,98 @@
    ],
    "notes": "These two words sound the same. They aren't. Rejected means the plan couldn't even read it properly. A wrong ID, a missing date. You fix it and send it again. Denied means they read it, and they said no. Maybe it isn't covered, or it came too late. That needs a decision, and maybe an appeal. So take it to Fiona.",
    "kicker": "Medical Admin for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Why Claims Come Back",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Member not found",
+       "text": "Look at the card: ID, name, birthday"
+      },
+      {
+       "title": "Not active on that date",
+       "text": "Ask the client for a new card"
+      },
+      {
+       "title": "No approval on file",
+       "text": "Look for the number. If there’s none, the manager"
+      },
+      {
+       "title": "Duplicate",
+       "text": "You sent two. Find out where the first one is"
+      },
+      {
+       "title": "Too late",
+       "text": "Denied. Did we have proof that we sent it in time? The manager"
+      },
+      {
+       "title": "Wrong place or extra code",
+       "text": "Was it a video visit? Ask the clinician or the biller"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Keep a list. If one reason comes up three times in a month, fix where it starts."
+    }
+   ],
+   "notes": "There are about six reasons, and they come back again and again. Member not found. That's the card, and you know that one. Not active on that date. They've changed their job, so ask for the new card. No approval on file. Maybe there is one, and somebody forgot to put the number on. So look for it. Duplicate. That means you've sent two, and the first one's sitting somewhere. Too late. That one hurts, because the plan's got a deadline. If you can prove that you sent it in time, there's hope, so take it to the manager. And then the little codes. A video visit often needs a different place, or an extra code. And you don't choose it. You ask. And then do something that most people never do. Count them. If it's the same reason, three times in a month, don't fix the claims. Fix the place where the mistake's born."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Worked Example: One Denial, Two Notes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“DENIED: no prior authorization. Appeal within 60 days of July 6.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad note",
+       "text": "“Ana’s claim was denied, what should I do?”"
+      },
+      {
+       "title": "What happened",
+       "text": "“Ana R., visit June 18, $160. Denied July 6: no approval on file.”"
+      },
+      {
+       "title": "What I found",
+       "text": "“I called them in May. Tom said that none was needed. Reference 55-2081.”"
+      },
+      {
+       "title": "The deadline",
+       "text": "“We can appeal until September 4.”"
+      },
+      {
+       "title": "What I need",
+       "text": "“Shall I prepare the letter, with the call reference? I haven’t billed Ana.”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The name and the number from May have just saved $160."
+    }
+   ],
+   "notes": "Here's a denial. It says, no prior authorization. And there's a line at the bottom that people don't read. You can ask them again, and it's called an appeal, and you've got sixty days. So that's until the fourth of September. Now, here are two notes to the manager. The bad one says, it was denied, what should I do? And now the manager has to go and find everything. And look at the good one. It's got who, and when, and how much, and why. And then it says what I found. I called them in May, and a man called Tom said that we didn't need one. And there's the number. Do you remember that, from lesson one? No name, and no number, means no proof. Well, here's the proof. And then the deadline. And one clear question. And it says that I haven't sent Ana a bill. That's a note that somebody can say yes to, in ten seconds.",
+   "check": {
+    "q": "A denial letter says \"appeal within 30 days.\" What do you write down first?",
+    "options": [
+     "The last date to appeal",
+     "The plan's address",
+     "The name of the client's doctor"
+    ],
+    "answer": 0,
+    "why": "If that day passes, nothing else helps."
+   }
   },
   {
    "layout": "choose",
@@ -405,6 +552,110 @@
    "kicker": "Medical Admin for VAs"
   },
   {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Worked Example: Which One First?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It’s Monday, July 6. This plan wants claims within 90 days of the visit."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "April 10, rejected, $160",
+       "text": "Day 90 is July 9. Three days! Do it now"
+      },
+      {
+       "title": "May 20, sent June 1, no answer, $160",
+       "text": "35 days quiet. Call today"
+      },
+      {
+       "title": "June 22, rejected, $320",
+       "text": "Day 90 is September 20. This week"
+      },
+      {
+       "title": "July 1, sent July 2, $160",
+       "text": "Four days. Leave it"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: start with the $320, because it’s the biggest."
+    },
+    {
+     "type": "callout",
+     "text": "First the deadline. Then the oldest. Then the biggest."
+    }
+   ],
+   "notes": "You've got four claims, and one hour. So which one's first? The biggest one's three hundred and twenty dollars, and everybody starts with that. But look at the dates. This plan wants a claim within ninety days of the visit. And the one from April's been rejected, and day ninety is Thursday. If you leave it until Friday, it's worth nothing. So it goes first. Then there's one that was sent on the first of June, and nobody's said a word. That's thirty-five days, and that isn't normal. So call. Then the big one. It's got until September, so this week's fine. And the last one only went on Thursday. Leave it alone. So that's the order. The deadline, and then the oldest, and then the biggest. And every plan has a different number of days. It could be ninety, and it could be a year. So write it at the top of your list.",
+   "check": {
+    "q": "Two rejected claims: one for $90 with 4 days left, and one for $500 with 60 days left. Which is first?",
+    "options": [
+     "The $90 one",
+     "The $500 one",
+     "The newest one"
+    ],
+    "answer": 0,
+    "why": "In four days, it's worth nothing. The other one can wait."
+   }
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Template: The Claims List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each claim that isn’t paid. Copy these columns:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Claim and client",
+       "text": "[C-1042] · [initials or ID]"
+      },
+      {
+       "title": "Visit and amount",
+       "text": "[06/09] · [$160]"
+      },
+      {
+       "title": "Plan, and last day to file",
+       "text": "[WBH] · [09/07]"
+      },
+      {
+       "title": "Status",
+       "text": "Sent · Rejected · Denied · Paid in part"
+      },
+      {
+       "title": "What happened",
+       "text": "[Rejected: member not found]"
+      },
+      {
+       "title": "What I did, and when",
+       "text": "[07/09: fixed the ID, sent again]"
+      },
+      {
+       "title": "Look at it again on",
+       "text": "[07/23]"
+      },
+      {
+       "title": "Who has it now",
+       "text": "[Me / Fiona / the plan]"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every row has a next date. If there’s no date, it’s been forgotten."
+    }
+   ],
+   "notes": "And here's the list, and you can make it in any spreadsheet that the practice has approved. Each row's one claim that hasn't been paid. Which one it is. When the visit was, and how much. Which plan, and the very last day that they'll take it. Where it is now. What happened. What you did, and on which day. And then the most important box of all. Look at it again on. Every row has to have a date in that one. Because a claim with no date isn't waiting. It's been forgotten. And then, who's got it now? Is it you, or the manager, or the plan? Sort it by the last day to file. And once a week, you start at the top, and you go down. It's the most boring hour of the week, and it's the hour that pays everybody."
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "What Do You Put Next to It?",
@@ -506,6 +757,28 @@
    ],
    "notes": "Do the appointment first, with the real time and length. Then the claim: the next number in the list, the code from the clinician, the charge, and the plan and member ID copied from the record. Then the invoice: the next number, the copay, and if the client has paid, the amount and the status. Don't skip a number, and don't use one twice.",
    "kicker": "Medical Admin for VAs"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "When the Money Comes In",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Match the payment to the claim: client, date, amount",
+      "2. Enter three things: what the plan paid, the adjustment, and what the client owes",
+      "3. Does it add up to the charge? If not, stop",
+      "4. Paid less than you expected? Look at the reason on the EOB, before you bill anybody",
+      "5. Client’s paid too much? Tell the manager. It’s their money, and it goes back"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "$200 charge: $130 plan + $40 adjustment + $30 client. What’s left: $0."
+    }
+   ],
+   "notes": "And then, one day, the money comes! And a lot of people think that that's the end. But you've got to put it in the right place. First, match it. One payment from a plan can be for twelve different people. So find the client, and the date. Then enter three things. What the plan paid. What was taken off. And what the client owes. And those three have to add up to the charge. If they don't, stop. Look at the letter. Maybe it went to the deductible. Maybe they've paid for the wrong day. Find out before you send anybody a bill. And sometimes, a client's paid too much. They paid a copay, and then the plan paid everything. That isn't a tip. It's their money, and it goes back. Tell the manager, and there are rules about how soon."
   },
   {
    "layout": "content",
@@ -654,6 +927,47 @@
   },
   {
    "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Five Numbers for Friday",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once a week, send the practice five lines. Here’s one week:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visits this week",
+       "text": "42"
+      },
+      {
+       "title": "Claims sent",
+       "text": "40. Two are waiting for a code from Dr. Lin"
+      },
+      {
+       "title": "Came back",
+       "text": "3 of 40. All fixed"
+      },
+      {
+       "title": "Older than 30 days",
+       "text": "6 claims, $960"
+      },
+      {
+       "title": "Clients owe",
+       "text": "$420, from 9 people"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "And one sentence: “Two of the three had old cards, so I’m asking for new cards this month.”"
+    }
+   ],
+   "notes": "The note every night is for tomorrow. And this one's for Friday, and it's for the owner. It's only five numbers. How many visits were there? Forty-two. And how many claims went out? Forty. So where are the other two? They're waiting for a code. That's a good question to ask every single week, because a visit with no claim is a visit for free. How many came back? Three. And what's older than thirty days? Six, and that's nine hundred and sixty dollars. And how much do the clients owe? And then you add one sentence, and it says what you've noticed, and what you're going to do about it. Most practices have never had this from anybody. It takes you ten minutes. And it's the reason that they'll keep you."
+  },
+  {
+   "layout": "content",
    "title": "What You Can Offer a Practice Now",
    "blocks": [
     {
@@ -780,6 +1094,78 @@
   },
   {
    "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Checking a copy against a copy",
+       "text": "Go back to the card"
+      },
+      {
+       "title": "Sending a second claim",
+       "text": "Correct the first one, and send that again"
+      },
+      {
+       "title": "Billing the client too early",
+       "text": "Wait for the EOB, and bill only what it says they owe"
+      },
+      {
+       "title": "Changing a code “to help”",
+       "text": "Ask the clinician. Always"
+      },
+      {
+       "title": "No date for the next look",
+       "text": "Put one on every claim"
+      },
+      {
+       "title": "Fixing the claim, but not the record",
+       "text": "Fix it where it was born, or it’ll be back next month"
+      }
+     ]
+    }
+   ],
+   "notes": "Six mistakes, and each one costs somebody money. They check a copy against a copy. You know where that goes. They send a second claim, because the first one's stuck, and now there are two that are stuck. They send the client a bill before the plan's answered, and it's the wrong amount, and now nobody trusts the next one. They change a code, to be helpful. And it's the one thing in this lesson that can end up in a court. Don't. They fix something, and they don't write down a day to look at it again. And they fix the claim, and they don't fix the record. And the next month, out comes the same mistake, and it's as fresh as a daisy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Admin for VAs",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "50 minutes, in Google Sheets. Make up six claims for made-up clients, with one plan. It wants them within 90 days."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make the claims list, with all eight columns. Put in two rejected, one denied, three sent",
+      "Last day to file: =visit date+90. Sort by it",
+      "Write what you’d do first, second and third, and why",
+      "Do the money for one: charge $220, agreed $170, copay $35",
+      "Write the note to the manager about the denied one, and Friday’s five numbers"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "You’ll have",
+       "text": "A working claims list, a note and a weekly report. It’s a sample for any practice"
+      },
+      {
+       "title": "Check it",
+       "text": "The plan pays $135, and $50 is taken off. Every row has a next date. The nearest deadline’s at the top"
+      }
+     ]
+    }
+   ],
+   "notes": "Now do it for real. It's about fifty minutes, in Google Sheets. Make up six claims. Use names that aren't anybody's. Put in all eight columns. Two of them have been rejected, one's been denied, and three are still out there. Then let the sheet do the work. The last day to file is the visit's date, plus ninety. And sort it by that. Now write down what you'd do first, and second, and third. And say why. Then do the money for one of them. The charge is two hundred and twenty, and the agreed price is a hundred and seventy, and the copay's thirty-five. So the plan pays a hundred and thirty-five, and fifty's taken off. And then write the note to the manager, with a deadline in it, and the five numbers for Friday. And check that every row's got a next date. Show this to a practice, and say, here's what you'd get every week."
+  },
+  {
+   "layout": "content",
    "kicker": "Wrap-Up",
    "title": "Key Takeaways",
    "blocks": [
@@ -824,6 +1210,36 @@
    ],
    "notes": "Time to practice. In Care Circle, do task four first. Find out why Farid's claim came back. Then task seven: bill Adele's visit, with three records that match. And then task eight, the huddle for Doctor Lin. Look at each client before you write. When you're done, free practice has no grade and no clock.",
    "part": "Practicals and Knowledge Check"
+  },
+  {
+   "layout": "practice",
+   "kicker": "🧪 Practical",
+   "title": "Practical: A Week on the Claims Desk",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Then, in the Skills Lab, run the claims desk at another practice for a week:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What do you do with it?",
+      "Read the EOB",
+      "Find the wrong digit",
+      "Which one first?",
+      "Check the invoices",
+      "It’s been quiet",
+      "Tell Fiona about the denial"
+     ]
+    }
+   ],
+   "practice": {
+    "tool": "lab",
+    "pack": "medical-va-03-claims-billing",
+    "title": "A Week on the Claims Desk",
+    "note": "7 tasks · about 30 minutes"
+   },
+   "notes": "And here's the second practical. In the Skills Lab, it's Monday, and you're on the claims desk at Birch Lane. You'll decide which ones you can fix, and which ones you can't. You'll read a letter from the plan, and find out who owes what. There's a wrong digit, and it's hiding in two places. You'll put five claims in the right order. And you'll write to the manager about one that was denied. It takes about half an hour. And it's very like a real Monday."
   },
   {
    "layout": "kc",

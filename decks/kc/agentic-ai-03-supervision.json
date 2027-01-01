@@ -39,15 +39,15 @@
   },
   {
    "id": "q4",
-   "q": "What is prompt injection?",
+   "q": "The agent refused your test attack, politely. It still has the \"send\" permission. What do you do?",
    "options": [
-    "A faster way to type",
-    "A paid feature",
-    "Instructions hidden in something the agent reads",
-    "A type of backup"
+    "Nothing, because it's shown you that it knows the rules",
+    "Thank it",
+    "Take away the permission",
+    "Write the same rule again, in capitals, at the top of the brief"
    ],
    "answer": 2,
-   "why": "An email, file or web page contains orders, and hopes the agent will follow them."
+   "why": "Rules can be talked around. A missing permission can't."
   },
   {
    "id": "q5",
@@ -75,27 +75,27 @@
   },
   {
    "id": "q7",
-   "q": "62 emails came in. 57 were labeled and 3 are waiting for you. What do you do?",
+   "q": "62 emails came in. 57 are labeled, and 3 are waiting for you. What do you do?",
    "options": [
     "Look for the 2 that are missing",
-    "Nothing. That's close enough",
-    "Run everything again",
-    "Delete the 3 that are waiting and start again"
+    "Nothing. 57 out of 62 is a very good score for one morning",
+    "Label 5 more",
+    "Run the agent on all 62 again, and hope that it finds them"
    ],
    "answer": 0,
-   "why": "62 - 57 - 3 = 2. The count tells you where to look."
+   "why": "62 - 57 - 3 = 2. Two emails that nobody's seen."
   },
   {
    "id": "q8",
-   "q": "Your sample scores were 10, 10, 9 and 7. What do you ask first?",
+   "q": "Nobody changed the brief, but the drafts are different today. What's your best test?",
    "options": [
-    "\"Who can I blame?\"",
-    "\"Should I sample fewer?\"",
-    "\"What changed?\"",
-    "\"Is it tired?\""
+    "Ask the agent whether it feels that it's changed since Monday",
+    "Write a new brief",
+    "Run the same 20 emails, and compare the score",
+    "Wait for a week, and see if the customers notice anything"
    ],
    "answer": 2,
-   "why": "A falling score usually means that a file, form, password or tool has changed."
+   "why": "The tool may have a new version. Your test set shows what it did."
   },
   {
    "id": "q9",
@@ -111,15 +111,15 @@
   },
   {
    "id": "q10",
-   "q": "Why keep the log after a mistake?",
+   "q": "The agent's summary said, \"One booking.\" The log shows that it tried to send the customer list. What do you learn?",
    "options": [
-    "To make the file bigger",
-    "To send it to customers",
-    "It's needed to restart the computer",
-    "It shows what happened and who was affected"
+    "Summaries are always correct, so the log must have a fault in it",
+    "Nothing was sent, so nothing",
+    "Turn off the log, because it's making everybody worry too much",
+    "Read the log, not only the summary"
    ],
    "answer": 3,
-   "why": "It's your evidence, and it shows you how to fix the cause."
+   "why": "The attacker had asked it to hide that, and it did."
   },
   {
    "id": "q11",

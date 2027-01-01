@@ -1,7 +1,7 @@
 {
  "title": "From Offer to First Month",
  "skill": "Rates, negotiation, agreements, invoices and first-month habits",
- "minutes": 30,
+ "minutes": 35,
  "brief": "Dana Hale wants to work with Joy: phone intake and calendar, 30 hours a week. Joy needs $700 a month, plus $200 for costs, taxes and savings.",
  "tasks": [
   {
@@ -34,30 +34,47 @@
    ]
   },
   {
-   "type": "choose",
-   "title": "The number",
-   "prompt": "Dana asks, \"What's your rate?\" Joy's rate is $9. She says…",
-   "points": 10,
-   "options": [
+   "type": "fields",
+   "title": "A flat price",
+   "prompt": "Dana asks, “Could you do my contact list for a flat price?” Help Joy to work it out. Then work out what happens if a monthly price has no limit.",
+   "points": 14,
+   "source": {
+    "title": "The notes",
+    "text": "CONTACT LIST: 12 hours of work, at $9 an hour. Joy adds $12 for surprises.\n\nANOTHER CLIENT: a flat $360 a month for “admin”.\nIn March, it was 40 hours. In June, it was 60 hours.\nJoy’s floor: $7.50"
+   },
+   "fields": [
     {
-     "text": "\"Whatever you think is fair.\"",
-     "best": false,
-     "feedback": "You've given the decision away."
+     "label": "The contact list: her price",
+     "kind": "money",
+     "accept": [
+      "120"
+     ],
+     "why": "12 × 9 = 108, and 12 more."
     },
     {
-     "text": "\"Why, what do others charge?\"",
-     "best": false,
-     "feedback": "It sounds unsure."
+     "label": "The other client: what she earned per hour in March",
+     "kind": "money",
+     "accept": [
+      "9"
+     ],
+     "why": "360 ÷ 40."
     },
     {
-     "text": "\"Nine, but I can do six.\"",
-     "best": false,
-     "feedback": "You've cut your own price."
+     "label": "And in June?",
+     "kind": "money",
+     "accept": [
+      "6"
+     ],
+     "why": "360 ÷ 60."
     },
     {
-     "text": "\"For intake calls and calendar work, my rate is $9 an hour.\"",
-     "best": true,
-     "feedback": "A number, a reason, then silence."
+     "label": "Is June under her floor? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "y"
+     ],
+     "why": "$6.00 is less than $7.50. Put a limit on the hours."
     }
    ]
   },
@@ -196,7 +213,7 @@
    "type": "write",
    "title": "End of day",
    "prompt": "Write Joy's message for today. She logged 14 calls, booked 3 consultations, is waiting for Mr. Ellis to confirm Thursday, wants to know if she may offer 4:30 on Fridays, and has 2 people to call back tomorrow.",
-   "points": 20,
+   "points": 14,
    "rubric": [
     {
      "criterion": "Covers done, waiting, need from you, and tomorrow",
@@ -246,7 +263,7 @@
    "type": "write",
    "title": "The first mistake",
    "prompt": "Joy told Mr. Ellis 2 PM, but the slot was 3 PM. She's called him, and 3 PM is fine. She'll now read each time back to callers. Write to Dana.",
-   "points": 20,
+   "points": 14,
    "rubric": [
     {
      "criterion": "Says plainly what happened, and that it was her mistake",

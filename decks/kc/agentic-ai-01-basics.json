@@ -27,27 +27,27 @@
   },
   {
    "id": "q3",
-   "q": "Which list names the five parts of an agent?",
+   "q": "The agent's drafts are polite, but they quote last year's prices. Which part do you fix?",
    "options": [
-    "Screen, keyboard, mouse, printer and internet speed",
-    "Name, logo, price, plan, password",
-    "Model, instructions, tools, memory, limits",
-    "Email, chat, phone, text, fax"
+    "Its model: it needs a newer and more expensive one",
+    "Its tone",
+    "Its sources: the file that it reads",
+    "Its level: move it up, so that it can choose the price itself"
    ],
    "answer": 2,
-   "why": "When an agent behaves badly, check those five one by one."
+   "why": "It's reading an old file. A cleverer model reads the same old file."
   },
   {
    "id": "q4",
-   "q": "What's the right order of the agent loop?",
+   "q": "A draft says, \"Friday at 9 is free.\" The log has no calendar step. What does that tell you?",
    "options": [
-    "Act, look, stop, decide",
-    "Decide, act, look, delete",
-    "Check, act, decide, look",
-    "Look, decide, act, check"
+    "It remembered the calendar from the last time that it ran",
+    "The log's broken",
+    "It's fine, because a draft can't do any harm to anybody",
+    "It never looked. Check before you approve"
    ],
    "answer": 3,
-   "why": "It looks at the situation, decides the next step, acts with a tool, and checks the result."
+   "why": "If a step isn't in the log, it didn't happen."
   },
   {
    "id": "q5",
@@ -63,15 +63,15 @@
   },
   {
    "id": "q6",
-   "q": "The agent quotes a price that isn't on the price list. What happened?",
+   "q": "A plan has 1,000 runs a month. The job's 60 emails a day, for 22 days. What do you tell the client?",
    "options": [
-    "It invented a fact instead of asking",
-    "It found a secret price list",
-    "The customer changed the price before sending it",
-    "Nothing. Estimates are fine"
+    "It's 320 runs over, so there'll be an extra cost",
+    "It's fine, because there are only 22 working days in it",
+    "It's free",
+    "You can't know anything until the first bill has come"
    ],
    "answer": 0,
-   "why": "It should stop and ask when the information isn't there."
+   "why": "60 x 22 = 1,320. Work it out before you switch it on."
   },
   {
    "id": "q7",

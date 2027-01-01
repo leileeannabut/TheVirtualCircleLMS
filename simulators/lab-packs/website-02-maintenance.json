@@ -6,29 +6,29 @@
  "tasks": [
   {
    "type": "choose",
-   "title": "The backup plan",
-   "prompt": "Which plan do you suggest for a site with daily bookings?",
+   "title": "Going back",
+   "prompt": "A plugin broke the site at 2:00 PM. Last night’s backup is good. 11 people have booked since then. What do you do?",
    "points": 10,
    "options": [
     {
-     "text": "Pictures only, every week",
+     "text": "Restore everything now. It’s quickest.",
      "best": false,
-     "feedback": "The bookings are in the database."
+     "feedback": "It is. And 11 people turn up for classes that you’ve never heard of."
     },
     {
-     "text": "None, because the host is reliable",
+     "text": "Wait until tomorrow, when it’s quiet.",
      "best": false,
-     "feedback": "Even good hosts fail."
+     "feedback": "Nobody can book until then."
     },
     {
-     "text": "Monthly, saved on the same server",
-     "best": false,
-     "feedback": "You could lose a month, and both copies at once."
-    },
-    {
-     "text": "Daily, files and database, stored somewhere else, tested twice a year",
+     "text": "Save the 11 bookings, then ask Theo to put back only the broken plugin.",
      "best": true,
-     "feedback": "Recent, complete, separate and proven."
+     "feedback": "You keep the bookings, and you undo only the thing that changed."
+    },
+    {
+     "text": "Update the other plugins, to see if it helps.",
+     "best": false,
+     "feedback": "Now there are two problems."
     }
    ]
   },

@@ -5,33 +5,48 @@
  "brief": "It's June 18. Keystone Title has sent the title commitment for 18 Willow Lane. Lena Ortiz closes on July 15, and she plans to build a pool. You chase the list. The attorney reads the exceptions.",
  "tasks": [
   {
-   "type": "match",
-   "title": "In plain words",
-   "prompt": "Match each word to its meaning.",
+   "type": "fields",
+   "title": "Two loans to pay off",
+   "prompt": "The closing’s on July 20. Work out what Keystone has to pay.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Two payoff letters",
+    "text": "First loan: $182,400.00 good through July 15. Then $24.00 a day.\nCredit line: $11,300.00 good through July 15. Then $2.00 a day.\nNote: the credit line stays open until the owner signs a request to close it."
+   },
+   "fields": [
     {
-     "left": "Title",
-     "right": "The right to own the property"
+     "label": "First loan on July 20",
+     "kind": "money",
+     "accept": [
+      "182520"
+     ],
+     "why": "5 x $24 = $120."
     },
     {
-     "left": "Deed",
-     "right": "The paper that transfers ownership"
+     "label": "Credit line on July 20",
+     "kind": "money",
+     "accept": [
+      "11310"
+     ],
+     "why": "5 x $2 = $10."
     },
     {
-     "left": "Lien",
-     "right": "A debt attached to the property"
+     "label": "The two together",
+     "kind": "money",
+     "accept": [
+      "193830"
+     ],
+     "why": "182,520 + 11,310."
     },
     {
-     "left": "Easement",
-     "right": "Someone else's right to use part of the land"
-    },
-    {
-     "left": "Requirement",
-     "right": "Something to finish before closing"
+     "label": "Does paying the credit line to zero close it? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "The owner has to ask for it to be closed."
     }
-   ],
-   "why": "You'll explain these to clients every week."
+   ]
   },
   {
    "type": "spot",

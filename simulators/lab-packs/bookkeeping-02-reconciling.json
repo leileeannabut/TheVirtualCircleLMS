@@ -1,7 +1,7 @@
 {
  "title": "Close May for Fern and Oak",
  "skill": "Matching a statement, timing differences, error tests and month-end notes",
- "minutes": 30,
+ "minutes": 35,
  "brief": "It's June 2. You're reconciling May for Lila's flower shop. The books are on accrual, and Mr. Osei, the accountant, wants the month closed by Friday.",
  "tasks": [
   {
@@ -120,29 +120,50 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Name the problem",
-   "prompt": "Match what you see to what it means.",
-   "points": 12,
-   "pairs": [
+   "type": "fields",
+   "title": "Open the payout",
+   "prompt": "One deposit came in from the payment app. Use the report to record it properly.",
+   "points": 16,
+   "source": {
+    "title": "Payout report, May 22",
+    "text": "Sales: $820.00 (14 payments)\nRefunds: $45.00 (1 customer)\nFees: $24.60\nDeposit to the bank: ?"
+   },
+   "fields": [
     {
-     "left": "The difference divides by 9",
-     "right": "Two digits were swapped"
+     "label": "Sales to record",
+     "kind": "money",
+     "accept": [
+      "820"
+     ],
+     "why": "The full amount that customers paid."
     },
     {
-     "left": "The difference is exactly twice one entry",
-     "right": "It was entered on the wrong side"
+     "label": "Fees to record",
+     "kind": "money",
+     "accept": [
+      "24.60",
+      "24.6"
+     ],
+     "why": "An expense, on its own line."
     },
     {
-     "left": "The opening balance is wrong",
-     "right": "Someone changed an old month"
+     "label": "What should reach the bank?",
+     "kind": "money",
+     "accept": [
+      "750.40",
+      "750.4"
+     ],
+     "why": "820 − 45 − 24.60."
     },
     {
-     "left": "A check from March is still open",
-     "right": "Call and ask if it was received"
+     "label": "The bank shows $700.40. How much is missing?",
+     "kind": "money",
+     "accept": [
+      "50"
+     ],
+     "why": "750.40 − 700.40. Ask the app, with the report in your hand."
     }
-   ],
-   "why": "Each clue points to a different first test."
+   ]
   },
   {
    "type": "choose",
@@ -209,7 +230,7 @@
    "type": "write",
    "title": "The month-end note",
    "prompt": "Write to Lila: May is reconciled. You found a double charge of $29 from the design app, and an unknown charge, ELX DIGITAL, for $149.99. You need to know if it's hers.",
-   "points": 20,
+   "points": 16,
    "rubric": [
     {
      "criterion": "Says that May is reconciled",

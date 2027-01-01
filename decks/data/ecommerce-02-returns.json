@@ -188,6 +188,57 @@
   },
   {
    "layout": "content",
+   "title": "Template: The Return Log",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each return. Nobody’s finished until the last box is full."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Who and what",
+       "text": "Order [no.] · [name] · [SKU] · [how many]"
+      },
+      {
+       "title": "When",
+       "text": "Ordered [date] · asked [date] · days: [ ] · in time? [Y/N]"
+      },
+      {
+       "title": "Why",
+       "text": "[changed mind / broken / wrong item / too small]. Their words: [ ]"
+      },
+      {
+       "title": "The money",
+       "text": "Paid after discount $[ ] − label $[ ] = refund $[ ]. Yes from [ ]"
+      },
+      {
+       "title": "Arrived back",
+       "text": "[date] · looks [new / used / broken] · photo [link]"
+      },
+      {
+       "title": "The end",
+       "text": "Money sent [date] · back in the count [date, who]"
+      }
+     ]
+    }
+   ],
+   "notes": "This is the log, and there's one row for each one that comes back. Who was it, and what was it? When did they order it, and when did they ask? And let the sheet count the days. And why? And write it in their own words, because in a month, you're going to read them all together. Then there's the money, and how you got to it, and who said yes. Then the day that it came home, and what it looked like. And take a photo. And then look at the last box. It's got two dates in it. There's the day that we sent the money, and there's the day that it went back in the count. And there's somebody's name there. So if that box is half empty, you're not finished. And do keep an eye on that box. You may be glad of it, later on.",
+   "check": {
+    "q": "Five boards came back this month, and four people wrote \"smaller than I thought\". What do you do?",
+    "options": [
+     "Show Wren, and fix the listing",
+     "Nothing, they're refunded",
+     "Stop taking returns"
+    ],
+    "answer": 0,
+    "why": "The reasons tell you what to mend."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "What Aiko Gets Back",
    "blocks": [
     {
@@ -214,6 +265,104 @@
     }
    ],
    "notes": "Let's do one with made-up numbers. Somebody returns a blanket that cost seventy-five dollars. Take away the six-dollar label. We refund sixty-nine. The eight dollars of shipping they paid at the start isn't part of it. Write the numbers in the email, so nobody is surprised.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Things, One Code",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ben bought a bowl ($60) and a towel ($40), with 20% off. He sends back the towel. It’s new, and it’s in time."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Wrong",
+       "text": "$40 − $6 label = $34. But he never PAID $40"
+      },
+      {
+       "title": "1. What did he pay for it?",
+       "text": "20% of $40 is $8. So $40 − $8 = $32"
+      },
+      {
+       "title": "2. Take off the label",
+       "text": "$32 − $6 = $26"
+      },
+      {
+       "title": "3. Is anything else different?",
+       "text": "The code needed $75 or more, and now he’s only kept $60. The policy decides. Ask Wren once, and write it down"
+      },
+      {
+       "title": "The email",
+       "text": "“Your towel was $32 after the 20% off. Less the $6 label, that’s $26, back to the card you used.”"
+      },
+      {
+       "title": "Check",
+       "text": "$34 would have given away $8. Ten of those is $80"
+      }
+     ]
+    }
+   ],
+   "notes": "This is the one that everybody gets wrong. Ben bought a bowl and a towel, and it was a hundred dollars. And he had a code, so he got twenty per cent off. And now the towel's coming back. And the towel's forty dollars. So it's forty, less six for the label, and that's thirty-four? No! He never paid forty. He had twenty per cent off. So he paid thirty-two. And thirty-two, less six, is twenty-six. And that's what he gets. And here's a hard one. The code was only for seventy-five dollars or more. And now he's only got a sixty-dollar bowl. So does he still get his twenty per cent? Some shops say yes, and some say no. So ask Wren once, and write it in the policy. And show him the sum in the email. Then he can check it, and he won't have to ask.",
+   "check": {
+    "q": "She paid with 10% off. The $50 throw comes back, and the label's $6. What's the refund?",
+    "options": [
+     "$39",
+     "$44",
+     "$45"
+    ],
+    "answer": 0,
+    "why": "She paid $45. Less $6 is $39."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Money, Swap, or Credit?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Money back",
+       "text": "To the SAME card. It can take a week or more to show up. Say so"
+      },
+      {
+       "title": "A swap",
+       "text": "Two jobs: a return, and a new order. Is the new one in stock? Keep one for her"
+      },
+      {
+       "title": "Shop credit",
+       "text": "Only if she chooses it, or the policy says so. Write down the code and the amount"
+      },
+      {
+       "title": "Keep it, and get some back",
+       "text": "A tiny scratch? “Keep it, and we’ll give you $10 back?” Wren decides"
+      },
+      {
+       "title": "“Send it to my other card”",
+       "text": "Say no, kindly. It’s a well-known trick. Tell Wren"
+      },
+      {
+       "title": "Refunded already?",
+       "text": "Look first. Paying twice is easy"
+      }
+     ]
+    }
+   ],
+   "notes": "There's more than one way to end it. There's money back, and it goes to the same card that she paid with. And it isn't there in a minute. It can take a week, or even longer, so tell her, or she'll write on Tuesday. Then there's a swap. And a swap's really two things. One's coming home, and one's going out. So put one on the side for her, before somebody else buys it. Then there's shop credit, but don't push it at her. And sometimes, it's only a little scratch, and Wren might say, keep it, and have ten dollars back. And then it doesn't need to travel at all. And then there's this one. Could you send it to my other card? And it sounds so reasonable. But it's an old trick, and it's often a stolen card. So it's always the same card. And look before you pay. Did somebody do it this morning?",
+   "check": {
+    "q": "\"Please refund me to a different card,\" he writes. What do you say?",
+    "options": [
+     "\"We can only send it back to the card that you used,\" and tell Wren",
+     "\"Of course, what's the number?\"",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "It's a common trick, and you never take card numbers."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -372,6 +521,57 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Can We Afford 20%?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One candle, $25. Wren’s thinking about 20% off, with free shipping."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "With no sale",
+       "text": "$25 − $11 candle − $4 post − $1 card fee = $9 left"
+      },
+      {
+       "title": "With 20% off",
+       "text": "$20 − $11 − $4 − $1 = $4 left"
+      },
+      {
+       "title": "So",
+       "text": "She has to sell more than twice as many to make the same: 9 ÷ 4 = 2.25"
+      },
+      {
+       "title": "Two codes at once?",
+       "text": "20% AND $5 off: $15 − $16 = she pays $1 to sell it"
+      },
+      {
+       "title": "Ask Wren",
+       "text": "“Turn off using two codes together? And a $75 minimum, so the post’s paid once?”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You don’t decide. You do the sum, before midnight."
+    }
+   ],
+   "notes": "Twenty per cent off sounds so small. But it's twenty per cent of the price, and not of what's left. So let's look. A candle's twenty-five dollars. And it costs eleven, and it's four to post it, and a dollar for the card. So there are nine dollars left. Now take off twenty per cent. It's twenty dollars. And it still costs eleven, and four, and one. So there are four dollars left. It was nine! So she's got to sell more than twice as many, and pack them all, to get the same. And what if somebody's got two codes? There's twenty per cent, and there's five dollars off for the newsletter. So it's fifteen dollars. And it costs sixteen. And Wren's paying people to take her candles. So look for the little box that says, can be used with other codes. And you don't decide about any of it. You just do the sum, and you show her.",
+   "check": {
+    "q": "A $40 throw costs $22, plus $6 to post and pay for. With 25% off, what's left?",
+    "options": [
+     "$2",
+     "$12",
+     "$8"
+    ],
+    "answer": 0,
+    "why": "$30 minus $28."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Test the Math",
    "blocks": [
     {
@@ -508,6 +708,63 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Where’s the Line?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "How do you find the line for the clay apron?"
+    },
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "chart-column",
+       "title": "Sold: 90 in 30 days",
+       "text": "3 a day"
+      },
+      {
+       "icon": "calendar",
+       "title": "× 14 days to arrive",
+       "text": "42"
+      },
+      {
+       "icon": "umbrella",
+       "title": "+ 5 days, just in case",
+       "text": "15"
+      },
+      {
+       "icon": "flag",
+       "title": "= The line",
+       "text": "57"
+      }
+     ],
+     "caption": "Sold each day × days to wait, and a bit more."
+    },
+    {
+     "type": "list",
+     "items": [
+      "58 on the shelf? Wait. 56? Order today",
+      "A sale’s coming? Then it isn’t 3 a day. Use last year’s sale",
+      "Look at the line again every 3 months, and when the supplier gets slower"
+     ]
+    }
+   ],
+   "notes": "So who says where the line is? You can work it out. Look at the last thirty days. We sold ninety aprons, so that's three a day. And the lady who makes them takes fourteen days. And three times fourteen is forty-two. So if we order when there are forty-two, the last one goes out of the door just as the new ones come in. And that's lovely, if nothing ever goes wrong. And it does. So we add five days more, just in case, and that's fifteen. And forty-two and fifteen is fifty-seven. And that's the line. But it isn't for ever. If there's a sale, you won't sell three a day. You may sell thirty. So look at what happened last year. And look at it again every three months, because the apron lady might get slower. Or she might have twins.",
+   "check": {
+    "q": "You sell 2 a day. It takes 9 days to arrive, and you want 3 days extra. Where's the line?",
+    "options": [
+     "24",
+     "18",
+     "12"
+    ],
+    "answer": 0,
+    "why": "2 times 9 is 18, and 2 times 3 is 6."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "How Many to Order?",
    "blocks": [
     {
@@ -534,6 +791,53 @@
     }
    ],
    "notes": "Wren's rule is simple. Order enough to reach twice the reorder point. So say the line is ten, and we have four left. Twice ten is twenty. Twenty minus four is sixteen. Order sixteen. Another shop may have another rule, so ask. But always show how you got the number.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "One Shelf, Two Shops",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are 5 boards. Wren’s own shop says 5. The marketplace says 5. At 9:00, she sells 3 in one place, and 4 in the other."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What happened?",
+       "text": "3 + 4 = 7. She’s got 5. Two people have paid for nothing"
+      },
+      {
+       "title": "Today",
+       "text": "Tell both, now: a new date, or all their money back. Who ordered last?"
+      },
+      {
+       "title": "One real number",
+       "text": "Let one system send the count to the other. Ask which one’s the boss"
+      },
+      {
+       "title": "If it can’t",
+       "text": "Keep a few back: show 3 in one shop, and 2 in the other"
+      },
+      {
+       "title": "Every morning",
+       "text": "Compare the two counts for the ten best sellers"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's the one that hurts a lot of shops. There are five boards on the shelf. And the shop says five, and the marketplace says five. So it looks as if there are ten. And in the morning, three go here, and four go there. And now seven people have paid, and there are five boards. And on a marketplace, if you cancel, they count it against you. So first, you write to the two who ordered last, today. They can wait, or they can have all of their money back. And then you mend it. The best thing's to let one system tell the other one. And you've got to know which one's the boss. And if they can't talk to each other, then share the boards out. Three here, and two there. It's not clever, but nobody gets a letter saying sorry.",
+   "check": {
+    "q": "One candle's left. It's for sale in two shops that don't share a count. What do you do?",
+    "options": [
+     "Show it in only one of them",
+     "Leave it in both, and hope",
+     "Order 100"
+    ],
+    "answer": 0,
+    "why": "One thing on one shelf can only be sold once."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -733,6 +1037,173 @@
     "answer": 0,
     "why": "The shop doesn't sell it any more."
    },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Open the Box",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "choose",
+     "items": [
+      {
+       "icon": "package",
+       "title": "It’s come back. Look inside",
+       "text": ""
+      },
+      {
+       "icon": "badge-check",
+       "title": "New, and all there",
+       "text": "Shelf. Add 1 to the count"
+      },
+      {
+       "icon": "triangle-alert",
+       "title": "Broken, or used",
+       "text": "NOT on the shelf. Photo. Ask Wren"
+      },
+      {
+       "icon": "circle-question-mark",
+       "title": "Not what we sent",
+       "text": "Photo of the box and label. Don’t refund yet"
+      }
+     ],
+     "caption": "Money, then shelf, then count. All three, the same day."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Add it under the right code: APR-CLAY-R, not just “apron”",
+      "Broken on the way? Keep the box. The carrier may want to see it"
+     ]
+    }
+   ],
+   "notes": "So now we know what happens if you write, later, on a box. So here's what to do with the next one. Open it, on the same day. If it's new, and it's all there, it goes on the shelf, and somebody adds one to the count. And it's got to be the right one. If a clay apron comes home, and you add a red one, then you've got two wrong numbers. If it's broken, or somebody's been cooking in it, then it doesn't go on the shelf. Take a photo, and ask Wren. And once in a while, you open it, and it's a brick. It's really true. Or it's an old one. So take a photo of the box, and the label, and what was in it. And don't send the money yet, and don't shout. Just tell Wren what you can see.",
+   "check": {
+    "q": "An apron comes back with a tomato stain. What do you do?",
+    "options": [
+     "Keep it off the shelf, take a photo, and ask Wren",
+     "Put it back in stock",
+     "Refund it, and say nothing"
+    ],
+    "answer": 0,
+    "why": "The next customer mustn't get it, and Wren decides about the money."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Count a Little Every Week",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Don’t count the whole shop once a year. Count ten things every Friday."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The computer says",
+       "text": "Candles 24 · Clay aprons 12 · Oak boards 5"
+      },
+      {
+       "title": "Milo counts",
+       "text": "Candles 24 · Clay aprons 11 · Oak boards 6"
+      },
+      {
+       "title": "The difference",
+       "text": "0 · −1 · +1"
+      },
+      {
+       "title": "Find out why",
+       "text": "One apron’s in the photo box. One board came back, and nobody said"
+      },
+      {
+       "title": "Change the number",
+       "text": "With a reason, a date, and a name. Never just type over it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If it’s always the same thing that’s wrong, it isn’t the count. It’s a step that we’re missing."
+    }
+   ],
+   "notes": "You could close the shop in January, and count every single thing. And people do, and they cry. Or you can count ten things, on a Friday. Start with the ones that sell the best. The computer says what it thinks, and then Milo goes and looks. And don't tell him the number first! If you say, there should be twelve, he'll find twelve. And then you look at the difference. There's an apron missing, and there's a board too many. And then you find out why. The apron's in the box with the camera. And the board came home, and nobody said so. Now you can change the number. And write down why, and when, and who. And if it's wrong every week, and it's always the same one, then don't just keep mending it. There's a hole somewhere. Go and find it.",
+   "check": {
+    "q": "The computer says 12. Milo counts 11. What do you do?",
+    "options": [
+     "Look for the reason, then change it, with a note",
+     "Change it to 11, and say nothing",
+     "Trust the computer"
+    ],
+    "answer": 0,
+    "why": "The reason stops it from happening again."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Refunding the full price after a discount",
+       "text": "Refund what they PAID"
+      },
+      {
+       "title": "Money sent, count forgotten",
+       "text": "Money, shelf, count"
+      },
+      {
+       "title": "20% typed as $20",
+       "text": "Buy one yourself first"
+      },
+      {
+       "title": "Order when it’s zero",
+       "text": "Work out the line"
+      },
+      {
+       "title": "A promise that isn’t yours",
+       "text": "Ask Wren. Then promise"
+      },
+      {
+       "title": "Starting with the first email",
+       "text": "Start with what you can’t undo"
+      }
+     ]
+    }
+   ],
+   "notes": "And these are the six that'll cost her money. You give back the whole price, and they'd had twenty per cent off. So look at what they paid. You send the money, and you feel good, and the candle's in a box. So it's money, and then the shelf, and then the count. You type a twenty, and you don't look at what's next to it. So buy the first one yourself. You wait until there aren't any left, and then you order. And the candle lady takes nine days. You feel so sorry for Lottie that you say, oh, go on then. And it isn't your shop. So ask, and then promise. And on the maddest day of the year, you start at the top, because it's tidy. And number nineteen's box is on the trolley. So first it's the ones that you can't take back.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 60 minutes. Free: Google Sheets and Google Docs. All made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make the Return Log. Add 6 returns: 2 changed their mind, 1 broken, 1 wrong item, 1 too late, 1 with 20% off",
+      "2. Let the sheet count the days, and the refund",
+      "3. Write the email for the broken one, and the kind no",
+      "4. Make a stock sheet: 8 products, sold in 30 days, days to arrive",
+      "5. Work out each line: sold ÷ 30 × (days + 5). Color the ones below it",
+      "6. Write Wren’s discount, tested: 15% off $75 or more"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check: a $40 towel with 20% off, less $6, is $26. 60 sold, 10 days: the line’s 30. An $80 basket pays $68."
+    }
+   ],
+   "notes": "Now build the two sheets that every shop needs. First there's the return log, and put six people in it. Give them names, and give them funny reasons. And make one of them late, and make one of them have a discount. And let the sheet do the days. It's one date minus the other. Then write two emails. One's for the man with the broken bowl, and one's for somebody like Lottie. Then there's the stock sheet. Put in what you sold in thirty days, and how long it takes to arrive, and let it find the line. And make it go red. And there are three sums here that you can check. If sixty are sold, and it's ten days, then it's two a day, for fifteen days, so that's thirty. And then write the discount, in two lines. And now you've got something that a shop owner would really use. Show it, and say that it's practice.",
    "kicker": "E-commerce for VAs"
   },
   {

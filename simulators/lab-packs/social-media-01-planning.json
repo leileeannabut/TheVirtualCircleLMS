@@ -70,29 +70,46 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Match the theme",
-   "prompt": "Which theme does each idea belong to?",
+   "type": "fields",
+   "title": "Look back first",
+   "prompt": "Read last month's posts for Rosa's Bakery. Work out what each kind brought.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Last month",
+    "text": "Offers: 8 posts, 2 orders\nHow it's made: 2 posts, 4 orders\nCustomer photos: 4 posts, 2 orders"
+   },
+   "fields": [
     {
-     "left": "How to get a puppy used to clippers",
-     "right": "Calm tips"
+     "label": "Orders for each \"How it's made\" post",
+     "kind": "number",
+     "accept": [
+      "2"
+     ],
+     "why": "4 ÷ 2."
     },
     {
-     "left": "Biscuit, muddy and then clean",
-     "right": "Before and after"
+     "label": "Orders for each customer photo post",
+     "kind": "number",
+     "accept": [
+      "0.5",
+      ".5",
+      "1/2",
+      "half"
+     ],
+     "why": "2 ÷ 4."
     },
     {
-     "left": "The quiet room at 8 AM",
-     "right": "Behind the scenes"
-    },
-    {
-     "left": "Two slots left on Tuesday",
-     "right": "Book now"
+     "label": "Which kind would you try more of next month?",
+     "kind": "text",
+     "accept": [
+      "how it's made",
+      "how its made",
+      "how it’s made",
+      "made"
+     ],
+     "why": "It brought the most for each post. It's only two posts, so test it and count again."
     }
-   ],
-   "why": "Only one theme in four sells."
+   ]
   },
   {
    "type": "order",

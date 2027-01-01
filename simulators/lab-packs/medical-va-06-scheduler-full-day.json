@@ -1,14 +1,14 @@
 {
  "title": "Keep the Day Full",
  "skill": "Reminders, no-shows, waitlists, moving a day, and recalls",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You’re the medical scheduler for Cedar Street Family Medicine. Dr. Sosa’s at 12 Cedar Street, except on Tuesday afternoons, when she’s at 40 Elm Street. New patients get 45 minutes, and follow-ups get 15. Everybody here is made up.",
  "tasks": [
   {
    "type": "spot",
    "title": "Check the reminders",
    "prompt": "These go out tonight. Mark every one that has to be fixed.",
-   "points": 14,
+   "points": 13,
    "segments": [
     {
      "text": "“Cedar Street Family Medicine: Wed, Sept 23, 9:00 AM, 12 Cedar Street. Reply 1 for yes, 2 to change.”",
@@ -67,9 +67,56 @@
   },
   {
    "type": "fields",
+   "title": "Do the numbers",
+   "prompt": "Here’s September so far. Work out where the problem is.",
+   "points": 13,
+   "source": {
+    "title": "No-shows, September 1 to 18",
+    "text": "Cedar Street: 100 booked, 5 didn’t come\nElm Street: 20 booked, 5 didn’t come\n\nElm Street, new patients: 8 booked, 4 didn’t come\nElm Street, everybody else: 12 booked, 1 didn’t come"
+   },
+   "fields": [
+    {
+     "label": "No-show rate at Cedar Street (%)",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "5 ÷ 100."
+    },
+    {
+     "label": "No-show rate at Elm Street (%)",
+     "kind": "number",
+     "accept": [
+      "25"
+     ],
+     "why": "5 ÷ 20. The same number of people, and five times the rate."
+    },
+    {
+     "label": "No-show rate for NEW patients at Elm Street (%)",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "4 ÷ 8. Half of them."
+    },
+    {
+     "label": "Which one thing would you check first: the reminder’s address, or the price? (address or price)",
+     "kind": "text",
+     "accept": [
+      "address",
+      "the address",
+      "the reminder’s address",
+      "the reminder's address"
+     ],
+     "why": "New people only know what the message tells them."
+    }
+   ]
+  },
+  {
+   "type": "fields",
    "title": "Fill the 10:30",
    "prompt": "It’s 9:40 on Wednesday. The 10:30 new-patient slot has opened, and it’s 45 minutes. Read the waitlist, and choose.",
-   "points": 16,
+   "points": 13,
    "source": {
     "title": "Waitlist",
     "text": "1. Opal Bell, follow-up (15 min), any day, 60 minutes away, added Sept 1, calls every day\n2. Ken Ito, new patient (45 min), mornings, 10 minutes away, added Aug 20\n3. Lia Cruz, new patient (45 min), afternoons only, 5 minutes away, added Aug 12\n4. Max Reed, new patient (45 min), any day, 20 minutes away, added Sept 9"
@@ -132,7 +179,7 @@
    "type": "sort",
    "title": "What kind of next step?",
    "prompt": "Five people are leaving today. What do you do for each?",
-   "points": 14,
+   "points": 13,
    "buckets": [
     "Book it now",
     "Recall list",
@@ -199,7 +246,7 @@
    "type": "write",
    "title": "Move a visit",
    "prompt": "Dr. Sosa’s away today. Write to Priya Nair, whose visit was at 11:00 this morning. Offer Monday, September 21, at 9:00 AM, or Wednesday, September 23, at 11:15 AM. Ask if anything’s changed since she booked. Don’t say why the doctor’s away.",
-   "points": 20,
+   "points": 12,
    "rubric": [
     {
      "criterion": "Says sorry, and that today’s visit has to move",

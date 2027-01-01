@@ -233,6 +233,57 @@
    "kicker": "Real Estate Law for Legal VAs"
   },
   {
+   "layout": "content",
+   "title": "When the Owner Isn't One Person",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Two names on the deed",
+       "text": "Usually both sign. Ask for both IDs"
+      },
+      {
+       "title": "Married, but one name",
+       "text": "In some states, the husband or wife has to sign, too. Ask Hank"
+      },
+      {
+       "title": "A company (an LLC)",
+       "text": "Who’s allowed to sign? Get the company papers"
+      },
+      {
+       "title": "A trust",
+       "text": "The trustee signs. Ask for the trust certificate"
+      },
+      {
+       "title": "The owner’s died",
+       "text": "Who inherited, and did a court say so? Attorney, today"
+      },
+      {
+       "title": "Divorced",
+       "text": "The judgment says who gets the house. Get a copy"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask on the first day: “Who owns it, and is everybody alive, married to the same person, and able to sign?” Ask it more gently than that."
+    }
+   ],
+   "notes": "Hank's list looks so simple when there's one owner. But often, there isn't. If there are two names, they usually both sign. If he's married, and it's only his name, in some states, his wife still has to sign. If it's a company, somebody has to prove that they're allowed to. If it's a trust, it's the trustee. If the owner's died, then who owns it now? And did a court say so? That goes to the attorney, today, because it can take months. And if they're divorced, the judge's paper says who's got the house. So ask on the first day. And ask it gently! You don't say, is everybody alive? You say, is there anybody else whose name might be on the house?",
+   "check": {
+    "q": "The deed names a man who died last year. His daughter's selling. What do you do?",
+    "options": [
+     "Tell the attorney today",
+     "Ask the daughter to sign his name",
+     "Wait for closing"
+    ],
+    "answer": 0,
+    "why": "Who owns it now may need a court. That takes time."
+   },
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "Who Gets Dale?",
@@ -371,6 +422,61 @@
     }
    ],
    "notes": "Compare Schedule A with the contract. Letter by letter. Lena M. Ortiz, or Lena N.? Is the price the same? Is the owner really Samuel J. Pruitt? And the legal description, that strange paragraph about lots and blocks, must match exactly, because that's what identifies the land. Not the street address. One wrong letter can hold up the recording, weeks later.",
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Schedule A, Next to the Contract",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Buyer",
+       "text": "Contract: Lena M. Ortiz. Title: Lina M. Ortiz ✗"
+      },
+      {
+       "title": "Seller",
+       "text": "Samuel J. Pruitt. Title: the same ✓"
+      },
+      {
+       "title": "Lot",
+       "text": "Contract: Lot 7, Block C. Title: Lot 7, Block G ✗"
+      },
+      {
+       "title": "Price",
+       "text": "$340,000 and $340,000 ✓"
+      },
+      {
+       "title": "Loan",
+       "text": "Contract: $272,000. Title: $272,000 ✓"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad: “Hi Hank, there are some typos in the commitment. Please fix. Thanks!”"
+    },
+    {
+     "type": "p",
+     "text": "Good: “File 2291. Two corrections to Schedule A, please: (1) Buyer: LENA, not LINA, ID attached. (2) Legal description: Block C, not Block G, see contract page 1. Could you send the corrected commitment by June 19?”"
+    },
+    {
+     "type": "callout",
+     "text": "Block G is somebody else’s house. Read it aloud, one character at a time."
+    }
+   ],
+   "notes": "Put the two papers next to each other, and go down. The buyer. Lina, with an I. That's one. The seller's fine. The lot. Lot seven, block C. And here it says lot seven, block G. And they look so alike! And block G's another house, with other people in it. So that's two. The price is right, and the loan's right. Now, how do you tell Hank? You could say, there are some typos, please fix. And he'll fix the one that he sees. The good one has a number, and what it says, and what it should say, and where the proof is. And a date. Read it aloud, when you check. Lot, seven, block, C, as in cat. People will look at you. Let them.",
+   "check": {
+    "q": "The contract says Lot 12, Block D. Schedule A says Lot 21, Block D. What do you do?",
+    "options": [
+     "Ask for a correction, and attach the contract page",
+     "Nothing. It's the same street",
+     "Change the contract"
+    ],
+    "answer": 0,
+    "why": "Lot 21 is somebody else's land."
+   },
    "kicker": "Real Estate Law for Legal VAs"
   },
   {
@@ -555,6 +661,61 @@
   },
   {
    "layout": "content",
+   "title": "Template: The Clearance List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "What | who’s got it | by when | the proof. One row for each requirement."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Sam’s mortgage",
+       "text": "Keystone | July 8 | Payoff letter, good through July 20"
+      },
+      {
+       "title": "Roof lien",
+       "text": "Sam’s attorney | June 24 | Signed release, then a recording number"
+      },
+      {
+       "title": "2025 property tax",
+       "text": "Mia | June 26 | Receipt from the county’s site"
+      },
+      {
+       "title": "HOA dues",
+       "text": "HOA office | July 1 | Letter: “Paid through July”"
+      },
+      {
+       "title": "Signatures",
+       "text": "Mia | July 1 | Who has to sign, and will they all be there?"
+      },
+      {
+       "title": "Home insurance",
+       "text": "Lena | June 26 | Policy page, with the bank’s name on it"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Done” isn’t a proof. A letter, a number or a receipt is. Color a row green only when the proof’s in the folder."
+    }
+   ],
+   "notes": "Here's Mia's list, and you can copy it. There's what, and who's got it, and by when, and what's the proof. Six rows. The mortgage. The roof. Last year's tax, and that's Mia's, because nobody else put their hand up. The dues for the homeowners' association. Signatures, and that's Mia's, too. Who's got to sign, and will they all be there? She'll be glad that she wrote that one. And the insurance, with the bank's name on it. And look at the last part of each one. A letter. A number. A receipt. Because people say done, and they mean, I've asked. So a row only goes green when you've got the paper in the folder. And then you can go to sleep.",
+   "check": {
+    "q": "Sam's attorney says, \"The lien's done.\" Do you turn the row green?",
+    "options": [
+     "Not until the release is in the folder",
+     "Yes. They're a lawyer",
+     "Yes, if they said it nicely"
+    ],
+    "answer": 0,
+    "why": "The proof's a paper, not a sentence."
+   },
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "The Payoff Letter",
    "blocks": [
     {
@@ -580,6 +741,98 @@
     }
    ],
    "notes": "You need one for each mortgage. It has an amount, a good-through date, and a daily amount for each day after that. Check the date against the closing. If the closing slips by five days, the payoff changes. And payment details are a favorite target for thieves. So the title company confirms them by phone, on a number that it already has.",
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Second Loan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sam’s got a credit line on the house, too. He used it for the kitchen. “I don’t use it any more,” he says."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First loan, to July 20",
+       "text": "$182,520"
+      },
+      {
+       "title": "Credit line",
+       "text": "$11,300, plus $2.00 a day after July 15: $11,310"
+      },
+      {
+       "title": "Together",
+       "text": "$193,830"
+      },
+      {
+       "title": "The trap",
+       "text": "Pay it to zero, and it’s still OPEN. He could borrow on Lena’s house next week"
+      },
+      {
+       "title": "So ask for",
+       "text": "A payoff AND a signed letter: “Pay it, freeze it, close it, and release it”"
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Bad request: “Please send the balance.” Good request: “Please send the payoff through July 20, the amount per day, and your form to close the line.”"
+    },
+    {
+     "type": "callout",
+     "text": "A balance is what he owes today. A payoff is what makes it go away."
+    }
+   ],
+   "notes": "This is a harder one. Sam's got a second loan. It's a credit line on the house, and it paid for the kitchen. And he says, oh, I don't use that any more. So on the twentieth, it's eleven thousand, three hundred and ten. And with the first one, it's a hundred and ninety-three thousand, eight hundred and thirty. But here's the trap. With a credit line, you can pay it all back, and it's still open. And he could borrow it again, and it'd be on Lena's house! He wouldn't. But he could. So you don't only ask how much. You ask for the form that closes it. Pay it, freeze it, close it, and release it. And never ask for the balance. Ask for the payoff.",
+   "check": {
+    "q": "A seller's credit line has a zero balance. Is it cleared?",
+    "options": [
+     "No. It has to be closed and released",
+     "Yes. Zero's zero",
+     "Yes, if he promises"
+    ],
+    "answer": 0,
+    "why": "An open line can be used again."
+   },
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Small Debts: Tax, HOA and Water",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Property tax",
+       "text": "Look it up on the county’s site, by parcel number. Save the page"
+      },
+      {
+       "title": "HOA or condo dues",
+       "text": "Ask for a payoff or status letter. There’s often a fee, and it can take 10 days"
+      },
+      {
+       "title": "A special charge",
+       "text": "“The roof’s being replaced in the fall: $4,000 each.” Who pays?"
+      },
+      {
+       "title": "Water and sewer",
+       "text": "In some towns, an unpaid bill stays with the house. Ask"
+      },
+      {
+       "title": "Permits",
+       "text": "The new deck: was there a permit, and was it closed?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The small ones don’t stop a closing because they’re big. They stop it because nobody asked until Tuesday."
+    }
+   ],
+   "notes": "Everybody watches the mortgage. And what stops the closing is the water bill. So look at the small ones. The tax, and you can find that yourself, on the county's website, and there's a parcel number. The dues. And you need a letter for that, and there's often a fee, and it can take ten days. So ask early. And ask if there's a big charge coming. If they're doing the roof in the fall, who pays for it? Water. In some towns, the bill stays with the house. And permits. Sam built a deck. Did he ask anybody? They aren't big. They stop the closing because nobody asked until Tuesday.",
    "kicker": "Real Estate Law for Legal VAs"
   },
   {
@@ -767,6 +1020,57 @@
   },
   {
    "layout": "content",
+   "title": "Worked Example: Is It Our Samuel Pruitt?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The search finds one more thing. “Judgment: $8,400, against Samuel Pruitt.” Sam’s never heard of it."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ours",
+       "text": "Samuel J. Born 1961. 18 Willow Lane since 2004"
+      },
+      {
+       "title": "Theirs",
+       "text": "Samuel R. Born 1988. An address 90 miles away"
+      },
+      {
+       "title": "Bad answer",
+       "text": "“It isn’t him. He told me.”"
+      },
+      {
+       "title": "Good answer",
+       "text": "“Different middle initial, birth year and address. ID and deed attached. Does Keystone need a signed statement from Mr. Pruitt?”"
+      },
+      {
+       "title": "Then",
+       "text": "Hank sends a form. It’s often called a “not the same name” affidavit. Sam signs it in front of a notary"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "With a common name, expect it. Ask for the middle initial and the date of birth on day one."
+    }
+   ],
+   "notes": "And then there's this. Somebody called Samuel Pruitt owes eight thousand four hundred dollars, and a court said so. And Sam goes white. I've never heard of it! And there are two Samuel Pruitts. So you compare. Ours is Samuel J, and he was born in nineteen sixty-one. And the other one's Samuel R, and he's twenty-seven years younger, and he lives ninety miles away. Now, you can't just say, it isn't him, he told me. They all say that. You send the facts, and the ID. And you ask Hank what he needs. And it's usually a form, where Sam swears that it's somebody else. If your client's called John Smith, start early.",
+   "check": {
+    "q": "The judgment's against \"Maria Lopez.\" Your seller's Maria Lopez. What first?",
+    "options": [
+     "Compare middle name, birth date and addresses",
+     "Tell her to pay it",
+     "Ignore it"
+    ],
+    "answer": 0,
+    "why": "It may be another person. Show why."
+   },
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "The Friday Update",
    "blocks": [
     {
@@ -779,6 +1083,122 @@
     }
    ],
    "notes": "Every Friday, one message. Done, open, next. Open items have a name and a date. Send the client a version in plain words. And watch who's copied in. The other side doesn't need to know that Lena is worried about money, or what the attorney thinks. Before you hit reply all, read the names.",
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Friday Updates",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Hi all! Everything’s going well and we’re on track. Just a couple of small things with title, but nothing to worry about! Lena’s a bit short on cash but she’ll sort it out. Have a great weekend!”"
+      },
+      {
+       "title": "What’s wrong",
+       "text": "“A couple of things”: which? Who’s doing them? And Lena’s money just went to Sam’s side"
+      },
+      {
+       "title": "Good",
+       "text": "“Open: roof lien release (seller’s attorney, June 24). Insurance (Lena, June 26). Nothing else. Next update: June 26.”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Each open thing has a name and a date",
+      "No feelings, no guesses, nothing private",
+      "It says when they’ll hear from you again"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before you send: read the “To” line aloud. Would you say this in front of everybody on it?"
+    }
+   ],
+   "notes": "Look at these two. The first one's so cheerful! Everything's going well, and there are a couple of small things. Which things? And nobody knows that it's their job. And then, Lena's a bit short of cash. And Sam's agent's on that email. So now Sam knows that, too. And you can't take it back. The second one's got no exclamation marks at all. There are two open things, and each one has a name, and a date. And it says when the next one's coming, so nobody has to call you. Before you press send, read out the names at the top. And ask yourself, would I say this, if they were all standing in the kitchen?",
+   "check": {
+    "q": "Which line shouldn't be in a group email?",
+    "options": [
+     "\"Lena's short on cash\"",
+     "\"Roof lien release: due June 24\"",
+     "\"Next update: Friday\""
+    ],
+    "answer": 0,
+    "why": "It's private, and the other side can read it."
+   },
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“He’s paid it, so it’s gone”",
+       "text": "Released, AND recorded. Get the number"
+      },
+      {
+       "title": "“It’s too old to matter”",
+       "text": "Some liens do run out. The attorney says so, and the record still has to be cleared"
+      },
+      {
+       "title": "Chasing the exceptions",
+       "text": "The attorney reads those. You tell her the client’s plans"
+      },
+      {
+       "title": "Ordering payoffs once",
+       "text": "New closing date, new letters"
+      },
+      {
+       "title": "“Done” with no paper",
+       "text": "Green only when the proof’s in the folder"
+      },
+      {
+       "title": "“Reply all”",
+       "text": "Check who’s on it. Every time"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Hank says: “I’ve never seen a closing stopped by something that somebody asked about in the first week.”"
+    }
+   ],
+   "notes": "Six mistakes. He's paid it, so it's gone. You know that one. It has to be released, and it has to be in the big book. It's too old to matter. And sometimes, that's true! In many states, a roofer's lien does run out, if nobody goes to court. But the attorney says so, and not you, and it's still got to come off the record. Chasing the third list. That isn't yours. Asking for the payoffs once, and then the date moves. Writing done, with nothing in the folder. And reply all. I've nothing to say about reply all. We've all done it. So look at the names.",
+   "kicker": "Real Estate Law for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "60 minutes. Free: a county website, Google Sheets and Docs. Look, and don’t publish anybody’s details."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Choose a US county. Find its “property search” page",
+      "2. Look up a public building, like a library. Find its parcel number and legal description",
+      "3. Copy the description by hand. Compare it, character by character",
+      "4. Make up a house sale. In a sheet, build the Clearance List with 7 rows",
+      "5. Color each row: =IF(E2=\"\",\"OPEN\",\"DONE\"), where E is the proof",
+      "6. Work out a payoff: $96,500 to March 1, $14 a day, closing March 9",
+      "7. Write the two corrections for Schedule A, and a Friday update"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: is the payoff $96,612? Did you copy every letter of the lot? Does each open row have a name and a date?"
+    }
+   ],
+   "notes": "Now you're going to look in a real big book. Choose a county in the United States, any county, and find its property search page. And look up something public. The library, or the courthouse. It isn't nice to look up people. Find the parcel number, and the legal description. Then copy it by hand, and check it, one letter at a time. You'll get one wrong! Everybody does. And that's the lesson. Then make up a sale, and build the list. Seven rows, and each one only says done when there's a proof. Then there's a payoff to work out. It's eight days, at fourteen dollars, so you should get ninety-six thousand, six hundred and twelve. And then the two emails.",
    "kicker": "Real Estate Law for Legal VAs"
   },
   {
@@ -819,7 +1239,7 @@
     {
      "type": "list",
      "items": [
-      "In plain words",
+      "Two loans to pay off",
       "Check Schedule A",
       "Chase it or send it up?",
       "The payoff",

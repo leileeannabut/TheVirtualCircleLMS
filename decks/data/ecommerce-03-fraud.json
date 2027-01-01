@@ -170,6 +170,59 @@
   },
   {
    "layout": "content",
+   "title": "How a Card Payment Moves",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "flow",
+     "items": [
+      {
+       "icon": "lock",
+       "title": "Approved",
+       "text": "The bank keeps the money ready"
+      },
+      {
+       "icon": "credit-card",
+       "title": "Taken",
+       "text": "The shop really charges it"
+      },
+      {
+       "icon": "percent",
+       "title": "Fee",
+       "text": "The payment company keeps a bit"
+      },
+      {
+       "icon": "landmark",
+       "title": "Payout",
+       "text": "The rest goes to the shop’s bank, days later"
+      }
+     ],
+     "caption": "Most shops do the first two in the same second."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Stop it before it’s taken: a VOID. Nothing moves, and nothing comes back",
+      "Stop it after: a REFUND. It can take a week or more, and the fee often isn’t returned",
+      "Only approved? It runs out, often after about a week. So don’t leave a hold for long"
+     ]
+    }
+   ],
+   "notes": "To see how you can lose it, look at how it moves. First, the bank says yes, and it keeps that money ready. That's called approved. Then the shop really takes it. And in most shops, that's the same second. And then the payment company keeps a little bit. And a few days later, the rest goes to Wren's own bank. That's called a payout. And now you've got two ways to stop. If it's only been approved, and it hasn't been taken, you can void it. It means, never mind. Nothing's moved. And if it has been taken, then it's a refund, and it can take a week, and the shop often doesn't get that fee back. And one more thing. Approved doesn't last. It often runs out after about a week. So if Wren's got a strange order waiting, tell her when it runs out. She can't think about it until Easter.",
+   "check": {
+    "q": "An order's approved, but the money hasn't been taken. Wren says no to it. What's the cleanest way?",
+    "options": [
+     "Void it",
+     "Refund it",
+     "Wait for a chargeback"
+    ],
+    "answer": 0,
+    "why": "Nothing has moved yet, so there's nothing to send back. It's Wren who decides, and then you do it."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
    "title": "Not Every Chargeback Is a Thief",
    "blocks": [
     {
@@ -188,6 +241,157 @@
     }
    ],
    "notes": "But careful. Not every chargeback is a crime. Sometimes a customer doesn't recognize the shop's name on the bank statement. Or a parcel never came, and nobody answered the emails. So good records and quick replies prevent a lot of them. Keep the tracking number, the messages and the proof of delivery. If a chargeback comes, there's a deadline to answer, so tell Wren the same day.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Give It Back, or Answer It?",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "choose",
+     "items": [
+      {
+       "icon": "file-text",
+       "title": "A chargeback’s arrived",
+       "text": ""
+      },
+      {
+       "icon": "circle-check",
+       "title": "She’s right",
+       "text": "Accept it. Say sorry. Mend what went wrong"
+      },
+      {
+       "icon": "folder",
+       "title": "We did send it",
+       "text": "Answer with proof, before the last day"
+      },
+      {
+       "icon": "user",
+       "title": "A stolen card",
+       "text": "It’s very hard to win. Learn from it"
+      }
+     ],
+     "caption": "The owner decides. You bring the papers, and the date."
+    },
+    {
+     "type": "list",
+     "items": [
+      "An unhappy customer writes to YOU first? Solve it today. A refund’s cheaper than a chargeback",
+      "Once it’s with the bank, don’t send a refund as well. She could be paid twice",
+      "How long have you got? Often one to three weeks. The notice has the date"
+     ]
+    }
+   ],
+   "notes": "So the letter's come. And now there are three roads. If she's right, and we never sent it, then accept it, and say sorry, and find out what went wrong. If we did send it, and we can prove it, then answer, with papers, before the last day. And if it's really a stolen card, then you'll nearly always lose. It wasn't her, and the bank knows it. So learn from it. And look at the lines at the bottom. If somebody's cross, and they write to you first, that's a present! Because a refund's cheaper than a chargeback, and there isn't a fee, and nobody's counting. But once it's gone to the bank, stop. Don't send her a refund as well, to be nice. She could get it twice. And how long have you got? It's often between one and three weeks. So look for the date on it, before you look at anything else.",
+   "check": {
+    "q": "The bank's already opened a chargeback. The customer writes, \"Just refund me too.\" What do you do?",
+    "options": [
+     "Don't refund. Tell Wren, and answer through the bank's process",
+     "Refund her now",
+     "Ignore it all"
+    ],
+    "answer": 0,
+    "why": "She could be paid twice. It's settled in one place."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Answer the Bank",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“I never got it.” Order 1032, $75. Last day: December 18."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“She’s lying! We send everything! Ask anyone!”"
+      },
+      {
+       "title": "Good",
+       "text": "“Order 1032 was paid on November 9, and sent on November 10. The carrier delivered it on November 12, to the address on the order. On November 13, the customer wrote, ‘The blanket’s lovely.’ We’ve added the proof.”"
+      },
+      {
+       "title": "The papers",
+       "text": "1. Order and address · 2. Tracking, “delivered” · 3. Delivery photo · 4. Her message · 5. The return policy she agreed to"
+      },
+      {
+       "title": "Sent",
+       "text": "December 11. One file, in order, easy to read"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Dates, facts, papers. The person at the bank has never heard of you."
+    }
+   ],
+   "notes": "Here's one, and the lady says, I never got it. And it's seventy-five dollars. And here's how you'd like to answer. She's lying! Ask anyone! And it feels wonderful, and it doesn't work. Because somebody in a bank's going to read it, and they've never heard of Linden and Loom. And they've got about two minutes. So now look at the good one. When it was paid. When it went. When it got there, and where. And then, on the thirteenth, she wrote to us, and she said, the blanket's lovely. And there aren't any feelings in it at all. It's four dates. And then there are the papers, in the same order, and each one proves one line. And it went in a whole week before the last day. And even then, you might not win. But you've done it properly. And it only took an hour, because somebody had kept everything.",
+   "check": {
+    "q": "Which paper helps most, when she says \"I never got it\"?",
+    "options": [
+     "The tracking and the delivery photo, at her address",
+     "A photo of the shop",
+     "A letter about how honest you are"
+    ],
+    "answer": 0,
+    "why": "It answers exactly what she said."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Chargeback File",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The notice",
+       "text": "Order [no.] · $[ ] · came [date] · LAST DAY [date] · their reason: [ ]"
+      },
+      {
+       "title": "What happened",
+       "text": "Paid [date] · sent [date] · arrived [date] · messages [dates]"
+      },
+      {
+       "title": "The papers",
+       "text": "☐ order ☐ tracking ☐ proof it arrived ☐ messages ☐ listing ☐ policy ☐ refunds already sent"
+      },
+      {
+       "title": "The owner says",
+       "text": "[accept / answer]. [Name], [date]"
+      },
+      {
+       "title": "Sent",
+       "text": "[date] · by [who] · copy in [folder]"
+      },
+      {
+       "title": "How it ended",
+       "text": "[won / lost] · $[ ] + fee $[ ] · what we’ll change: [ ]"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Put the last day in the calendar. And put a second one in, 5 days before."
+    }
+   ],
+   "notes": "And here's the file, and you start one the minute that a letter comes. First there's the notice. And there's one thing in capital letters, and that's the last day. Put it in the calendar. And then put another one in, five days before, because on the last day, the internet's always broken. Then there's what happened, and it's only dates. Then there's a list of papers, with a box to tick. And look at the last one. Have we already sent her the money? You'd be surprised. Then there's what Wren says, because it's her decision. Accept it, or answer it. Then when you sent it, and where the copy is. And then how it ended, and what we'll change. And keep all of them together. Because if four people in a month say that they didn't know the name on their bill, then you don't need a better letter. You need a better name on the bill.",
+   "check": {
+    "q": "Three chargebacks say, \"I don't know this name on my bill.\" What do you suggest?",
+    "options": [
+     "Ask Wren to change the name that shows on card statements",
+     "Write angrier answers",
+     "Stop taking cards"
+    ],
+    "answer": 0,
+    "why": "Mend the cause, and the letters stop."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -524,6 +728,57 @@
    "kicker": "E-commerce for VAs"
   },
   {
+   "layout": "content",
+   "title": "The Thief Who Writes to YOU",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“Your payouts have been STOPPED. Sign in within 24 hours to get your money.”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Don’t click",
+       "text": "Open the shop the way you always do. Is there a message in there?"
+      },
+      {
+       "title": "“We’ve changed our bank account”",
+       "text": "From a supplier? Call the number you already have. Not the one in the email"
+      },
+      {
+       "title": "“I paid too much by mistake”",
+       "text": "Wait. Is the money really there? Never send some of it somewhere else"
+      },
+      {
+       "title": "Your own sign-in",
+       "text": "Never Wren’s password. Only the rooms you need. No payouts"
+      },
+      {
+       "title": "A code on your phone",
+       "text": "Two-step sign-in. Nobody from “support” ever needs that code"
+      },
+      {
+       "title": "You clicked?",
+       "text": "Tell Wren this minute. Change the password. It happens"
+      }
+     ]
+    }
+   ],
+   "notes": "And sometimes, the thief doesn't want a cutting board. He wants the whole shop. So there's an email, and it says that your payouts have been stopped, and you've got twenty-four hours. And it's got the right logo on it, and your heart's going. So don't click. Open the shop the way that you always do, and look. If it's real, it'll be in there. Then there's the supplier who's got a new bank account. And it looks just like her email. So call her, and use the number that you've already got. And there's the man who paid too much, and would like a bit of it sent to his cousin. No. And have your own sign-in, with only the rooms that you need. You don't need to see the payouts. And turn on the code. And never read that code out to anybody. And if you did click, say so, this minute. Nobody's going to be cross. They'd be cross if you told them on Monday.",
+   "check": {
+    "q": "The candle supplier emails a new bank account for the next bill. What do you do?",
+    "options": [
+     "Call her on the number that you already have",
+     "Pay the new one",
+     "Reply to the email and ask if it's true"
+    ],
+    "answer": 0,
+    "why": "If her email's been stolen, it's the thief who replies."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "She Sends the Number",
@@ -594,6 +849,10 @@
        "text": "Total ÷ orders"
       },
       {
+       "title": "Items sold",
+       "text": "How many pieces went out"
+      },
+      {
        "title": "Best seller",
        "text": "By pieces sold"
       }
@@ -635,6 +894,123 @@
     }
    ],
    "notes": "Quick example, with made-up numbers. Eight orders, six hundred and forty dollars. Six hundred and forty divided by eight is eighty dollars. Wren can use that. If the average is eighty, free shipping from ninety-five might get people to add one more candle.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Why’s the Payout Smaller?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "“We sold $640,” says Wren. “The bank got $494.40. Where’s the rest?”"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Sales: 8 orders",
+       "text": "$640.00"
+      },
+      {
+       "title": "− One refund (Aiko)",
+       "text": "$69.00"
+      },
+      {
+       "title": "− Fees: 3% + 30 cents each",
+       "text": "$19.20 + $2.40 = $21.60"
+      },
+      {
+       "title": "− One chargeback, and its fee",
+       "text": "$40.00 + $15.00 = $55.00"
+      },
+      {
+       "title": "= Payout",
+       "text": "$640 − $69 − $21.60 − $55 = $494.40 ✓"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use the fee on HER payment page. Each company’s different",
+      "Doesn’t match? Look at the days. Friday’s orders often come in next week’s payout",
+      "Is tax in the total? It isn’t hers to keep. Ask her bookkeeper"
+     ]
+    }
+   ],
+   "notes": "Wren's looking at her bank, and she's gone pale. We sold six hundred and forty dollars, she says. And there's four hundred and ninety-four, and forty cents. So who's got the rest? And you can find it, line by line. There's six hundred and forty. Then Aiko got her sixty-nine dollars back. Then there are the fees. Here it's three per cent, and that's nineteen twenty. And it's thirty cents for each order, and there are eight, so that's two forty. And that makes twenty-one sixty. And there was a chargeback for forty, and fifteen more for the fee. So take them all away, and it's four hundred and ninety-four, and forty cents. To the cent! And nobody's stolen anything. And if it doesn't match, look at the days first. Friday's money often comes next week. And when you can do this, Wren's going to sleep. And a bookkeeper's going to love you.",
+   "check": {
+    "q": "Sales $200 from 4 orders. The fee's 3% plus 30 cents each. No refunds. What's the payout?",
+    "options": [
+     "$192.80",
+     "$194.00",
+     "$200"
+    ],
+    "answer": 0,
+    "why": "3% is $6, and 4 times 30 cents is $1.20."
+   },
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Sales Aren’t What’s Left",
+   "blocks": [
+    {
+     "type": "figure",
+     "kind": "math",
+     "items": [
+      {
+       "icon": "receipt",
+       "title": "Sales",
+       "text": "$640"
+      },
+      {
+       "icon": "package",
+       "title": "− The things",
+       "text": "$250"
+      },
+      {
+       "icon": "send",
+       "title": "− Boxes and post",
+       "text": "$96"
+      },
+      {
+       "icon": "percent",
+       "title": "− Card fees",
+       "text": "$22"
+      },
+      {
+       "icon": "wallet",
+       "title": "= Left",
+       "text": "$272"
+      }
+     ],
+     "caption": "Before rent, adverts, and Wren."
+    },
+    {
+     "type": "list",
+     "items": [
+      "In percent: 272 ÷ 640 = about 43%",
+      "Who buys? 400 people looked, and 8 bought. 8 ÷ 400 = 2%",
+      "20 put it in the basket, and 8 paid. What stopped the other 12? Often it’s the post"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send the same numbers every week. One week’s a dot. Ten weeks are a line."
+    }
+   ],
+   "notes": "And there's a question that Wren's a bit afraid of. It's, are we making any money? So put it next to the sales. There's six hundred and forty. And the candles and the linen cost two hundred and fifty. And the boxes and the post were ninety-six. And the card fees were about twenty-two. So there's two hundred and seventy-two left. That's forty-three per cent. And it isn't all hers, because there's the rent, and the adverts. But now she knows. And here's another one. Four hundred people looked, and eight of them bought something. So that's two in a hundred. And twenty had put something in the basket. And twelve of them walked away! Why? And it's very often the post, because they only see it at the end. So that's your one idea for this week. Could we show it on the first page?",
+   "check": {
+    "q": "500 people looked at the shop, and 15 bought. How many percent is that?",
+    "options": [
+     "3%",
+     "15%",
+     "7.5%"
+    ],
+    "answer": 0,
+    "why": "15 divided by 500."
+   },
    "kicker": "E-commerce for VAs"
   },
   {
@@ -793,6 +1169,70 @@
     }
    ],
    "mood": "win"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "“I’ve got a bad feeling”",
+       "text": "Write down what happened. Count it"
+      },
+      {
+       "title": "Cancelling it yourself",
+       "text": "Hold, and ask. It’s her decision"
+      },
+      {
+       "title": "Refund AND chargeback",
+       "text": "Once it’s with the bank, only there"
+      },
+      {
+       "title": "Missing the last day",
+       "text": "Calendar, the day it comes"
+      },
+      {
+       "title": "Clicking the scary email",
+       "text": "Open the shop your own way"
+      },
+      {
+       "title": "Reporting sales as money",
+       "text": "Show what’s on hold, refunded, and paid in fees"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's what goes wrong at the end of a long day. You've got a bad feeling about somebody, and it's really about their name. So write down what happened, and count it. You cancel it, because you're sure. And it's a lady with a burst pipe. So hold it, and ask. You feel sorry, so you send the money, and the bank's already sent it. So look first. The letter comes on a Friday, and you put it under something nice. So it goes in the calendar, before your coat comes off. The email shouts at you, and you click. So shut it, and go in by your own front door. And you write, six hundred and forty dollars! And she spends six hundred and forty dollars. And there are four hundred and ninety-four. So show her all of it, and then she'll believe you every week.",
+   "kicker": "E-commerce for VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "About 60 minutes. Free: Google Sheets and Google Docs. All made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. In Sheets, make 12 orders: number, date, total, billing state, shipping state, cards tried, speed, status",
+      "2. Give 2 of them three signs. Add a column that counts the signs",
+      "3. Write the four-line email for one of them, and the note to Wren",
+      "4. Fill in a Chargeback File for order 1032, and write the answer to the bank",
+      "5. Payout: sales $900 from 10 orders, one refund of $50, fee 3% + 30 cents",
+      "6. Write Wren’s report. Leave out what’s on hold"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check: $27 + $3 = $30 in fees. $900 − $50 − $30 = $820. No “fraud” in the email. Names aren’t a sign."
+    }
+   ],
+   "notes": "And this is the last one, so make it a good one. Make twelve orders, in a sheet. Most of them are just nice people. And give two of them three signs each. And then make a column that counts the signs, so that it isn't about your feelings. Write the four lines. Could she read it, on the worst day of her life, and still like you? Then fill in the file for the blanket, and write to the bank. Then there's the payout. It's nine hundred dollars, from ten orders. And three per cent's twenty-seven, and ten times thirty cents is three. So that's thirty. And there's a refund for fifty. So it's eight hundred and twenty. Did you get that? And then write the report. And now put all three of them together, your listings, and your two sheets, and this. That's a whole shop, and you can run it. Show it to somebody, and say, this is practice, and this is how I work.",
+   "kicker": "E-commerce for VAs"
   },
   {
    "layout": "content",

@@ -178,6 +178,108 @@
   },
   {
    "layout": "content",
+   "title": "Words That You'll See",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "R&I",
+       "text": "Remove and install: take it off, put the same one back"
+      },
+      {
+       "title": "R&R",
+       "text": "Remove and replace: a new one goes on"
+      },
+      {
+       "title": "Blend",
+       "text": "Paint a little of the next panel, so that the color matches"
+      },
+      {
+       "title": "Sublet",
+       "text": "Another shop does it, like a wheel alignment"
+      },
+      {
+       "title": "Open item",
+       "text": "“We’ll know when we look inside.” Expect a supplement"
+      },
+      {
+       "title": "Betterment",
+       "text": "“The new part’s better than the old one, so we’ll pay less”"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Don’t guess. “What does line 14 mean, please?” is a professional question."
+    }
+   ],
+   "notes": "Estimates are full of little codes. R and I means remove and install. They take the lamp off, and they put the same lamp back. R and R means remove and replace, and that's a new one. So one letter's a few hundred dollars. Blend means that they paint a little bit of the door next to it, so that the color matches. Sublet means that another shop's doing that part. An open item means, we'll know when we look inside. So that one's going to grow. And betterment means that they want to pay less, because the new part's better than her old one. And if you don't know a word, ask. What does line fourteen mean, please? Sol thinks more of people who ask.",
+   "check": {
+    "q": "A line says \"R&I headlamp.\" Is Rosa getting a new headlamp?",
+    "options": [
+     "No, the same one goes back on",
+     "Yes",
+     "Only if it's raining"
+    ],
+    "answer": 0,
+    "why": "R&I is remove and install. R&R is remove and replace."
+   },
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Estimates, Line by Line",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Parts",
+       "text": "Sol $1,930. Insurer $1,580. Different: $350 (recycled bumper)"
+      },
+      {
+       "title": "Body labor",
+       "text": "Sol 20 h x $60 = $1,200. Insurer $700. Different: $500"
+      },
+      {
+       "title": "Paint",
+       "text": "$610 and $610. The same"
+      },
+      {
+       "title": "Sensor calibration",
+       "text": "Sol $450. Insurer: not there. Different: $450"
+      },
+      {
+       "title": "Tax on parts",
+       "text": "$210 and $210. The same"
+      },
+      {
+       "title": "Totals",
+       "text": "$4,400 and $3,100. $350 + $500 + $450 = $1,300 ✓"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When your three differences add up to the gap, you’ve found them all. If they don’t, keep looking."
+    }
+   ],
+   "notes": "This is how you compare them. Put them next to each other, and go down, one line at a time. Parts. Sol's got nineteen thirty, and the insurer's got fifteen eighty, because they want a recycled bumper. So that's three hundred and fifty. Labor. Twenty hours at sixty is twelve hundred, and they've got seven hundred. Five hundred. The paint's the same. Then calibration. Sol's got four hundred and fifty, and they haven't got it at all. And the tax is the same. Now add up your differences. Three fifty, and five hundred, and four fifty. Thirteen hundred. And that's the gap, exactly. So you know that you've found them all. If it doesn't add up, there's another line hiding.",
+   "check": {
+    "q": "Shop: $5,000. Insurer: $4,100. You've found differences of $400 and $300. What now?",
+    "options": [
+     "Look for another $200",
+     "Send the two that you found",
+     "Call it close enough"
+    ],
+    "answer": 0,
+    "why": "The gap's $900. 400 + 300 = 700."
+   },
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
    "title": "Kinds of Parts",
    "blocks": [
     {
@@ -203,6 +305,53 @@
     }
    ],
    "notes": "You'll see letters on an estimate. O E M means made by, or for, the car's maker. Aftermarket means that another company made it. Used, or recycled, means it came from another car. Rosa may ask, do I have to accept these? The rules depend on the state, the policy and whose insurer is paying. So that's a question for the attorney. Your job is to notice it, and raise it.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "The Parts That You Can't See",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A scan, before and after",
+       "text": "A computer reads the car’s faults. Ask for both printouts"
+      },
+      {
+       "title": "Calibration",
+       "text": "A camera that’s one degree off looks at the wrong lane"
+      },
+      {
+       "title": "Seat belts and air bags",
+       "text": "Many belts must be checked or replaced after a crash"
+      },
+      {
+       "title": "Alignment",
+       "text": "So that it doesn’t pull to one side"
+      },
+      {
+       "title": "The proof",
+       "text": "The printout, the invoice line, and the date"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If a line like this is cut, don’t argue about it. Ask Sol: “Does the car’s maker require it? Please send me the page.”"
+    }
+   ],
+   "notes": "The dent isn't the dangerous part. It's what you can't see. So look for these lines. A scan, before and after. The computer in the car tells them what's wrong, and you want both printouts. Calibration. There's a camera behind the windshield, and if it's one degree off, it's watching the wrong lane. Seat belts, and air bags. Alignment. And for each one, there should be a piece of paper that says it's done. Now, these are the lines that get cut, because nobody can see them. So don't argue. Ask Sol one question. Does the maker of the car require it? And could you send me the page? And then the attorney's got something real to send.",
+   "check": {
+    "q": "The insurer removed the calibration line. What's the strongest thing to send?",
+    "options": [
+     "The car maker's repair instruction that requires it",
+     "\"Rosa wants it\"",
+     "A photo of the dent"
+    ],
+    "answer": 0,
+    "why": "The maker's own page is hard to argue with."
+   },
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
@@ -295,6 +444,50 @@
     "answer": 0,
     "why": "Adjusters can approve a line with proof. They can't approve \"too low\"."
    },
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: The Half-Worn Tire",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The crash burst a tire. A new one’s $180. The insurer pays $90, and calls it “betterment”."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Their sum",
+       "text": "The old one was 50% worn. $180 x 50% = $90"
+      },
+      {
+       "title": "Check the 50%",
+       "text": "How did they measure it? Ask for the tread reading"
+      },
+      {
+       "title": "Sol’s reading",
+       "text": "The other three: 7/32 left, of a usable 8/32. That’s about 12% worn"
+      },
+      {
+       "title": "The better sum",
+       "text": "$180 x 88% = about $158"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "They may only do this for things that wear out: tires, batteries, brakes",
+      "On a door or a bumper? Flag it at once"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Some states limit it. You send the reading, and the attorney decides."
+    }
+   ],
+   "notes": "Here's a hard one. The crash burst Rosa's tire. And a new one's a hundred and eighty dollars, and the insurer says, we'll pay ninety. The old one was half worn out, so you'd be getting something better. That's betterment. And it isn't always wrong. But check it. How do they know that it was half worn? So Sol measures the other three. They've got seven out of the eight that you can use. So it's about an eighth worn, and not a half. And now it's about a hundred and fifty-eight. And they normally do it for things that wear out, like tires, and brakes, and batteries. If you ever see it on a door, show the attorney, straight away. Doors don't wear out.",
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
@@ -540,6 +733,57 @@
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
+   "layout": "content",
+   "title": "Worked Example: Eleven Days Without a Car",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Another client, Ben, didn’t rent. He borrowed his sister’s car for 11 days."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Days",
+       "text": "June 12 to June 22 = 11 days"
+      },
+      {
+       "title": "A fair daily price",
+       "text": "Three rental shops, a similar car: $30, $32, $34. Middle: $32"
+      },
+      {
+       "title": "The claim",
+       "text": "11 x $32 = $352"
+      },
+      {
+       "title": "And his rides",
+       "text": "$48, for 3 days BEFORE that, with receipts"
+      },
+      {
+       "title": "Total to ask for",
+       "text": "$352 + $48 = $400"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bad: “He had no car for ages. Please pay $500.” Good: the days, the three prices, the receipts. And some states or insurers say no, so never promise it."
+    }
+   ],
+   "notes": "Ben didn't rent a car. He borrowed his sister's, and he thought, so I can't ask for anything. But in many places, you can claim for not having your car. It's called loss of use. So how much? First, count the days. June twelfth to June twenty-second is eleven, if you count both ends. Then find a fair price. Call three rental places, and ask about a car like his. Thirty, thirty-two, thirty-four. So take the middle. Eleven times thirty-two is three hundred and fifty-two. And before that, he took some rides, and that's forty-eight. So it's four hundred. And it's got proof behind each number. And the bad one just says, ages, and five hundred. And remember, the rules are different in each state, so flag it, and never promise it.",
+   "check": {
+    "q": "You claim loss of use and rental for the same three days. What's wrong?",
+    "options": [
+     "It's the same loss, twice",
+     "Nothing",
+     "It should be four days"
+    ],
+    "answer": 0,
+    "why": "One or the other for each day. Never both."
+   },
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
    "layout": "choose",
    "kicker": "You decide",
    "title": "She Wants the Big One",
@@ -622,6 +866,103 @@
     }
    ],
    "notes": "Pick a rhythm and keep it. The shop, twice a week while the car is there. The adjuster, every two or three working days when you're waiting for something. Rosa, once a week, always, even without news. And each contact ends with a date. If two dates in a row are missed, tell the attorney. Don't get louder. Go higher.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: Two Follow-Up Emails",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bad",
+       "text": "“Hi, just checking in on the Marin claim. Any update? It’s been ages and the client is very upset. Thanks!”"
+      },
+      {
+       "title": "Good",
+       "text": "“Claim 44-8127, Rosa Marin. Sol’s supplement for $1,150 was sent on June 11 and again today, to this address. Three things, please: (1) Have you got it? (2) Is it approved? (3) If not, what’s missing? Could I have an answer by Wednesday at noon?”"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "The number comes first, so that he can find it",
+      "It says what was sent, and when",
+      "Each question can be answered in one word",
+      "There’s a day and a time"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "“Just checking in” gets “Just checking, too.”"
+    }
+   ],
+   "notes": "Look at these two. The bad one says, just checking in, any update? And it's nice. But he's got two hundred claims. Which one is it? And he can answer, no update, and he's answered you! The good one starts with the claim number. Then it says what was sent, and how much it was, and when. Then there are three questions, and he can answer each one with one word. Have you got it? Is it approved? If it isn't, what's missing? And then there's a day, and a time. So you know when to call. And it isn't rude. It's easy to answer, and people answer the easy ones first.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Template: The Repair Tracker",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One row for each car. Look at it every morning."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Client, claim, adjuster",
+       "text": "R. Marin, 44-8127, Paul P. (car)"
+      },
+      {
+       "title": "Shop, contact",
+       "text": "Sol’s, Sol, 555-0119"
+      },
+      {
+       "title": "Approved so far",
+       "text": "$4,400 on June 11. Supplement $1,150: NOT YET"
+      },
+      {
+       "title": "Promised finish",
+       "text": "July 3"
+      },
+      {
+       "title": "Rental ends",
+       "text": "June 26 ← 3 days before: June 23"
+      },
+      {
+       "title": "Waiting for",
+       "text": "Paul P.: approve the supplement"
+      },
+      {
+       "title": "Since, and next call",
+       "text": "June 11. Call June 22, noon"
+      },
+      {
+       "title": "Client told",
+       "text": "June 19"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If “Rental ends” is before “Promised finish”, color it red. That’s today’s job."
+    }
+   ],
+   "notes": "Here's a tracker that you can copy. It's one row for each car. Who, and the claim number, and which adjuster. And write which one he is, if there are two Pauls! The shop. What's been approved, and what hasn't. When they've promised to finish. When the rental ends, and a reminder, three days before. Then, who are we waiting for, and for what? Not just waiting. Since when, and when's the next call? And when did you last tell the client? And then look at two of them together. If the rental ends before the car's finished, make it red. That's Rosa's yellow car. And with this, Mia would've seen it on the first day.",
+   "check": {
+    "q": "Rental ends July 8. The shop's promised July 11. What do you do?",
+    "options": [
+     "Ask for an extension now, with the shop's date",
+     "Wait for July 8",
+     "Tell the client to walk"
+    ],
+    "answer": 0,
+    "why": "Ask a few days before it ends, with the reason."
+   },
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
@@ -751,7 +1092,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "\"The rental ends on June 21. The shop needs until June 26, because the supplement was approved today. Could you extend it to the 26th, and confirm by email?\""
+     "text": "\"The rental ends on June 26. The shop needs until July 3, because the supplement was approved today. Could you extend it to July 3, and confirm by email?\""
     },
     {
      "type": "callout",
@@ -776,6 +1117,33 @@
     }
    ],
    "notes": "The shop calls. It's ready! One more careful moment. Ask Rosa to look at it in daylight. Do the doors close well? Does the color match? Do the lights and cameras work? Any warning lights? Get the final invoice, and any warranty on the work. If something's wrong, she should say so before she takes it, and take a photo.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "If the Repair Isn't Right",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Don’t sign “satisfied” yet. Photos in daylight, with the date",
+      "2. Tell the shop the same day, in writing: what, where, since when",
+      "3. Ask: “Does your warranty cover this? When can it come back?”",
+      "4. Warning light on? She doesn’t drive it. Ask who’ll tow it",
+      "5. Was it a network shop? Tell the insurer, too. It may stand behind the work",
+      "6. Needs the car again for days? Ask for a rental again"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "“The left door is a different color in sunlight (photos 3 and 4). It was repaired under invoice 2207. When can you look at it?”"
+    },
+    {
+     "type": "callout",
+     "text": "Not fixed after one more try? The attorney may want another shop to inspect it."
+    }
+   ],
+   "notes": "And sometimes, it isn't right. The door's a slightly different color. Or there's a light on. So first, she doesn't sign that she's happy. Not yet. Take photos, in daylight. Then tell the shop, the same day, and write it down. What's wrong, where it is, and since when. Ask about the warranty, and ask when it can come back. If there's a warning light, she doesn't drive it. If it's one of the insurer's own shops, tell the insurer, too, because it may stand behind the work. And if it'll be there for days again, she needs a car again. And give them one fair chance. If it's still wrong after that, the attorney may want another shop to have a look.",
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
@@ -805,6 +1173,125 @@
     }
    ],
    "notes": "Even when it's repaired perfectly, a car with a crash in its history may sell for less. That loss is called diminished value. In many places it can be claimed from the at-fault driver's insurer, but the rules vary a lot by state. So don't promise it. Flag it. If Rosa's car is fairly new and the damage was serious, send the attorney a note.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Worked Example: One Insurer's Formula",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some insurers use a sum like this. It isn’t the law in most places, and it often comes out low."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Start",
+       "text": "Car’s value: $20,000. Take 10% = $2,000, the most that they’ll say"
+      },
+      {
+       "title": "How bad was it?",
+       "text": "Moderate damage: x 0.50 = $1,000"
+      },
+      {
+       "title": "How many miles?",
+       "text": "About 30,000: x 0.80 = $800"
+      },
+      {
+       "title": "Another way",
+       "text": "Two dealers in writing: “$18,200 with this history.” $20,000 - $18,200 = $1,800"
+      },
+      {
+       "title": "So",
+       "text": "$800, or $1,800? That’s why the attorney may ask for an appraiser"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your job: both numbers, with the papers. Not “They owe you $1,800.”"
+    }
+   ],
+   "notes": "So how much is diminished value? Here's a sum that some insurers use. They take the car's value, twenty thousand, and they say that the most it can lose is ten percent. That's two thousand. Then they make it smaller, for how bad the damage was. Half. And then again, for the miles. So it's eight hundred. And it isn't the law in most places. It's just their way. So here's another way. Ask two dealers, in writing, what they'd pay for it, now that it's been in a crash. Eighteen thousand two hundred. So it's lost eighteen hundred. And that's a big difference. Which one's right? That isn't for you. You put both in front of the attorney, with the papers, and she may ask for an expert.",
+   "check": {
+    "q": "The insurer offers $800 for lost value, \"by our formula.\" What do you tell the client?",
+    "options": [
+     "\"I'll give the attorney their sum and the dealers' letters\"",
+     "\"That's the legal amount\"",
+     "\"You'll get $1,800\""
+    ],
+    "answer": 0,
+    "why": "A formula is an offer. The attorney decides what to do with it."
+   },
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Common Mistakes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Reading only the total",
+       "text": "Car, VIN, side. Then each line"
+      },
+      {
+       "title": "“It’s too low”",
+       "text": "Which lines, and how many dollars"
+      },
+      {
+       "title": "Passing on “waiting”",
+       "text": "What day was it sent? To which address?"
+      },
+      {
+       "title": "Seeing the rental date on the last day",
+       "text": "A reminder three days before"
+      },
+      {
+       "title": "Telling her that she must use their shop",
+       "text": "In most states, it’s her choice. Ask the attorney"
+      },
+      {
+       "title": "Letting her sign at pickup, in the dark",
+       "text": "Daylight, lights on, invoice in hand"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Sol says: “The quiet ones who read the lines save everybody a week.”"
+    }
+   ],
+   "notes": "Six mistakes. Reading only the total. Check the car, the VIN, and the side, and then go down the lines. Saying, it's too low. Say which lines, and how many dollars. Passing on the word waiting. Ask what day it was sent, and where to. Seeing the rental date on the day that it ends. Put a reminder three days before. Telling her that she's got to use the insurer's shop. In most states, it's her choice, and the attorney can tell you about yours. And letting her sign for it in the dark. It should be daylight, and the lights should be on, and the invoice should be in her hand.",
+   "kicker": "Property Damage Claims for Legal VAs"
+  },
+  {
+   "layout": "content",
+   "title": "Do It for Real",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "45 minutes. Google Sheets and Docs, free. Everything’s made up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Make a sheet with two estimates side by side: 6 lines each, different in 3",
+      "2. Add a column: =B2-C2. Add it up at the bottom",
+      "3. Check that the differences equal the gap between the totals",
+      "4. Make the Repair Tracker, with 3 cars. In one, the rental ends too early",
+      "5. Make it turn red: Format, Conditional formatting",
+      "6. Write two emails: one about the three lines, one to extend the rental"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check it: does your column add up to the gap? Does the right car turn red? Can a stranger answer your emails with “yes”, “no” or a date?"
+    }
+   ],
+   "notes": "Now do it for real. It's about forty-five minutes. Make two estimates, next to each other, with six lines. Make three of them different. Then let the sheet take one from the other, and add them up. And check. Is it the same as the gap between the two totals? Then make the tracker, with three cars in it, and in one of them, the rental ends too early. And make that one turn red, all by itself. And then write two emails. One's about the three lines. And one's to extend the rental. To check them, give them to a friend. Can they answer with yes, or no, or a date? Then keep it all. It's a lovely thing to show a law firm.",
    "kicker": "Property Damage Claims for Legal VAs"
   },
   {
@@ -850,7 +1337,7 @@
       "The supplement",
       "The rental",
       "Both are waiting",
-      "Name it",
+      "What do you do with this line?",
       "Judge the follow-up notes",
       "Extend the rental"
      ]

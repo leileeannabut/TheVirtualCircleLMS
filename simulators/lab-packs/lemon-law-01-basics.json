@@ -1,7 +1,7 @@
 {
  "title": "Nadia's First Question",
  "skill": "The rules, the people, and what a VA may say",
- "minutes": 25,
+ "minutes": 30,
  "brief": "Nadia Flores has just called Calloway Lemon Law about her new SUV. You're the legal VA. The attorney is Ruth Calloway.",
  "tasks": [
   {
@@ -187,6 +187,50 @@
      "text": "\"You can stop paying the loan.\"",
      "bad": true,
      "why": "Legal advice that could hurt her."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Which comes first?",
+   "prompt": "Work it out for a new caller.",
+   "points": 12,
+   "source": {
+    "title": "The caller’s car",
+    "text": "Delivered: June 1, 2025\nWarranty: 3 years or 36,000 miles, whichever comes first\nMiles on December 1, 2025: 12,000\nOne recall on the VIN: a seat-belt label"
+   },
+   "fields": [
+    {
+     "label": "Miles a month, so far",
+     "kind": "number",
+     "accept": [
+      "2000"
+     ],
+     "why": "12,000 in 6 months."
+    },
+    {
+     "label": "How many more months until 36,000?",
+     "kind": "number",
+     "accept": [
+      "12"
+     ],
+     "why": "24,000 more / 2,000."
+    },
+    {
+     "label": "What ends the warranty first: years or miles?",
+     "kind": "text",
+     "accept": [
+      "Miles"
+     ],
+     "why": "About December 2026, and not June 2028."
+    },
+    {
+     "label": "Does the recall make it a lemon? Yes or no",
+     "kind": "text",
+     "accept": [
+      "No"
+     ],
+     "why": "Save the page, and pass it on. It doesn’t decide anything."
     }
    ]
   },
