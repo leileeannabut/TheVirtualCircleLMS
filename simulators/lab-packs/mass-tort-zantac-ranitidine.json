@@ -1,213 +1,295 @@
 {
  "title": "Zantac Case Desk",
- "skill": "Mass tort process, evidence and accuracy",
- "minutes": 20,
- "brief": "You're a legal assistant on ranitidine cases. Your client, Carol Diaz, took Zantac for heartburn for several years and was later diagnosed with cancer.",
+ "skill": "The right proof, the right court, the right letter",
+ "minutes": 30,
+ "brief": "You’re a legal assistant on ranitidine cases in different courts. Your client, Carol Diaz, took it for years, and was later diagnosed with cancer. All the people and numbers here are made up. The Delaware order is real.",
  "tasks": [
   {
    "type": "order",
-   "title": "The process",
-   "prompt": "Put the steps in order.",
-   "points": 18,
+   "title": "First call to first ruling",
+   "prompt": "Put the work in order for a new drug client.",
+   "points": 10,
    "steps": [
-    "Intake interview with a standardized questionnaire",
-    "Diagnosis and product use details gathered",
-    "Retainer and HIPAA signed; case file created",
-    "Medical and pharmacy records requested and tracked",
-    "Product use and medical chronology built",
-    "Complaint filed in the right jurisdiction; deadlines calendared",
-    "Rulings monitored and clients updated",
-    "Settlement enrollment, claim forms, liens and disbursement"
+    "Ask open questions, and write down her own words",
+    "Check her answers against the attorney’s written rules",
+    "Attorney decides, and the agreement and privacy forms are signed",
+    "Ask the pharmacies and the stores for their lists",
+    "Build the chronology, and mark the weak lines",
+    "Attorney files the case",
+    "Put the court, the case number and the filing date on the status sheet",
+    "A judge rules: check who it covers, before you write to her"
    ],
-   "why": "Each stage builds on the last."
+   "why": "The sheet starts on the day that it’s filed. That way, it’s ready when a judge rules."
   },
   {
    "type": "sort",
-   "title": "Proof of use",
-   "prompt": "Sort each item.",
-   "points": 18,
+   "title": "How strong is it?",
+   "prompt": "How strong is each one, as proof that Carol took it in 2016?",
+   "points": 12,
    "buckets": [
-    "Proves use",
-    "Doesn't prove use"
+    "Strong: written at the time",
+    "Weaker: remembered later",
+    "Doesn’t prove it"
    ],
    "items": [
     {
-     "text": "Pharmacy records showing ranitidine fills",
+     "text": "The store’s list from her loyalty card: 3 boxes in 2016",
      "bucket": 0,
-     "why": "Direct proof."
+     "why": "A computer wrote it on the day. It shows what was bought."
     },
     {
-     "text": "Store loyalty card history showing Zantac purchases",
+     "text": "Doctor’s note, 08/2016: “takes ranitidine for heartburn”",
      "bucket": 0,
-     "why": "Proof of OTC purchases."
+     "why": "Nobody was thinking about a lawsuit."
     },
     {
-     "text": "Doctor's note: \"patient takes Zantac daily for GERD\"",
-     "bucket": 0,
-     "why": "Medical documentation."
-    },
-    {
-     "text": "A TV ad for Zantac",
+     "text": "Her daughter remembers the box in the bathroom",
      "bucket": 1,
-     "why": "Not about the client."
+     "why": "It’s worth having. But it’s a memory."
     },
     {
-     "text": "Client says \"I think I took it\" with no records",
+     "text": "Carol’s own statement: “most days”",
      "bucket": 1,
-     "why": "Needs support."
+     "why": "Keep her words, and look for paper to go with them."
+    },
+    {
+     "text": "A photo of an old box, with no date",
+     "bucket": 2,
+     "why": "It doesn’t say whose it was, or when."
+    },
+    {
+     "text": "The FDA’s notice of April 1, 2020",
+     "bucket": 2,
+     "why": "It’s about the drug. It isn’t about Carol."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Check the Plaintiff Fact Sheet",
-   "prompt": "Compare with the records. Mark every answer to fix.",
-   "points": 22,
+   "title": "Check the intake form",
+   "prompt": "The records: pharmacy, 22 fills of generic ranitidine, 03/2012 to 02/2015. Loyalty card: 9 boxes of Zantac, 03/2015 to 02/2018. Pathology: 06/12/2019. Carol: “5 or 6 days a week”. Mark every line that needs fixing.",
+   "points": 12,
    "segments": [
     {
-     "text": "Use: 2010 to 2019, supported by pharmacy and loyalty records",
-     "bad": false,
-     "why": "Supported."
-    },
-    {
-     "text": "Diagnosis date: 2018 (pathology report dated 2020)",
+     "text": "Took Zantac daily, 2012 to 2019",
      "bad": true,
-     "why": "Must match the pathology report."
+     "why": "She said 5 or 6 days a week. And the first three years were generic."
     },
     {
-     "text": "Frequency: daily, per GI notes",
+     "text": "Prescription: generic ranitidine, 22 fills. Pharmacy, p. 1 to 2",
      "bad": false,
-     "why": "Supported."
+     "why": "It matches, and it has its pages."
     },
     {
-     "text": "Other medications: none (records list several)",
+     "text": "Diagnosed in April 2019, when the pain began",
      "bad": true,
-     "why": "Inaccurate; reconcile."
+     "why": "The pathology report says 06/12/2019. The first pain isn’t the diagnosis."
+    },
+    {
+     "text": "Store: 9 boxes of Zantac, 03/2015 to 02/2018. Loyalty card",
+     "bad": false,
+     "why": "It matches the card."
+    },
+    {
+     "text": "The FDA confirmed that this caused her cancer",
+     "bad": true,
+     "why": "It didn’t. It asked for the drug to be taken off the market."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the printout",
+   "prompt": "Do the sums for the attorney.",
+   "points": 14,
+   "source": {
+    "title": "Pharmacy and store",
+    "text": "PHARMACY, 03/01/2012 to 02/28/2015 (1,095 days)\nRanitidine 150 mg. 22 fills, 60 tablets each\nLabel: take 1 tablet twice daily\n\nSTORE CARD, 03/01/2015 to 02/28/2018 (1,096 days)\nZantac 150. 9 boxes, 65 tablets each"
+   },
+   "fields": [
+    {
+     "label": "Tablets from the pharmacy",
+     "kind": "number",
+     "accept": [
+      "1320",
+      "1,320"
+     ],
+     "why": "22 × 60 = 1,320."
+    },
+    {
+     "label": "Days that they’d last, at 2 a day",
+     "kind": "number",
+     "accept": [
+      "660"
+     ],
+     "why": "1,320 ÷ 2 = 660."
+    },
+    {
+     "label": "Days in that period that they don’t cover",
+     "kind": "number",
+     "accept": [
+      "435"
+     ],
+     "why": "1,095 - 660 = 435. So you ask her about them."
+    },
+    {
+     "label": "Tablets from the store",
+     "kind": "number",
+     "accept": [
+      "585"
+     ],
+     "why": "9 × 65 = 585."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Who does the ruling cover?",
+   "prompt": "The Delaware order of April 14, 2026 covers every complaint filed there on or before December 1, 2025. Where does each client go?",
+   "points": 14,
+   "buckets": [
+    "Covered by the order",
+    "Not covered",
+    "Ask the attorney today"
+   ],
+   "items": [
+    {
+     "text": "Lee. Delaware, filed September 2022",
+     "bucket": 0,
+     "why": "It’s the right court, and it was filed before the date."
+    },
+    {
+     "text": "Reyes. Delaware, filed December 1, 2025",
+     "bucket": 0,
+     "why": "“On or before” includes that day."
+    },
+    {
+     "text": "Carol. Another state’s court, filed November 2021",
+     "bucket": 1,
+     "why": "It’s a different court."
+    },
+    {
+     "text": "Park. Federal court in Florida, dismissed in 2022",
+     "bucket": 1,
+     "why": "A different court, and a different ruling."
+    },
+    {
+     "text": "Moss. Delaware, filed January 12, 2026",
+     "bucket": 2,
+     "why": "The words don’t cover Moss, but the same judge may think the same."
+    },
+    {
+     "text": "Ng. Not filed. Diagnosed in 2019",
+     "bucket": 2,
+     "why": "The order isn’t about Ng. But there may be very little time, or none."
     }
    ]
   },
   {
    "type": "choose",
-   "title": "What do you do?",
-   "prompt": "A client only bought Zantac over the counter and has no receipts.",
-   "points": 20,
+   "title": "The client’s sum",
+   "prompt": "“GSK’s paying $2.2 billion to 80,000 people. That’s $27,500 each. When do I get mine?” What do you write back?",
+   "points": 8,
    "options": [
     {
-     "text": "Ask about store loyalty accounts and doctors' notes mentioning the use, and request them",
+     "text": "“I can’t confirm that number. It was for people who met its rules. I’ll check if you were part of it, and Dana will call you on Tuesday.”",
      "best": true,
-     "feedback": "OTC use can sometimes be proven through other records."
+     "feedback": "It’s honest, and there’s a job for you and a day for him."
     },
     {
-     "text": "Close the case",
+     "text": "“Your math is right! It’ll probably take a few more months.”",
      "best": false,
-     "feedback": "No receipts isn’t the same as no proof."
+     "feedback": "The math is right, and the promise isn’t. It’s “up to”, and he may not be in it."
     },
     {
-     "text": "Write that she had receipts",
+     "text": "“You’re in the federal court, so you get nothing.”",
      "best": false,
-     "feedback": "That is false evidence. Write what is true: no receipts."
+     "feedback": "Perhaps. But that’s for Dana to say, after somebody’s checked."
     },
     {
-     "text": "Ignore the gap",
+     "text": "“The terms are secret, so I can’t talk about it.”",
      "best": false,
-     "feedback": "The other side will ask about it first. Look for proof now."
-    }
-   ]
-  },
-  {
-   "type": "match",
-   "title": "Key terms",
-   "prompt": "Match each term.",
-   "points": 22,
-   "pairs": [
-    {
-     "left": "MDL",
-     "right": "Similar federal cases grouped before one judge for pretrial proceedings"
-    },
-    {
-     "left": "Plaintiff Fact Sheet",
-     "right": "Court-required questionnaire about the plaintiff"
-    },
-    {
-     "left": "Bellwether trial",
-     "right": "A representative trial that informs how other cases may resolve"
-    },
-    {
-     "left": "Settlement administrator",
-     "right": "Manages claims and payments in a settlement program"
-    }
-   ],
-   "why": "The vocabulary of mass torts."
-  },
-  {
-   "type": "sort",
-   "title": "How strong is the proof?",
-   "prompt": "Sort each item.",
-   "points": 20,
-   "buckets": [
-    "Written at the time",
-    "Remembered later"
-   ],
-   "items": [
-    {
-     "text": "Loyalty card history from 2016",
-     "bucket": 0,
-     "why": "Recorded when she bought it."
-    },
-    {
-     "text": "A 2014 doctor's note listing ranitidine",
-     "bucket": 0,
-     "why": "Written during treatment."
-    },
-    {
-     "text": "Her sister's statement from this month",
-     "bucket": 1,
-     "why": "A memory, not a record."
-    },
-    {
-     "text": "Pharmacy printout with fill dates",
-     "bucket": 0,
-     "why": "Made at each fill."
-    },
-    {
-     "text": "Carol's intake answers",
-     "bucket": 1,
-     "why": "Her statement today."
+     "feedback": "That leaves him with nothing, and it sounds as if you’re hiding something."
     }
    ]
   },
   {
    "type": "spot",
-   "title": "Check the update email",
-   "prompt": "This draft is going to a client after a bad ruling. Mark every line that's wrong or risky.",
-   "points": 20,
+   "title": "Fix the letter",
+   "prompt": "This was going to all 412 clients. Mark every part that has to change.",
+   "points": 12,
    "segments": [
     {
-     "text": "The judge has decided that certain experts can't testify in this group of cases.",
-     "bad": false,
-     "why": "Accurate and plain."
-    },
-    {
-     "text": "Don't worry, we're sure to win the appeal.",
+     "text": "Dear client,",
      "bad": true,
-     "why": "Never promise a result."
+     "why": "Use the name. “Dear client” hides mistakes."
     },
     {
-     "text": "The attorney is reviewing what this means for your case.",
+     "text": "I’m sorry to write with bad news.",
      "bad": false,
-     "why": "True, and it sets the right expectation."
+     "why": "It’s kind, and it’s first. Keep it for the people that it’s true for."
     },
     {
-     "text": "Your payment should still arrive this year.",
+     "text": "The Zantac case is over.",
      "bad": true,
-     "why": "You can't promise money or a date."
+     "why": "Which one? Say the court, the date, and who’s covered."
     },
     {
-     "text": "We'll call you by Friday to talk it through.",
+     "text": "Ms. Dana will call you this week to explain what it means for you.",
      "bad": false,
-     "why": "A clear next step, once the attorney has agreed to it."
+     "why": "The attorney explains. It’s even better with a day and a time."
+    },
+    {
+     "text": "Don’t worry, we’re sure to win the appeal.",
+     "bad": true,
+     "why": "Nobody can promise that. And this client may not be part of it."
     }
    ]
+  },
+  {
+   "type": "write",
+   "title": "Write to Mr. Lee",
+   "prompt": "Mr. Lee filed in Delaware in 2022, so the April 14, 2026 order covers him. Dana’s approved the news, and she’ll call him on Thursday at 2. Write to him, in under 110 words.",
+   "points": 18,
+   "rubric": [
+    {
+     "criterion": "The bad news comes early, and it’s kind",
+     "points": 4,
+     "keywords": [
+      "sorry",
+      "bad news"
+     ]
+    },
+    {
+     "criterion": "Which court, which date, and that it covers him",
+     "points": 5,
+     "keywords": [
+      "delaware",
+      "april 14",
+      "includes you",
+      "covers you",
+      "your case"
+     ]
+    },
+    {
+     "criterion": "It wasn’t his fault, and there’s no promise",
+     "points": 4,
+     "keywords": [
+      "anything",
+      "you did"
+     ]
+    },
+    {
+     "criterion": "Dana calls, with the day and the time",
+     "points": 5,
+     "keywords": [
+      "dana",
+      "thursday",
+      "2"
+     ]
+    }
+   ],
+   "model": "Dear Mr. Lee, I have bad news, and I’m sorry. On April 14, the Delaware court ruled against the people who’d filed there by December 1, 2025. That includes you. It wasn’t about anything that you did or said. Dana, our attorney, will call you on Thursday at 2 to explain what it means, and if there’s anything that you can still do. Please write down your questions before then. If you need to talk sooner, call me, and I’ll find somebody. Mia"
   }
  ],
  "lesson": "mass-tort-zantac-ranitidine",
