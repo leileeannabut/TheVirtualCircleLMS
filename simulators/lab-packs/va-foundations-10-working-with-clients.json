@@ -1,7 +1,7 @@
 {
  "title": "Run a Client Week",
  "skill": "Onboarding, reporting, questions, mistakes and scope",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You just started as the VA for Kim Ramos, owner of Brightline Coaching in Austin, Texas (Central time). You handle her inbox, calendar and client invoices, Monday to Friday, 9 AM to 1 PM her time.",
  "tasks": [
   {
@@ -47,33 +47,52 @@
    ]
   },
   {
-   "type": "match",
-   "title": "Which report?",
-   "prompt": "Match each message to what it's for.",
+   "type": "fields",
+   "title": "Add up the small things",
+   "prompt": "You agreed on 20 hours a week with Kim: 4 hours a day, 5 days. After a month, look at your time log for one week.",
    "points": 12,
-   "pairs": [
+   "source": {
+    "title": "Your log, outside the inbox, the calendar and the invoices",
+    "text": "Instagram posts: 30 minutes each, 4 times\nBooking guests for the podcast: 45 minutes each, 2 times\nWebsite fixes: 1 hour, once\nEverything that you agreed on took 20 hours, as usual."
+   },
+   "fields": [
     {
-     "left": "Start-of-day message",
-     "right": "\"I'm online. Today: invoices, then Tuesday's call prep.\""
+     "label": "How many minutes did the Instagram posts take?",
+     "kind": "number",
+     "accept": [
+      "120"
+     ],
+     "why": "30 × 4."
     },
     {
-     "left": "End-of-day report",
-     "right": "Done, in progress, need from you, next shift"
+     "label": "How many minutes did the podcast guests take?",
+     "kind": "number",
+     "accept": [
+      "90"
+     ],
+     "why": "45 × 2."
     },
     {
-     "left": "Weekly summary",
-     "right": "Wins, numbers and next week's priorities"
+     "label": "How many hours did you work in total? (for example 21.5)",
+     "kind": "number",
+     "accept": [
+      "24.5",
+      "24.50"
+     ],
+     "why": "120 + 90 + 60 = 270 minutes. That’s 4.5 hours, on top of 20."
     },
     {
-     "left": "Working agreement",
-     "right": "Hours, response times, channels and scope, in writing"
-    },
-    {
-     "left": "SOP",
-     "right": "Step-by-step instructions for one recurring task"
+     "label": "Which one would you suggest stopping or swapping, to save the most time? (one word)",
+     "kind": "text",
+     "accept": [
+      "Instagram",
+      "Instagram posts",
+      "the Instagram posts",
+      "posts"
+     ],
+     "why": "It’s 2 hours of the 4.5. But it’s Kim who chooses."
     }
-   ],
-   "why": "Each message has one job; together they keep your client informed without meetings."
+   ]
   },
   {
    "type": "spot",

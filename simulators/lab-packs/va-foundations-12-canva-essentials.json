@@ -1,7 +1,7 @@
 {
  "title": "Design for a Client",
  "skill": "Sizes, design basics, formats, licensing, delivery and feedback",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the VA for Dana Cole, a real estate agent in Phoenix, Arizona. She has an open house this Saturday, 1 to 4 PM, and needs a printed flyer and social posts in her brand colours.",
  "tasks": [
   {
@@ -147,19 +147,61 @@
    ]
   },
   {
-   "type": "order",
-   "title": "The design workflow",
-   "prompt": "Put the steps in order.",
+   "type": "fields",
+   "title": "Read it against the brief",
+   "prompt": "Dana loves this flyer. Put the brief next to it, and find out what nobody has read.",
    "points": 12,
-   "steps": [
-    "Confirm the brief: purpose, size, details and deadline",
-    "Start from a template at the right size",
-    "Apply the brand: logo, colours and fonts",
-    "Check the design checklist: hierarchy, alignment, spacing, spelling",
-    "Share for comments and make the changes",
-    "Download the right formats, name the files and deliver to the agreed folder"
-   ],
-   "why": "Brief, template, brand, check, feedback, deliver."
+   "source": {
+    "title": "The brief, and the flyer",
+    "text": "THE BRIEF: Open House. Saturday, 1 to 4 PM. 2210 Palm Lane, Phoenix. Call Dana: (602) 555-0137. License line: Cole Realty.\n\nTHE FLYER: “OPEN HOUSE. Saturday, 1 to 4 AM. 2210 Palm Lane, Phoenix. Call Dana: (602) 555-0173. Cole Realty. www.samplesite.example”"
+   },
+   "fields": [
+    {
+     "label": "How many things are wrong?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "The time, the phone number, and a website that isn’t in the brief."
+    },
+    {
+     "label": "Write the time as it should be",
+     "kind": "text",
+     "accept": [
+      "1 to 4 PM",
+      "1-4 PM",
+      "1 PM to 4 PM",
+      "1:00 to 4:00 PM",
+      "1 to 4PM",
+      "1–4 PM",
+      "1 to 4 p.m.",
+      "1:00 PM to 4:00 PM"
+     ],
+     "why": "At 4 AM, nobody’s looking at houses."
+    },
+    {
+     "label": "What are the last four digits of the right phone number?",
+     "kind": "text",
+     "accept": [
+      "0137",
+      "555-0137",
+      "(602) 555-0137"
+     ],
+     "why": "0173 looks nearly the same. Ring the number, and you’ll know."
+    },
+    {
+     "label": "Where did the website come from? (one word)",
+     "kind": "text",
+     "accept": [
+      "template",
+      "the template",
+      "Canva",
+      "the Canva template",
+      "a template"
+     ],
+     "why": "Nobody wrote it. It was in the template from the start."
+    }
+   ]
   },
   {
    "type": "fields",

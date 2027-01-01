@@ -1,7 +1,7 @@
 {
  "title": "Set Up Your Freelance Business",
- "skill": "Pricing, agreements, invoices, late payments, scams and records",
- "minutes": 20,
+ "skill": "Pricing, agreements, invoices, late payments, scams and your own floor",
+ "minutes": 25,
  "brief": "You're starting out as a freelance VA. Your first prospect is Dana Cole, a real estate agent in Phoenix, Arizona. You'll price, agree terms, invoice and stay safe.",
  "tasks": [
   {
@@ -175,44 +175,49 @@
    ]
   },
   {
-   "type": "sort",
-   "title": "What goes in your records?",
-   "prompt": "Sort each item.",
+   "type": "fields",
+   "title": "Find your floor",
+   "prompt": "Work out the lowest rate that works for Ben. He’s just starting, like you.",
    "points": 12,
-   "buckets": [
-    "Keep it",
-    "Not needed"
-   ],
-   "items": [
+   "source": {
+    "title": "Ben’s numbers, for one month",
+    "text": "He wants to keep $720 to live on.\nAfter his costs, he puts aside 20% of what’s left, for tax and bad months.\nInternet and backup: $45. Power: $20. Software: $15. Saving for a new laptop: $20.\nHe’s at his desk for 150 hours. Clients pay for about 80 of them."
+   },
+   "fields": [
     {
-     "text": "Every invoice you send",
-     "bucket": 0,
-     "why": "Proof of income."
+     "label": "What has to be left after his costs, before he puts 20% aside? ($)",
+     "kind": "number",
+     "accept": [
+      "900",
+      "900.00"
+     ],
+     "why": "720 ÷ 0.8 = 900. Check it: 20% of 900 is 180, and that leaves 720."
     },
     {
-     "text": "Wise and PayPal statements",
-     "bucket": 0,
-     "why": "Shows what you received and the fees."
+     "label": "What are his costs? ($)",
+     "kind": "number",
+     "accept": [
+      "100",
+      "100.00"
+     ],
+     "why": "45 + 20 + 15 + 20."
     },
     {
-     "text": "Receipts for your internet and headset",
-     "bucket": 0,
-     "why": "Business expenses."
+     "label": "What’s his floor, per hour? ($)",
+     "kind": "number",
+     "accept": [
+      "12.50",
+      "12.5"
+     ],
+     "why": "(900 + 100) ÷ 80. Only the hours that are paid."
     },
     {
-     "text": "Signed service agreements",
-     "bucket": 0,
-     "why": "Your terms, if there's ever a dispute."
-    },
-    {
-     "text": "Your client's passwords in a spreadsheet",
-     "bucket": 1,
-     "why": "Never store passwords in a spreadsheet; use a password manager."
-    },
-    {
-     "text": "Screenshots of memes from the group chat",
-     "bucket": 1,
-     "why": "Not a business record."
+     "label": "A client offers $11. Is it above his floor? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "It’s $1.50 below, every hour. He can offer fewer hours instead."
     }
    ]
   },

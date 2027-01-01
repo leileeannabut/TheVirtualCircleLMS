@@ -1,7 +1,7 @@
 {
  "title": "Secure Your Setup and Spot the Scam",
  "skill": "Backups, passwords, 2FA, phishing and safe handling of client data",
- "minutes": 20,
+ "minutes": 25,
  "brief": "You're the VA for Harbor Dental, a dental clinic in Seattle (Pacific time). You manage the office inbox, appointment software and supplier invoices. Keep the clinic safe.",
  "tasks": [
   {
@@ -98,44 +98,54 @@
    "why": "Switch, tell, catch up on what's urgent, record it."
   },
   {
-   "type": "sort",
-   "title": "Good habit or risk?",
-   "prompt": "Sort each habit.",
+   "type": "fields",
+   "title": "Put it next to the file",
+   "prompt": "An email asks the clinic to pay a bill. Compare it with what’s in the supplier file.",
    "points": 14,
-   "buckets": [
-    "Good habit",
-    "Risk"
-   ],
-   "items": [
+   "source": {
+    "title": "The file, and the email",
+    "text": "FILE: Evergreen Dental Supply. orders@evergreendental.example. (206) 555-0118. Account ends in 7720. Last three bills: $2,940, $3,200, $3,060.\n\nEMAIL, from orders@evergreen-dental.example: “Hello Harbor Dental, here is invoice 5518 for $3,200. Please note our new account, ending in 2093. Please pay by 4 PM today. Questions? Call (206) 555-0181.”"
+   },
+   "fields": [
     {
-     "text": "Locking the screen (Windows + L) every time you step away",
-     "bucket": 0,
-     "why": "Keeps family and visitors out of client data."
+     "label": "How many of these have changed: email address, phone, account?",
+     "kind": "number",
+     "accept": [
+      "3"
+     ],
+     "why": "All three. There’s a line in the address, 0118 has become 0181, and the account is new."
     },
     {
-     "text": "Using a separate browser profile for each client",
-     "bucket": 0,
-     "why": "Keeps logins, history and files apart."
+     "label": "Is the amount unusual? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no"
+     ],
+     "why": "They’ve paid $3,200 before. A normal amount doesn’t prove anything."
     },
     {
-     "text": "Saving patient files to your personal laptop's Downloads folder",
-     "bucket": 1,
-     "why": "Client files stay in the client's systems."
+     "label": "Which number do you call? (the last four digits)",
+     "kind": "text",
+     "accept": [
+      "0118",
+      "118",
+      "555-0118",
+      "(206) 555-0118",
+      "206-555-0118"
+     ],
+     "why": "It’s the one in the file. 0181 came with the message."
     },
     {
-     "text": "Working from a coffee shop's open Wi-Fi without a VPN the client approved",
-     "bucket": 1,
-     "why": "Public Wi-Fi isn't safe for client systems."
-    },
-    {
-     "text": "Letting your cousin use your work laptop for school",
-     "bucket": 1,
-     "why": "Work devices stay yours alone."
-    },
-    {
-     "text": "Turning on 2FA with an authenticator app",
-     "bucket": 0,
-     "why": "A stolen password alone isn't enough."
+     "label": "Which word in the email is there to hurry you?",
+     "kind": "text",
+     "accept": [
+      "today",
+      "4 PM",
+      "4 PM today",
+      "by 4 PM today",
+      "by 4 PM"
+     ],
+     "why": "A real supplier can wait for one phone call."
     }
    ]
   },
