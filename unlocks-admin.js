@@ -19,9 +19,9 @@
     };
 
     const CSS = `
-    #unlocks-panel{margin:0 0 26px}
+    #unlocks-panel{margin:0 0 20px;min-height:82px}
     .ul-wrap{border:1px solid var(--tvc-line,#e4e2f0);border-radius:var(--r-lg,18px);background:#fff;box-shadow:var(--sh-sm,0 4px 18px rgba(15,27,77,.06));overflow:hidden}
-    .ul-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;background:var(--tvc-grad-hero,linear-gradient(135deg,#0f1b4d,#2545d3));color:#fff}
+    .ul-wrap[open] .ul-crown{display:none}.ul-head::-webkit-details-marker{display:none}.ul-head:focus-visible{outline:3px solid #f5b915;outline-offset:-3px}.ul-head{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;background:var(--tvc-grad-hero,linear-gradient(135deg,#0f1b4d,#2545d3));color:#fff}
     .ul-head h3{margin:0;font:800 20px/1.2 var(--font-display,'Outfit',sans-serif);letter-spacing:-.01em}
     .ul-head p{margin:4px 0 0;font-size:13px;opacity:.85}
     .ul-crown{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--tvc-gold,#f5b915);color:#0f1b4d;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
@@ -70,9 +70,10 @@
         const members = (data.suiteMembers || []).filter((m) => m.status === 'Approved' || m.status === 'Revoked');
         const grants = (data.lessonGrants || []).filter((g) => g.status === 'Approved');
         const lock = master ? '' : ' disabled title="Only the Master Account manages the Full Suite"';
-        box.innerHTML = `<div class="ul-wrap">
-          <div class="ul-head"><div><h3>Payments &amp; Unlocks</h3><p>Every lesson stays locked until its Suite is paid for, or the Full Suite. Prices and payments are under Finance.</p></div>
-            <span class="ul-crown">${master ? '♛ Master Account' : 'Admin'}</span></div>
+        const was = box.querySelector('details'), open = was ? was.open : reqs.length > 0;   // (folded, unless somebody is waiting: the members' list is what this page is opened for)
+        box.innerHTML = `<details class="ul-wrap"${open ? ' open' : ''}>
+          <summary class="ul-head"><div><h3>Payments &amp; Unlocks</h3><p>Every lesson stays locked until its Suite is paid for, or the Full Suite. Prices and payments are under Finance.</p></div>
+            <span class="ul-crown">${reqs.length ? reqs.length + ' waiting' : 'Open'}</span></summary>
           <div class="ul-grid">
             <div class="ul-card suite">
               <h4>Full Suite: everything unlocked</h4>
@@ -106,7 +107,7 @@
             ${grants.length ? `<div class="ul-scroll"><table class="ul-table"><thead><tr><th>Subscriber</th><th>Lesson</th><th>Since</th><th style="text-align:right"></th></tr></thead><tbody>${grants.map((g) => `<tr><td>${nameOf(g.trainee_username)}</td><td>${esc(titleOf(g.lesson_slug))}</td><td>${when(g.decided_at)}</td>
               <td class="act"><button class="ul-btn ghost" onclick="ulDecide('lesson','${esc(g.trainee_username)}','${esc(g.lesson_slug)}','Revoked')">Revoke</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="ul-note">No free previews given.</p>'}
           </div>
-        </div>`;
+        </details>`;
     }
 
     async function post(body) {
@@ -123,7 +124,7 @@
         try {
             const [r, idx] = await Promise.all([
                 fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()),
-                lessons.length ? Promise.resolve(lessons) : fetch('/decks/data/index.json', { credentials: 'include' }).then((x) => x.json()).catch(() => [])
+                lessons.length ? lessons : window.lessonIndexOnce()
             ]);
             if (!r || !r.success) throw new Error((r && r.error) || 'Could not load payments and unlocks.');
             lessons = Array.isArray(idx) ? idx : []; data = r; render();
@@ -160,6 +161,7 @@
         const orig = window.loadProgramAccess;
         if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); load(); return r; };
         window.loadUnlocks = load;
+        const pane = document.getElementById('admin-dash-program-access'); if (pane && pane.classList.contains('active')) load();   // (opened straight from its link, before this ran)
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -106,13 +106,7 @@ const server = http.createServer((req, res) => {
             check(!!g && g.on && g.steps > 0, `Control Directory: ⓘ on "${id}" opens its guide on screen (${JSON.stringify(g)})`);
             await page.keyboard.press('Escape'); await page.waitForTimeout(100);
         }
-        // Members' two tabs across the top, from each other
-        await page.evaluate(() => mcGo('registrations')); await page.waitForTimeout(300);
-        for (const tab of ['program-access', 'registrations', 'program-access']) {
-            await page.locator(`.mc-pane.active [data-pa-tab="${tab}"]`).click(); await page.waitForTimeout(400);
-            check(await pane(page) === 'mc:admin-dash-' + tab, `the "${tab}" tab shows its panel (showing ${await pane(page)})`);
-            check(await page.locator(`.mc-pane.active [data-pa-tab="${tab}"].on`).count() === 1, `the "${tab}" tab is marked as the open one`);
-        }
+        check(await page.locator('[data-pa-tab]').count() === 0, "Members has one title and its list: no second menu across the top");
         // the menu on the left, starting from the Dashboard each time
         for (const [mc, want] of [['registrations', 'mc:admin-dash-registrations'], ['program-access', 'mc:admin-dash-program-access'], ['access', 'mc:admin-dash-access'], ['activity-logs', 'mc:admin-dash-activity-logs'], ['announce', 'mc:admin-dash-announce']]) {
             await page.evaluate(() => mcGo('overview')); await page.waitForTimeout(200);
@@ -144,8 +138,7 @@ const server = http.createServer((req, res) => {
             check(new URL(m.page.url()).pathname === '/live.html', `an old link to Who's Online opens Member Monitoring (${m.page.url()})`);
             await m.ctx.close();
         }
-        await page.locator('#nav-admin-grades').click(); await page.waitForTimeout(700);
-        check((await pane(page)).startsWith('view:view-admin-grades'), `menu "Grades & Progress" shows the grades view (showing ${await pane(page)})`);
+        check(await page.locator('#admin-nav [data-open="admin-grades"], #view-admin-grades').count() === 0, 'Grades & Progress is gone from the menu and the page');
 
         // ---------- 2. headings can be read ----------
         await page.evaluate(() => mcGo('overview')); await page.waitForTimeout(300);
@@ -161,8 +154,8 @@ const server = http.createServer((req, res) => {
         const timers = await page.evaluate(() => window.__timers());
         page.api.length = 0;
         await page.evaluate(() => mcGo('registrations')); await page.waitForTimeout(4500); page.api.length = 0;
-        await page.locator('.mc-pane.active [data-pa-tab="registrations"]').click(); await page.waitForTimeout(500);
-        check(page.api.filter(a => !/\/api\/(live|heartbeat)$/.test(a)).length === 0, `pressing the tab already open asks the server for nothing (asked: ${page.api.join(', ')})`);
+        await page.locator('#admin-nav [data-mc="registrations"]').click(); await page.waitForTimeout(500);
+        check(page.api.filter(a => !/\/api\/(live|heartbeat)$/.test(a)).length <= 1, `pressing the menu entry already open refreshes its list once, no more (asked: ${page.api.join(', ')})`);
         page.api.length = 0;
         await page.locator('#admin-nav [data-mc="access"]').click(); await page.waitForTimeout(800);
         check(!page.api.some(a => /GET \/api\/(users|submissions|activities|topics)$/.test(a)), `opening Site Lock does not download the users, submissions, activities or topics again (asked: ${page.api.join(', ')})`);
@@ -182,14 +175,9 @@ const server = http.createServer((req, res) => {
         check(clock && clock.same && clock.rebuilt === 0, `the clock changes its text in place, not by rebuilding it every second (${JSON.stringify(clock)})`);
         await ctx.close();
     }
-    {   // the page as it loads: the old grading table is hidden, so it is neither downloaded nor drawn
+    {   // the page as it loads: the grades screen is gone, and so are its downloads
         const { ctx, page } = await open({ width: 1885, height: 945 });
-        const t = await page.evaluate(() => { const b = document.getElementById('admin-submissions-body'); return b ? { hidden: !!b.closest('[hidden]'), rows: b.querySelectorAll('tr').length } : null; });
-        if (t && t.hidden) {
-            check(t.rows === 0, `the hidden grading table is not drawn (${t.rows} rows)`);
-            check(count(page, 'GET /api/submissions') === 0, `the page does not download every submission for a table nobody can see (${count(page, 'GET /api/submissions')} times)`);
-        }
-        check(await page.evaluate(() => document.getElementById('admin-stat-submissions').textContent.trim()) === '3', 'the Submissions tile still shows the count');
+        check(count(page, 'GET /api/submissions') + count(page, 'GET /api/progress') + count(page, 'GET /api/leaderboard') === 0, 'the page asks for no grades: nothing on it shows them');
         check(count(page, 'GET /api/users') <= 2 && count(page, 'GET /api/activities') <= 2 && count(page, 'GET /api/topics') <= 3, `opening the portal asks for each list once or twice, not over and over (${JSON.stringify(page.api.reduce((m, a) => (m[a] = (m[a] || 0) + 1, m), {}))})`);
 
         // ---------- 6. Program Access ----------

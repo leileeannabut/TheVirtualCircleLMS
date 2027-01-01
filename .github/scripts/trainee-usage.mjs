@@ -160,14 +160,14 @@ check(/DELETE FROM last_active WHERE username = \?/.test(read('functions/_purge.
 /* ---- 7. the page: no Grant access picker; the usage line, the filter and the sort */
 const app = read('app.js');
 check(!/Grant access<\/button>/.test(app) && !/pa-add-/.test(app) && !/const grantable/.test(app), 'the Trainees table has no Grant access picker');
-check(!/'Grant', u, key/.test(app) && /isBoss \? btn\('btn-ghost', '↩ Undo revoke'/.test(app), 'no Grant button: only the Master Account can undo a revoke');
+check(/: boss \? btn\('btn-ghost', '↩ Undo revoke'/.test(app), 'only the Master Account can undo a revoke');
 check(/fetch\('\/api\/trainee-usage'/.test(app.slice(app.indexOf('async function loadProgramAccess'), app.indexOf('const PA_HIDDEN'))), 'usage is loaded with the access list');
-const start = app.indexOf('let __paTopics = [], __paAccess = [];'), end = app.indexOf('const PA_DONE =');
+const start = app.indexOf('let __paTopics = [], __paAccess = [];'), end = app.indexOf('// 🔑 Program Access & Requests in the menu');
 const els = {};
 const ctx = { window: {}, console, Date, Map, Number, String, Math, Object, Array, Promise, isNaN,
     escapeHtml: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'),
     document: { getElementById: (id) => els[id] || (els[id] = { id, innerHTML: '', value: '', textContent: '', classList: { toggle() {} } }), querySelectorAll: () => [] },
-    __usersCache: [], loadUsersData: async () => {}, fetch: async () => ({ json: async () => ({}) }) };
+    __usersCache: [], loadUsersData: async () => {}, canEditUser: () => true, escapeJs: (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"), loadUsersDataOnce: async () => {}, topicsOnce: async () => ({}), lessonIndexOnce: async () => [], fetch: async () => ({ json: async () => ({}) }) };
 vm.createContext(ctx);
 vm.runInContext(app.slice(start, end) + `
 ;globalThis.__set = (topics, access, usage, lessons) => { __paTopics = topics; __paAccess = access; __paUsage = usage; __paLessons = lessons; };
@@ -194,12 +194,21 @@ check(/Now training on: <b>Case Management Training Day 2 \(Case Management Suit
 check(/Online now/.test(html) && /The Vault \(practice tool\)/.test(html), 'someone online now, on a practice tool, reads so');
 check(/Signed up 5 days ago, never active/.test(html) && /pa-act old/.test(html), 'someone who signed up and never came reads so');
 check(/Active 3 weeks ago/.test(html), 'someone away 20 days reads so');
-check(/4 lessons opened/.test(html) && /2 pieces of work handed in/.test(html) && /0 Knowledge Checks taken/.test(html) && /3 simulator runs/.test(html), 'the counts are shown');
-check(!/'GRANT'/.test(html) && />⏸ Suspend</.test(html) && />Revoke</.test(html) && />Mark completed</.test(html), 'an ordinary admin sees no way to grant; the rows keep Suspend, Revoke and Mark completed');
-check(!/Grant Access/.test(html), 'an ordinary admin sees no "Grant Access" button');
+const popup = (name) => vm.runInContext(`paSuitesHtml(paPerson('${name}'))`, ctx), rowsOf = (h) => (h.match(/class="pa-first"/g) || []).length;
+check(rowsOf(html) === 4 && ['ann', 'bea', 'cy', 'dee'].every((n, i) => html.includes(`openEditUser(${i + 1})`) && html.includes(`suspendUser(${i + 1})`) && html.includes(`revokeUser(${i + 1},`)), 'one row a trainee, with Edit, Suspend and Revoke for the whole account on it');
+check(/class="pa-suite ">Case Management Suite</.test(html) && /class="pa-suite off">[^<]*: revoked</.test(html), 'the row names their Suites, and says which one is revoked');
+let pop = popup('ann');
+check(/4 lessons opened/.test(pop) && /2 pieces of work handed in/.test(pop) && /0 Knowledge Checks taken/.test(pop) && /3 simulator runs/.test(pop), 'the counts are shown in the pop-up');
+check(/>⏸ Suspend</.test(pop) && />Revoke</.test(pop) && />Mark completed</.test(pop), "the pop-up has each Suite's Mark completed, Suspend and Revoke");
+check(!/Grant Access/.test(html) && !/'GRANT'/.test(pop + popup('bea')) && !/type="checkbox"/.test(pop), 'an ordinary admin sees no way to grant, or to undo a revoke');
 { const was = ctx.getSession; ctx.getSession = () => ({ username: 'MASTERLEI', userType: 'Admin' }); vm.runInContext('renderProgramAccess()', ctx);
-  const h = els['program-access-list'].innerHTML; check((h.match(/>Grant Access</g) || []).length === (h.match(/class="pa-first"/g) || []).length && /paOpenSuite\('ann'\)/.test(h), 'the Master Account sees one "Grant Access" button for each trainee');
-  ctx.getSession = was; vm.runInContext('renderProgramAccess()', ctx); }
+  const h = els['program-access-list'].innerHTML; check((h.match(/>Grant Access</g) || []).length === rowsOf(h) && /paOpenSuite\('ann'\)/.test(h), 'the Master Account sees one "Grant Access" button for each trainee');
+  pop = popup('ann'); check(/type="checkbox" value="STANDARD TRAINING"/.test(pop) && !/type="checkbox" value="CM TRAINING"/.test(pop), 'its pop-up offers the Suites they do not have yet');
+  check(/'GRANT'\)">↩ Undo revoke/.test(popup('bea').replace(/&#39;/g, "'")), 'and an undo for a revoked one');
+  const all = ctx.__usersCache; ctx.__usersCache = [...all, { id: 9, username: 'boss', fullName: 'Bo Ss', status: 'Approved', userType: 'Admin' }, { id: 10, username: "o'b", fullName: "Pat O'Brien", email: 'pat@example.com', status: 'Suspended', userType: 'Trainee' }]; vm.runInContext('renderProgramAccess()', ctx);
+  const g = els['program-access-list'].innerHTML; check(/🧑‍🏫 Admins/.test(g) && /openEditUser\(9\)/.test(g) && !/paOpenSuite\('boss'\)/.test(g), 'the admins are on the same page, in a section of their own, with nothing to grant');
+  check(/reactivateUser\(10\)/.test(g) && !/suspendUser\(10\)/.test(g) && /pat@example\.com/.test(g) && !/type="checkbox"/.test(popup("o\\'b")), 'a suspended account shows Restore, its email, and cannot be granted anything');
+  ctx.__usersCache = all; ctx.getSession = was; vm.runInContext('renderProgramAccess()', ctx); }
 check(/Not active in 7\+ days \(2\)/.test(html), 'the filter says how many are not active in 7+ days');
 ctx.__view('show', 'idle7');
 html = els['program-access-list'].innerHTML;

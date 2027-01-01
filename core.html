@@ -18,14 +18,6 @@
 <link rel="stylesheet" href="/theme.css">
 <style>
     .portal-view-section.hidden { display: none; }   /* (also without the Tailwind script) */
-    /* Check & Release Grades: the toolbar over the submissions table. */
-    .grades-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 0 14px; }
-    .grades-toolbar button { padding: 7px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; border: none; }
-    .grades-toolbar .grades-danger { color: #b91c1c; border: 1px solid #fecaca; background: #fff; }
-    .grades-toolbar .grades-danger:hover:not([disabled]) { background: #fef2f2; border-color: #b91c1c; }
-    .grades-toolbar .grades-danger[disabled] { opacity: .45; cursor: not-allowed; }
-    .grades-hint { font-size: 11.5px; color: #475569; }
-    .grades-hint.ready { color: #166534; font-weight: 700; }
     /* On a phone (and a narrow tablet) the top bar (announcement, clock, time zone, two links, the user) is far wider than the screen, and body has
        overflow: hidden, so it used to push the dashboard off the right edge with no way to scroll to it. It wraps instead:
        the announcement takes its own line, the clock and time-zone picker (the computer's clock is on the phone already) go.
@@ -191,7 +183,6 @@
                 <div class="sub" id="admin-dash-session">Administrator Session</div>
             </div>
             <div style="display:flex; gap:10px;">
-                <button class="portal-toggle-btn" onclick="exitMasterControl()">Back to Workspace</button>
                 <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
             </div>
         </div>
@@ -222,7 +213,6 @@
                     <button type="button" class="ov-kpi warn" data-open="registrations" title="Sign-ups waiting for a decision. New trainees are let in at sign-up, so this is usually 0."><span>Log-ins waiting</span><b class="admin-stat" id="admin-stat-pending">0</b></button>
                     <button type="button" class="ov-kpi good" data-open="live" title="Using the site right now"><span>Online now</span><b class="admin-stat" id="admin-stat-online">0</b></button>
                     <button type="button" class="ov-kpi" data-open="program-access" title="Approved admin and trainee accounts"><span>Members</span><b class="admin-stat" id="admin-stat-total-users">0</b></button>
-                    <button type="button" class="ov-kpi" data-open="admin-grades" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></button>
                 </div>
                 <!-- shown on their tools' own lines below (Site Lock & Pause, Broadcast & Ping); portal.js keeps them current -->
                 <div hidden><b id="ov-pause-state">Active</b><b id="ov-lock-state">Unlocked</b><b id="ov-alert-state">None Active</b></div>
@@ -243,15 +233,6 @@
             </div>
 
             <!-- USERS -->
-            <div class="mc-pane" id="admin-dash-users">
-                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f1b4d;margin-bottom:16px;">All logins that are let in: the trainees in one table by name, 🧑‍🏫 admins on their own (click a section to open or close it). <b>Edit</b> changes a login's name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
-                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
-                </div>
-                <div id="users-list"></div>
-            </div>
-
             <!-- ACTIVITY LOGS -->
             <div class="mc-pane" id="admin-dash-activity-logs">
                 <div class="mc-section-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>Activity Logs</div>
@@ -355,14 +336,19 @@
             <!-- ACCESS CONTROL (Pause vs Lock) -->
             <div class="mc-pane" id="admin-dash-program-access">
                 <div id="unlocks-panel"></div>
-                <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Each trainee's programs, by name · 🧑‍🏫 admins on their own</div>
-                <input type="text" id="pa-search" placeholder="Search by name or username" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
+                <div id="access-requests-list"></div>
+                <input type="text" id="pa-search" placeholder="Search name, username or email" aria-label="Search members" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
                 <div id="program-access-list"></div>
+                <details class="pa-tidy"><summary>Clean up revoked trainees</summary>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
+                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
+                </div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
                     <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked trainees from every program's records</button>
                     <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and records (rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
                 </div>
-                <div id="access-requests-list"></div>
+                </details>
             </div>
 
             <!-- FINANCE (finance-admin.js; the Master Account only) -->
@@ -454,112 +440,6 @@
                         <button onclick="openAddLectureModal()" class="add-btn">+ Add Recorded Lecture</button>
                     </div>
                     <div id="admin-lectures-list" class="space-y-3"></div>
-                </div>
-
-                <!-- 5. ADMIN GRADING — the numbers, trainee progress, submissions and standings on one screen -->
-                <div id="view-admin-grades" class="portal-view-section hidden">
-
-                    <div class="dash-hero mb-6">
-                        <svg class="dash-hero-rings" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="130" cy="130" r="120" stroke="#5b3fc4" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="95" stroke="#c06128" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="70" stroke="#864e39" stroke-width="1.5"/>
-                            <circle cx="130" cy="130" r="45" stroke="#4c3c4a" stroke-width="1.5"/>
-                        </svg>
-                        <div class="dash-hero-copy">
-                            <div class="eyebrow">Master Control</div>
-                            <h2>Check &amp; release grades.</h2>
-                            <p>The course numbers, each trainee's progress, every submitted activity and the standings — checked, graded and released from this one screen.</p>
-                        </div>
-                        <div class="dash-hero-stats">
-                            <div class="dash-hero-stat"><div class="num" id="admin-landing-active-trainees-hero">—</div><div class="lbl">Active</div></div>
-                            <div class="dash-hero-stat"><div class="num" id="admin-landing-pending-grades-hero">—</div><div class="lbl">Pending</div></div>
-                        </div>
-                    </div>
-
-                    <div class="stat-cards-row mb-6">
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge navy"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg></div>
-                            <div><div class="val" id="admin-landing-active-trainees">—</div><div class="lbl">Active Trainees</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge orange"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg></div>
-                            <div><div class="val" id="admin-landing-total-submissions">—</div><div class="lbl">Total Submissions</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge green"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 17.5 9 12l4 4 7.5-8"/><path d="M15 8h5.5v5.5"/></svg></div>
-                            <div><div class="val" id="admin-landing-avg-score">—</div><div class="lbl">Avg Score</div></div>
-                        </div>
-                        <div class="stat-card-v2">
-                            <div class="stat-icon-badge red"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9"/></svg></div>
-                            <div><div class="val" id="admin-landing-pending-grades">—</div><div class="lbl">Pending Grades</div></div>
-                        </div>
-                    </div>
-
-                    <div class="dash-card mb-6">
-                        <div class="dash-card-head"><h3>Trainee Progress Tracker</h3></div>
-                        <table class="treat-table w-full">
-                            <thead>
-                                <tr>
-                                    <th>Trainee Name</th>
-                                    <th>Completion Rate</th>
-                                    <th>Pending Checks</th>
-                                    <th>Overall Grade</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-progress-tracker-body">
-                                <tr><td colspan="4" class="text-xs text-slate-700 p-4">Loading trainee progress...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="pdf-card border-l-4 border-navy mb-6">
-                        <div class="section-head">Submitted Activities &amp; Grading</div>
-                        <!-- Download before delete: the CSV is what outlives the rows, so the delete
-                             buttons stay disabled until this screen's grades have been downloaded in
-                             this session (app.js, __gradesExported). -->
-                        <div class="grades-toolbar">
-                            <button class="btn-primary" onclick="exportGradesCsv()">&#11015; Download grades &amp; progress (CSV)</button>
-                            <button class="grades-danger" id="grades-del-selected" onclick="deleteSubmissions('selected')" disabled><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg>Delete selected</button>
-                            <button class="grades-danger" id="grades-del-all" onclick="deleteSubmissions('all')" disabled><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 14h9l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg>Delete all shown</button>
-                            <span class="grades-hint" id="grades-del-hint">Download the CSV first — deleting is permanent, and the file is the only copy left.</span>
-                        </div>
-                        <table class="treat-table w-full">
-                            <thead>
-                                <tr>
-                                    <th style="width:34px;"><input type="checkbox" id="grades-check-all" onclick="toggleAllSubmissions(this.checked)" aria-label="Select every submission"></th>
-                                    <th>Trainee Name</th>
-                                    <th>Activity Title</th>
-                                    <th>Date Submitted</th>
-                                    <th>Answers</th>
-                                    <th>Status / Grade</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-submissions-body">
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="dash-card">
-                        <div class="dash-card-head">
-                            <h3>Live Leaderboard — All Trainees</h3>
-                            <span class="dash-live-pill"><span class="dot"></span>Live<span id="admin-leaderboard-updated" class="text-slate-700 font-normal normal-case" style="margin-left:4px;"></span></span>
-                        </div>
-                        <table class="treat-table w-full">
-                            <thead>
-                                <tr>
-                                    <th width="60">Rank</th>
-                                    <th>Trainee Name</th>
-                                    <th>Activities Completed</th>
-                                    <th>Current Rating</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-leaderboard-body">
-                                <tr><td colspan="4" class="text-xs text-slate-700 p-4">Loading leaderboard...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
                 </div>
 
             </div>
@@ -671,24 +551,6 @@
             <div class="modal-btn-row">
                 <button class="btn-ghost" onclick="closeModals()">Cancel</button>
                 <button class="btn-primary" onclick="saveNewLecture()">Embed Lecture</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- GRADE SUBMISSION MODAL (Admin) -->
-    <div class="modal-overlay no-print" id="modal-grade-submission">
-        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
-            <h2>Grade Trainee Submission</h2>
-            <div class="sub" id="grade-modal-subtitle">Trainee Name - Activity Title</div>
-            <div id="grade-modal-answers" class="mb-4"></div>
-            <label>Grade / Score (0 - 100)</label>
-            <input type="text" id="grade-score-input" placeholder="e.g. 95">
-            <label>Evaluator Feedback / Remarks</label>
-            <input type="text" id="grade-feedback-input" placeholder="Enter constructive feedback...">
-            <div class="modal-btn-row">
-                <button class="btn-ghost" onclick="downloadSubmissionReport(Number(document.getElementById('modal-grade-submission').dataset.submissionId))">Download Report</button>
-                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
-                <button class="btn-primary" onclick="releaseGrade()">Release Grade</button>
             </div>
         </div>
     </div>
@@ -942,7 +804,6 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
     <script src="/portal-nav.js"></script>
     <script>
     document.getElementById('top-more').innerHTML = PortalNav.moreHtml();
@@ -956,8 +817,6 @@
 <script src="app.js"></script>
     <script src="portal.js?v=20261218"></script>
     <script src="/mc-directory.js"></script>
-    <script src="/people-access.js"></script>
-    <script src="/grades-report.js"></script>
     <script src="/unlocks-admin.js"></script>
     <script src="/finance-admin.js"></script>
     <script src="/pw-check.js"></script>
@@ -970,7 +829,7 @@
     const asked = (location.hash || '').replace('#', '') || 'master';
     const want = asked.startsWith('finance') && !(typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) ? 'master' : asked.replace(/^finance-.*/, 'finance');
     if (asked === 'monitoring') { location.replace('/live.html'); return; }   // (Who's Online is part of Member Monitoring now)
-    const tabs = { master: 'overview', members: 'overview', messages: 'overview', 'access-control': 'overview', growth: 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', 'activity-logs': 'activity-logs', announce: 'announce', 'site-lock': 'access' };
+    const tabs = { master: 'overview', members: 'overview', messages: 'overview', 'access-control': 'overview', growth: 'overview', system: 'overview', finance: 'finance', registrations: 'registrations', users: 'program-access', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', 'activity-logs': 'activity-logs', announce: 'announce', 'site-lock': 'access' };
     if (!go.on) { go.on = true; window.addEventListener('hashchange', go); }   // a link to another panel, pressed while already here
     const show = () => document.documentElement.classList.remove('mc-opening');
     if (!tabs[want]) { show(); return; }
@@ -985,7 +844,7 @@
     }
     // The page's own start-up (app.js on DOMContentLoaded) switches to the workspace view, which closes Master Control, and it may
     // run after this. So keep opening it until it has stayed open for 300 ms, and only then let the page be seen (9 s at most).
-    const isOpen = () => { const mc = document.getElementById('master-control-page'), pane = document.getElementById('admin-dash-' + (tabs[want] === 'users' ? 'program-access' : tabs[want]));   // (Users opens inside Program Access: people-access.js)
+    const isOpen = () => { const mc = document.getElementById('master-control-page'), pane = document.getElementById('admin-dash-' + tabs[want]);
         return !!(mc && mc.classList.contains('open') && pane && pane.classList.contains('active')); };
     let ticks = 0, steady = 0; open();
     const t = setInterval(() => {

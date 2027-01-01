@@ -175,7 +175,7 @@ const PortalNav = {
         const master = PortalNav.isMasterView();
         return `<button type="button" class="pn-pill pn-more${moreOn ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="Members, Member Monitoring, Chat Inbox, Training Decks and more">More${PortalNav.icon('chevron-down', 'tvc-ico pn-caret')}</button>`
             + `<div class="pn-menu">`
-            + item('access', '/core.html#members', 'users', 'Members', 'Log-ins, accounts, what each member can open, and grades')
+            + item('access', '/core.html#members', 'users', 'Members', 'Log-ins, accounts, and what each member can open')
             + item('monitor', '/monitor.html', 'chart', 'Monitor', 'Today on one screen: who is online, chats, sign-ups and visitors')
             + item('live', '/live.html', 'eye', 'Member Monitoring', 'Who is online, and what each trainee did')
             + item('chat', '/chat-inbox.html', 'message', 'Chat Inbox', 'Trainees and visitors who asked for a person')
@@ -283,7 +283,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 // floating one is added. The Checks workflow also fails any page without one. The sign-in
 // and registration pages have their own "← Go to Main Portal" (.back-link), so they get none.
 (function () {
-    const PARENT = { '/core.html': '/programs.html', '/progress.html': '/core.html', '/live.html': '/core.html', '/monitor.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/facilitated.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
+    const PARENT = { '/core.html': '/programs.html', '/live.html': '/core.html', '/monitor.html': '/core.html', '/registration.html': '/index.html?stay=1', '/blueprint.html': '/index.html?stay=1', '/orientation.html': '/index.html?stay=1', '/referrals.html': '/core.html', '/facilitated.html': '/core.html', '/attendance.html': '/core.html', '/growth.html': '/core.html' };
     function ensureBack() {
         // Cloudflare serves pages without ".html" too (/, /index, /programs): the main page never gets one.
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');

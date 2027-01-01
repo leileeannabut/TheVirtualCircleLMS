@@ -448,8 +448,8 @@
         try {
             const [r, t, idx] = await Promise.all([
                 fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then(async (x) => ({ ...(await x.json().catch(() => ({ success: false, error: 'Finance could not load.' }))), status: x.status })),
-                topics.length ? null : fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()).catch(() => null),
-                lessons.length ? null : fetch('/decks/data/index.json', { credentials: 'include' }).then((x) => x.json()).catch(() => [])
+                topics.length ? null : window.topicsOnce().catch(() => null),
+                lessons.length ? null : window.lessonIndexOnce()
             ]);
             // not the Master Account: nothing to show. Anything else that went wrong says so, with a way to try again.
             if (r && !r.success && r.status === 403) { data = null; box.innerHTML = ''; return; }
@@ -461,6 +461,9 @@
             render(); loadPromo();
         } catch (e) { box.innerHTML = '<p class="fi-msg bad" role="alert">Finance could not load just now. ' + esc(e.message) + '</p><p><button type="button" class="fi-btn gold" onclick="fiReload()">Try again</button></p>'; }
     }
+    const badge = () => fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()).then((r) => {
+        const bd = document.getElementById('fin-pending-badge'); if (bd && r && r.success) bd.textContent = r.summary && r.summary.pending ? r.summary.pending : '';
+    }).catch(() => {});
     window.fiReload = () => load();
 
     const markMenu = (k) => document.querySelectorAll('#admin-nav [data-open]').forEach((b) => { if (/^fin-/.test(b.dataset.open)) b.classList.toggle('active', b.dataset.open === 'fin-' + k); });
@@ -514,7 +517,7 @@
         if (!document.getElementById('finance-panel')) return;
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         const orig = window.loadProgramAccess;
-        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); if (data) load(); return r; };   // (an access change can change what is behind it here)
+        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); if (data && arguments[0] !== 'nav') load(); return r; };   // (an access change can change what is behind it here)
         // the Finance panel of the admin dashboard, on the tab asked for (mc-directory.js's Finance rows, /core.html#finance-monitor)
         window.openFinance = (k) => {
             if (typeof window.mcGo === 'function') window.mcGo('finance');
@@ -522,7 +525,8 @@
             if (data) window.fiTab(k || 'overview'); else { tab = k || 'overview'; load().then(() => { if (data && tab === (k || 'overview')) window.fiTab(tab); }); }
         };
         // the payments waiting to be checked, counted on the menu from the start (the Master Account only: nobody else is asked)
-        if (typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) load();
+        // (a moment later, and the count alone, unless Finance is what opened: the panel itself is read when it is opened)
+        if (typeof PortalNav !== 'undefined' && PortalNav.isMasterView()) setTimeout(() => { if (!data) badge(); }, 1500);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

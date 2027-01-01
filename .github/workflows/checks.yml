@@ -162,6 +162,9 @@ jobs:
         run: node --no-warnings .github/scripts/gmail-mail.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
+      - name: What browsers may keep (files by their fingerprint, nothing private)
+        run: node --no-warnings .github/scripts/keep.mjs
+
       - name: The ready-made Tailwind styles are up to date (tailwind.css)
         run: sh scripts/build-tailwind.sh --check
 

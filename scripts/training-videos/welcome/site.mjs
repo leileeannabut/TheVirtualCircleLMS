@@ -11,6 +11,7 @@ fs.writeFileSync(path.join(site, 'wrangler.toml'), fs.readFileSync(path.join(ROO
 fs.writeFileSync(path.join(site, '.dev.vars'), `SESSION_SECRET=${SECRET}\n`); fs.writeFileSync(path.join(site, '.assetsignore'), fs.existsSync(path.join(ROOT, '.assetsignore')) ? fs.readFileSync(path.join(ROOT, '.assetsignore')) : '.wrangler\n');
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_API_TOKEN: '' }, wr = (...a) => execFileSync(WR, a, { cwd: site, stdio: ['ignore', 'ignore', 'inherit'], env });
 wr('pages', 'functions', 'build', '--outdir', './.wrangler/pages-functions', '--compatibility-date', '2025-06-01');
+execFileSync('node', [path.join(ROOT, 'scripts/asset-versions.mjs'), site]);
 const WHO = { ana: 'Ana', ana2: 'Ana', ana3: 'Ana', back: 'Ana', film: 'Ana', half: 'Ana' }, q = (v) => `'${String(v).replace(/'/g, "''")}'`;
 const users = Object.keys(WHO).map((u) => `INSERT INTO users (username, first_name, last_name, email, status, user_type, batch_id) VALUES (${q(u)}, 'Ana', 'Reyes', ${q(u + '@example.com')}, 'Approved', 'Trainee', 'Self-paced');`).join('\n');
 const made = `CREATE TABLE IF NOT EXISTS system_keys (name TEXT PRIMARY KEY, value TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')));

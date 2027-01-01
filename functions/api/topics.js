@@ -49,7 +49,9 @@ function cleanPaymentUrl(v) {
 
 export async function onRequestGet({ request, env, waitUntil }) {
     const db = env.TRAINING_DB;
-    await ensurePaymentColumn(db);
+    // (asked with the sign-in check, not after it: the list of Suites is public)
+    const list = ensurePaymentColumn(db).then(() => db.prepare(`SELECT key, name, sort_order, payment_url FROM topics ORDER BY sort_order ASC, name ASC`).all());
+    list.catch(() => {});   // (a failure is answered where the list is used)
     // Never cache this — topic list and access status change as admins
     // approve requests and seed data changes, and a stale cached response
     // here is exactly the kind of bug that's hard to tell apart from a
@@ -64,9 +66,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
         const state = await getSiteState(env.DB);
         if (state.locked) return json({ success: false, error: 'This page has been locked by an administrator.', code: 'SITE_LOCKED' }, 423, noCache);
         try {
-            const { results: topics } = await db.prepare(
-                `SELECT key, name, sort_order, payment_url FROM topics ORDER BY sort_order ASC, name ASC`
-            ).all();
+            const { results: topics } = await list;
             return json({ success: true, public: true, topics: topics || [], access: [], programs: LAUNCHABLE }, 200, noCache);
         } catch (err) {
             return json({ success: false, error: err.message }, 500, noCache);
@@ -74,24 +74,21 @@ export async function onRequestGet({ request, env, waitUntil }) {
     }
 
     try {
-        const { results: topics } = await db.prepare(
-            `SELECT key, name, sort_order, payment_url FROM topics ORDER BY sort_order ASC, name ASC`
-        ).all();
-
         if (auth.session.userType === 'Admin') {
-            try { await autoSweep(env, db, auth.session, waitUntil); } catch (e) { /* never stops the page */ }
+            const tidy = autoSweep(env, db, auth.session, waitUntil).catch(() => {});   // (in the background: never stops the page)
+            if (typeof waitUntil === 'function') waitUntil(tidy); else await tidy;
             // Admins get every trainee's access row per topic, so Master
             // Control can render an approval queue.
-            const { results: access } = await db.prepare(
+            const [{ results: topics }, { results: access }] = await Promise.all([list, db.prepare(
                 `SELECT trainee_username, topic_key, status, requested_at, decided_at, decided_by FROM trainee_topic_access`
-            ).all();
+            ).all()]);
             return json({ success: true, topics: topics || [], access: access || [], programs: LAUNCHABLE }, 200, noCache);
         }
 
         // Trainee: just their own access rows.
-        const { results: myAccess } = await db.prepare(
+        const [{ results: topics }, { results: myAccess }] = await Promise.all([list, db.prepare(
             `SELECT topic_key, status FROM trainee_topic_access WHERE trainee_username = ?`
-        ).bind(auth.session.username).all();
+        ).bind(auth.session.username).all()]);
         return json({ success: true, topics: topics || [], access: myAccess || [], programs: LAUNCHABLE }, 200, noCache);
     } catch (err) {
         return json({ success: false, error: err.message }, 500, noCache);

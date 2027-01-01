@@ -60,7 +60,7 @@
         b.type = 'button';
         b.setAttribute('data-reel', reel.file);
         b.setAttribute('aria-pressed', 'false');
-        img.src = '/media/reels/' + reel.file + '.jpg'; img.alt = ''; img.width = 72; img.height = 128; img.loading = 'lazy';
+        img.loading = 'lazy'; img.alt = ''; img.width = 72; img.height = 128; img.src = '/media/reels/' + reel.file + '.jpg';   // (lazy first: set after the address, it came too late and every cover loaded with the page)
         s.textContent = reel.tag;
         b.appendChild(img); b.appendChild(s);
         b.onclick = function () { select(reel, true); };

@@ -53,13 +53,12 @@ The signed-in portal: Virtual Circle Training Hub, dashboard, progress, attendan
 | `orientation.html` | 15 | Stub pointing the old Orientation URL at /blueprint.html. |
 | `system.html` | 17 | Sends old bookmarks to the Admin Dashboard (core.html). |
 | `admin-session.js` | 15 | Head of every admin page: a new tab asks /api/me who is signed in before the page's own check. |
-| `control-room.css` | 207 | The control-room design shared by the admin pages (core.html's Master Control, referrals.html, progress.html, /api/ai-usage, /api/admin-password-check): section pills, engineered cards, blue-gold framed panels, the admin bar wrapping on a phone. |
+| `control-room.css` | 207 | The control-room design shared by the admin pages (core.html's Master Control, referrals.html, /api/ai-usage, /api/admin-password-check): section pills, engineered cards, blue-gold framed panels, the admin bar wrapping on a phone. |
 | `mc-directory.js` | 224 | Master Control 🧭 Dashboard & Directory (core.html): every admin feature in one grouped table with live status, Open and ⓘ How to use pop-outs; adds the same How to use bar to every panel. |
 | `flashcards.html` | 150 | 🃏 Daily Flash Card page (Beyond-Legal Skills card): one card a day from Rules, Trivia, Terminologies, Process and FAQs decks; signed-in only. |
 | `portal-nav.js` | 166 | Shared nav: PortalNav.html/adminHtml top bars, trainee-view switch, logout, injected styles, floating Back-button safety net. |
 | `portal.js` | 835 | Public-portal runtime: registration/login, password validation, input filters, sound engine, full-screen alert, site lock/pause UI, pings, the small note for registrations still waiting (PendingNote), and the consolidated /api/live poller. |
 | `programs.html` | 682 | Virtual Circle Training Hub: grouped program cards with access request/approve flow, SSO launch wake-up, admin queue, client-side certificate PDF. |
-| `progress.html` | 136 | Admin Trainee Progress & Feedback shell: admin gate, styles and hero; all rendering lives in progress-records.js. |
 | `simulators.html` | 108 | REALeX hub: card grid from the SIMULATORS array plus recent results table (admin sees all trainees). |
 
 ## Data and deck scripts
@@ -72,7 +71,6 @@ Standalone data/deck modules and repo-level config.
 | `SIMULATORS.md` | 102 | Sim ownership/status table for parallel Claude chats, plus shared conventions (sim.js session handling, AI gateway, styles, navigation rules, smoke-test registration). |
 | `attendance-sync.gs` | 236 | Google Apps Script pasted into the attendance spreadsheet: two-way sync between the 'Platform Attendance' tab and /api/attendance-feed (15-minute pull, installable on-edit push of Training/Time In/Time Out/Status/Notes). |
 | `tvc-blueprint.js` | 519 | Shared Virtual Circle Blueprint slide-deck engine (trainee/trainer/admin decks from window.TVC_BLUEPRINT), with keyboard nav, screenshot zoom, auto-fit scaling, and a jsPDF-based real-text PDF export. |
-| `progress-records.js` | 404 | Browser script for /progress.html: admin Trainee Progress & Feedback — per-program tabs, one name-sorted trainee table with detail rows, archived groups (open/restore/Save to Drive; no new archiving), trainee feedback pane, CSV exports, all against /api/program-progress. |
 | `topics_seed.sql` | 24 | Seed INSERT for the D1 `topics` table: 23 training/reference topic keys with display names and sort_order. |
 | `wrangler.toml` | 22 | Cloudflare Pages config: output dir = repo root, two D1 bindings (DB, TRAINING_DB) and the read-only COURSE_KV namespace for course progress. |
 
@@ -322,7 +320,7 @@ The Checks suite (node + Playwright) and the Uptime monitor.
 ## Duplications kept on purpose
 
 - Tiny helpers (`esc`, `$`, `render`, …) are re-declared per page by convention: the pages are standalone scripts with no module system.
-- `PROGRAM_ORDER` + the program-label fallback (attendance.html ↔ progress-records.js), `ARCHIVED_TOPICS` (app.js ↔ programs.html) and `SSO_PROGRAMS` (programs.html ↔ functions/api/launch.js) are deliberate browser/server copies, each marked with a `keep in step` comment.
+- `ARCHIVED_TOPICS` (app.js ↔ programs.html) and `SSO_PROGRAMS` (programs.html ↔ functions/api/launch.js) are deliberate browser/server copies, each marked with a `keep in step` comment.
 - `nameKey` and `csvq` exist once in the browser and once in Functions — the two runtimes can't share a module.
 
 ## Flagged for a decision (not changed by the audit)

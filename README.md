@@ -322,26 +322,12 @@ The attendance Google Sheet (linked from the page) gets a **Platform Attendance*
   3. Reload the sheet. In the **🕘 Platform Attendance** menu, choose **Set up (feed key)…**, paste the key, and allow the permissions Google asks for. It syncs straight away, then every 15 minutes, and sends edits as they're made. **Sync now** syncs any time; **Turn off auto-sync** stops both directions.
 - Each sync reads the courses' KV: per program, a list of its attendance keys and one of its automatic Time Ins, plus one read per batch per day in the window. The feed key can also write attendance (the sheet's edits), so keep it to the sheet.
 
-## Trainee Progress & Feedback (admin)
+## Trainee progress records (admin, no page)
 
-**Admin → 📊 Progress & Feedback** (`/progress.html`, also linked from Master Control) is the central record of every trainee's training.
-
-**A tab per program:** Standard Foundational Training, EA / PA Training, CM Training, PD Claims Training, Medsum & Demand Training and Lien Negotiator Training. Each tab loads only its own program, so one request's KV reads go to one program.
-
-**👤 Trainees**, one list sorted by name (count, average completion, last activity). For each trainee:
-- status and days completed;
-- Knowledge Check, practice (Skill Builder / Practice Lab) and random-task averages;
-- the trainer's feedback: how many days were sent, drafts still to review, and the latest rating;
-- the feedback they sent about the training (count and average stars);
-- simulator practice and graded activities from this portal;
-- when they were last active.
-
-Click a trainee for everything on record: the day-by-day grid, every day's trainer feedback (rating, summary, strengths, areas to build, next focus, sent/read status and the private trainer note), their own feedback, simulator runs and portal activities with the grader's comments. Filter by status, sort (including "furthest behind" and "feedback drafts to review"), search, and **⬇ CSV** for the program.
-
-**📦 Archived**: the button that archived a batch is gone (there are no batches to finish), but groups archived before stay at the bottom of the tab as **📦 Archived group**: **Open** shows the snapshot (D1 `progress_archive`), **↩ Restore** makes it active again here and in the course. Archived trainees' trainer feedback isn't re-read from KV, so they don't use the read budget.
-- Pages preview deployments share the live bindings, so archiving is turned off on them.
-
-**💬 Feedback from trainees**: what trainees sent about the program (star ratings by area and comments; anonymous ones stay anonymous), with average ratings by area, filters by day and status, search and CSV.
+The Grades & Progress screen and `/progress.html` were removed in January 2027 (the owner's choice). Nothing was deleted from the
+databases: submissions, grades, Knowledge Check scores, simulator results and archive snapshots (`progress_archive`) are all kept, and
+trainees still see their own results. `/api/program-progress` (admin-only) still answers with every program's records, and can restore a
+group archived in the past (`POST` `RESTORE_BATCH`).
 
 ### Saving archives to Google Drive
 
@@ -444,6 +430,13 @@ simulator messages are content, and stay.
 ## 🔎 Previews of a branch
 
 A pull request's build runs `npx wrangler preview`, which needs the `previews` block in `wrangler.toml`. The block is empty on purpose: a Preview does not get the live databases or the KV namespace, so it serves the pages but its API calls answer "not available", and nothing on a branch can read or change live data. `scripts/ci-schema.mjs` applies the schema on `main` only.
+
+## ⏱ What browsers keep
+
+`scripts/asset-versions.mjs` runs at every deploy and works out a fingerprint for each `.js` and `.css` file. `functions/_keep.js` (used by
+`scripts/worker-entry.js`) puts it on each page's links (`?v=…`), and lets the browser keep those files for good: the next page opens
+without asking for them again, and a changed file gets a new link by itself. Pictures are kept for a day. Pages, lessons, API answers and the
+trainers' material are never kept. Who may open a file is decided before this, as always (`functions/_middleware.js`).
 
 ## 📉 Server requests (every Virtual Circle site shares one monthly allowance)
 

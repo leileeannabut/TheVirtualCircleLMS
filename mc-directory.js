@@ -26,17 +26,14 @@
           steps: ['Open Log-in Approvals: admins are listed first, then trainees (oldest first). It is usually empty.', 'Check the name and email.', 'Press Approve (the login turns on) or Decline.', 'Need an account for someone? Use + Create account at the top right: it works at once.', 'To stop an account that is already in, use Suspend or Revoke in Members & Access.'] },
         { g: 'members', id: 'program-access', icon: '🔑', name: 'Members & Access', go: { fn: 'openAccessRequests' }, stat: () => [count('access-req-badge-side', 'waiting', true), count('admin-stat-total-users', 'members')].filter(Boolean).join(' · '),
           what: 'Every account, and which Suites each one can open.',
-          steps: ['Search for a member by name or username.', 'One Suite: ⏸ Suspend pauses it (nothing removed), ▶ Restore gives back what they had, Revoke closes it (only the Master Account can undo that).',
-                  'The whole account: scroll to Accounts. Edit changes name, email or password; Suspend blocks sign-in for now; Revoke removes the person from every program (records are filed first).', 'Paid by GCash or bank outside the site? Record the payment in Finance and the Suite opens.', 'A request from before pay per view still shows under 🙋 Access Requests: press Approve or Deny.'] },
-        { g: 'members', id: 'users', sub: true, icon: '👥', name: 'Accounts', go: { mc: 'users' }, stat: () => count('admin-stat-total-users', 'accounts'),
+          steps: ['Search for a member by name, username or email. Each person is one row.', 'Grant Access (Suites, for an admin who is not the Master Account) opens their Suites: Mark completed, Suspend, Restore or Revoke one Suite. The Master Account can also tick Suites there to open them without a payment.',
+                  'Edit, Suspend and Revoke on the row are for the whole account. Revoke removes the person from every program (records are filed first).', 'Paid by GCash or bank outside the site? Record the payment in Finance and the Suite opens.', 'A request from before pay per view still shows at the top, under 🙋 Access Requests: press Approve or Deny.'] },
+        { g: 'members', id: 'users', sub: true, icon: '👥', name: 'Accounts', go: { mc: 'program-access' }, stat: () => count('admin-stat-total-users', 'accounts'),
           what: 'Edit, suspend, restore or revoke a whole account.',
-          steps: ['Trainees are listed by name, admins in a section of their own (click a section to open it).', 'Edit changes name, email, username or password.', 'Suspend blocks sign-in for now; Restore undoes it.', 'Revoke removes the trainee from every program (records are filed to the records folder first).'] },
+          steps: ['Everyone is in Members & Access: trainees by name, admins in a section of their own (click a section to open it).', 'Edit changes name, email, username or password.', 'Suspend blocks sign-in for now; Restore undoes it.', 'Revoke removes the trainee from every program (records are filed to the records folder first).'] },
         { g: 'members', id: 'live', icon: '🛰', name: 'Member Monitoring', go: { href: '/live.html' }, stat: () => count('admin-stat-online', 'online'),
           what: 'Who is online, the page and step they are on, and everything each trainee did.',
           steps: ['Open Member Monitoring. Online now is at the top and refreshes by itself.', 'Press See their page to open the same page and step they are on.', 'Press any trainee for their full history, and the steps chart to see where people stop.'] },
-        { g: 'members', id: 'admin-grades', icon: '📊', name: 'Grades & Progress', go: { view: 'admin-grades' }, stat: () => '',
-          what: 'Scores in every program, and each trainee’s progress.',
-          steps: ['Open Grades & Progress: the 📊 Grades Report tab shows each trainee (by name) with their average in each program; hover a score for its parts.', 'Search by name; Download CSV for the whole report.', 'The 📈 Progress & Feedback tab opens every trainee’s day-by-day progress and the admins’ and trainees’ feedback, program by program.'] },
         { g: 'members', id: 'facilitated', icon: '🎓', name: 'Facilitated Sessions', go: { href: '/facilitated.html' }, stat: () => '',
           what: 'Weekend sessions trainees ask for: accept, decline, send the link.',
           steps: ['Open Facilitated Sessions. New requests are at the top; you also get an email for each one.', 'Paste your meeting link and press Accept. The trainee gets an email to pay the fee.', 'When the payment comes in, verify it in Finance: the session is confirmed and the trainee gets the link.'] },
@@ -114,9 +111,6 @@
           what: 'Today’s use of the shared AI budget, flow by flow.',
           steps: ['Open AI Usage.', 'Read today’s requests and tokens for each call flow, then the last 7 days.'] },
         // (hidden: panels with no row of their own; each names its panel bar and its ⓘ How to use)
-        { g: 'members', id: 'progress', hidden: true, icon: '📈', name: 'Progress & Feedback', go: { href: '/progress.html' }, stat: () => '',
-          what: 'Every trainee’s progress and feedback, in every program.',
-          steps: ['Open Progress & Feedback (its own page).', 'Choose a program.', 'Open a trainee to see their scores and leave feedback.'] },
         { g: 'system', id: 'admin-activities', hidden: true, icon: '📋', name: 'Lesson Decks & Activities', go: { view: 'admin-activities' }, stat: () => '',
           what: 'Add, publish and archive lesson decks and activities.',
           steps: ['Open Lesson Decks & Activities.', 'Press Add New Activity, fill in the title, instructions and files.', 'Publish it to show it to trainees; Archive hides an old one without deleting it.'] },
@@ -153,13 +147,13 @@
             return `<section class="ov-card" id="ov-g-${g.id}" style="--ac:${g.color}"><header><span class="ov-ic">${typeof PortalNav !== 'undefined' ? PortalNav.icon(g.icon) : ''}</span><div><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p></div></header>`
                 + rows.map(f => `<div class="ov-row" data-g="${g.id}"><button type="button" class="ov-tool" data-open="${f.id}"><b>${ico(f.icon)}${esc(f.name)}</b><small>${esc(f.what)}</small></button><span class="ov-stat" data-stat="${f.id}">${f.stat() || ''}</span><button type="button" class="ov-info" data-guide="${f.id}" aria-expanded="false" aria-label="How to use ${esc(f.name)}">ⓘ</button></div>`).join('') + '</section>';
         }).join('');
-        box.innerHTML = body || '<p style="color:#475569;font-size:14px">No tool matches that. Try another word, like grades, revoke or price.</p>';
+        box.innerHTML = body || '<p style="color:#475569;font-size:14px">No tool matches that. Try another word, like member, revoke or price.</p>';
     }
-    // the menu on the left: the same groups and tools, in the same order (NAV_ID and BADGES: what app.js and portal.js look for)
-    const NAV_ID = { 'admin-grades': 'nav-admin-grades' }, BADGES = { registrations: 'reg-pending-badge-side', 'program-access': 'access-req-badge-side', finance: 'fin-pending-badge', chat: 'chat-wait-badge-side' };
+    // the menu on the left: the same groups and tools, in the same order (BADGES: what app.js and portal.js look for)
+    const BADGES = { registrations: 'reg-pending-badge-side', 'program-access': 'access-req-badge-side', finance: 'fin-pending-badge', chat: 'chat-wait-badge-side' };
     function paintMenu() {
         const nav = document.getElementById('admin-nav'); if (!nav) return;
-        const btn = (f) => `<button type="button" class="side-nav-btn ${f.go.view ? 'view-nav-btn' : 'mc-nav-btn'}" data-open="${f.id}" data-mc="${f.go.mc || f.id}"${NAV_ID[f.id] ? ` id="${NAV_ID[f.id]}"` : ''} title="${esc(f.what)}"><span>${ico(f.icon)}</span> ${esc(f.name)}${BADGES[f.id] ? ` <span id="${BADGES[f.id]}" class="admin-nav-badge"></span>` : ''}</button>`;
+        const btn = (f) => `<button type="button" class="side-nav-btn ${f.go.view ? 'view-nav-btn' : 'mc-nav-btn'}" data-open="${f.id}" data-mc="${f.go.mc || f.id}" title="${esc(f.what)}"><span>${ico(f.icon)}</span> ${esc(f.name)}${BADGES[f.id] ? ` <span id="${BADGES[f.id]}" class="admin-nav-badge"></span>` : ''}</button>`;
         nav.innerHTML = btn(byId('overview')) + groups().map(g => `<div class="admin-nav-group">${esc(g.title)}</div>` + FEATURES.filter(f => f.g === g.id && !f.hidden && !f.sub).map(btn).join('')).join('');
     }
     function refreshStats() { document.querySelectorAll('#ov-directory [data-stat]').forEach(td => { const f = byId(td.dataset.stat); const h = (f && f.stat()) || ''; if (td.innerHTML !== h) td.innerHTML = h; }); }
@@ -190,7 +184,7 @@
     function currentPane() { const p = document.querySelector('.mc-pane.active'); return p ? p.id.replace('admin-dash-', '') : ''; }
     function addBars() {
         const targets = Array.from(document.querySelectorAll('.mc-pane')).map(p => [p, p.id.replace('admin-dash-', '')])
-            .concat(['admin-grades', 'admin-activities', 'admin-lectures'].map(v => [document.getElementById('view-' + v), v]));
+            .concat(['admin-activities', 'admin-lectures'].map(v => [document.getElementById('view-' + v), v]));
         targets.forEach(([el, id]) => {
             const f = byId(id); if (!el || !f || el.querySelector(':scope > .mc-pane-bar')) return;
             const bar = document.createElement('div'); bar.className = 'mc-pane-bar';

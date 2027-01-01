@@ -6,10 +6,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
     // Requires an authenticated Admin session
     const auth = await requireSession(request, env, { adminOnly: true });
     if (!auth.ok) return auth.response;
-    // 🧹 Standard Foundational Training's revoked-trainee sweep, in the background (at most every 15 minutes: topics.js)
-    try { await autoSweep(env, env.TRAINING_DB, auth.session, waitUntil); } catch (e) { /* never stops the list */ }
-    // 🧹 and whatever older revocations left behind (their activity log, drafts…) is cleared, also in the background
-    try { await autoPurgeRevoked(env, waitUntil); } catch (e) { /* never stops the list */ }
+    // 🧹 Standard Foundational Training's revoked-trainee sweep (at most every 15 minutes: topics.js), and whatever older revocations left
+    // behind (their activity log, drafts…): both in the background, so the list never waits for them
+    const tidy = Promise.allSettled([autoSweep(env, env.TRAINING_DB, auth.session, waitUntil), autoPurgeRevoked(env, waitUntil)]);
+    if (typeof waitUntil === 'function') waitUntil(tidy); else await tidy;
 
     try {
         // Fetch all accounts from env.DB, excluding passwords

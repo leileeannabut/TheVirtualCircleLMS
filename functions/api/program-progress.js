@@ -4,7 +4,7 @@ import { driveConfigured, saveBatchToDrive } from '../_drive.js';
 import { personKeyOf } from './call-results.js';
 import { HUB, hubTrainees } from '../_hub-progress.js';
 
-// All-program trainee progress and feedback for admins (/progress.html).
+// All-program trainee progress and feedback for admins (no page of its own since January 2027: the records are kept, and this answers for them).
 //
 // Each training program keeps its own trainees in the shared Cloudflare KV
 // namespace the course Workers use (TVC_KV). This reads it through the
@@ -185,8 +185,8 @@ const nameKey = (s) => String(s || '').split(' · ')[0].trim().toLowerCase().rep
 /* 🪪 Who a result belongs to (code inventory 2026-10-16 #5): a result saved under a Portal account is filed by that account's course
    trainee id (courseTraineeId: first + last name + batch, the id every course keys its trainee by), so two trainees with the same
    name in different batches are two people (byId). Only a result with no Portal account behind it (a visitor's "Name · Batch",
-   an account since removed) is still filed by name, as before (byName). progress-records.js reads byId first. */
-// ids: username → the account's person key; names: lower-case name → every account key with that name (progress-records.js
+   an account since removed) is still filed by name, as before (byName). Read byId first. */
+// ids: username → the account's person key; names: lower-case name → every account key with that name (the reader
 // uses it for a course record whose batch no longer matches the account's: a name only one account has is that account).
 async function accountIds(usersDb) {
     const ids = new Map(); ids.names = {};

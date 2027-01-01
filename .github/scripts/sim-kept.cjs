@@ -19,7 +19,7 @@ const api = (p, body) => {
 };
 const server = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');
-    if (u.pathname.startsWith('/api/')) { let b = ''; for await (const c of req) b += c; let j = null; try { j = JSON.parse(b); } catch (e) { /* none */ } res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(api(u.pathname, j))); }
+    if (u.pathname.startsWith('/api/')) { let b = ''; try { for await (const c of req) b += c; } catch (e) { return; /* the page was closed while it was still sending */ } let j = null; try { j = JSON.parse(b); } catch (e) { /* none */ } res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(api(u.pathname, j))); }
     const f = path.join(ROOT, decodeURIComponent(u.pathname));
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); res.end(fs.readFileSync(f));

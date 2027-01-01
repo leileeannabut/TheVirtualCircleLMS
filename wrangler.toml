@@ -23,7 +23,7 @@ crons = ["*/15 * * * *"]
 
 [build]
 # In Cloudflare's build (WORKERS_CI=1) it also applies schema.sql + topics_seed.sql to both databases (safe to repeat).
-command = "npx wrangler pages functions build --outdir ./.wrangler/pages-functions --compatibility-date 2025-06-01 && node scripts/ci-schema.mjs"
+command = "npx wrangler pages functions build --outdir ./.wrangler/pages-functions --compatibility-date 2025-06-01 && node scripts/asset-versions.mjs && node scripts/ci-schema.mjs"
 watch_dir = "functions"
 
 [assets]

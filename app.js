@@ -7,13 +7,9 @@ const SESSION_KEY = 'TVC_SESSION_V1';
 // every Virtual Circle site), so open pages ask sparingly. The heartbeat keeps the session alive: the server allows
 // HEARTBEAT_GRACE_SECONDS (150) between beats, and one is sent when the tab comes back into view.
 const HEARTBEAT_INTERVAL_MS = 30000;
-// Progress and the leaderboard: once a minute, only on a page that shows them and only while it's in view.
-const LIVE_DATA_INTERVAL_MS = 60000;
 let heartbeatIntervalId = null;
 let __heartbeatVisibilityHandler = null;
-let liveDataIntervalId = null;
 let __activitiesCache = [];
-let __submissionsCache = [];
 let __currentDetailActivity = null;
 // Fallback base64 seal if local favicon file fails to load
 
@@ -32,7 +28,7 @@ function clearSession() {
 
 // 1. NAVIGATION & ROLE VIEW SWITCHING
 const VIEW_LABELS = {
-    'admin-activities': 'Manage Activities', 'admin-grades': 'Check & Release Grades', 'admin-lectures': 'Manage Lectures'
+    'admin-activities': 'Manage Activities', 'admin-lectures': 'Manage Lectures'
 };
 let __currentViewLabel = null;
 
@@ -62,14 +58,6 @@ function switchView(viewId) {
 
         if (viewId === 'admin-activities') {
             loadActivitiesData();
-        }
-        if (viewId === 'admin-grades' && Date.now() - __liveDataAt > 5000) {   // (not again if the live polling just did)
-            __liveDataAt = Date.now();   // the live polling's next refresh is a minute from now
-            loadProgressData();
-            loadLeaderboardData();
-        }
-        if (viewId === 'admin-grades') {
-            loadAdminSubmissions();
         }
         if (viewId === 'admin-lectures') {
             loadLecturesData();
@@ -105,12 +93,10 @@ function applySessionUI() {
         if (gate) gate.classList.add('open');
         if (adminSidebar) adminSidebar.classList.add('hidden');
         if (title) title.innerText = 'THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER';
-        stopLiveDataPolling();
         return;
     }
 
     if (gate) gate.classList.remove('open');
-    startLiveDataPolling();
     if (title) title.innerText = `THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER - ${session.userType.toUpperCase()} PORTAL`;
 
     // New top bar (replaces the old classification-bar text) shows who's
@@ -132,16 +118,11 @@ function applySessionUI() {
             <div class="session-user-tag text-center mb-2">Signed in as: <b>${session.fullName || session.username}</b></div>
             <button class="w-full border-2 border-red-200 text-red-700 bg-white hover:bg-red-50 py-2.5 rounded-full text-sm font-bold" onclick="logoutSession()">Log Out</button>
         `;
-        // Check & Release Grades is the admin's first screen: the course statistics were merged into it,
-        // so the numbers, the Trainee Progress Tracker, the submissions and the standings are
-        // all on the one screen now.
-        if (typeof switchView === 'function' && document.getElementById('view-admin-grades')) switchView('admin-grades');
     }
 }
 
 function logoutSession() {
     stopHeartbeat();
-    stopLiveDataPolling();
     playSound('logout');
     // Fire-and-forget: clears the server-side cookie and logs the 'logout'
     // event (see functions/api/logout.js). Local state is cleared
@@ -163,30 +144,6 @@ function logoutSession() {
 // 2b-i. LIVE PROGRESS & LEADERBOARD POLLING
 // Keeps the progress bars and leaderboard current without a page refresh,
 // for whichever of the trainee/admin landing views happen to be visible.
-let __liveDataAt = 0, __liveDataVisibilityHandler = null;
-function startLiveDataPolling() {
-    stopLiveDataPolling(); // idempotent
-    const shown = () => ['admin-leaderboard-body', 'admin-progress-tracker-body']
-        .some(id => { const el = document.getElementById(id); return !!el && !el.closest('[hidden]'); });   // (a table kept in the page but hidden, like the old grading tools, needs no refresh)
-    const tick = () => {
-        if (document.hidden || !shown() || Date.now() - __liveDataAt < LIVE_DATA_INTERVAL_MS - 1000) return;   // (a second start right after the first doesn't ask again)
-        __liveDataAt = Date.now();
-        loadProgressData();
-        loadLeaderboardData();
-    };
-    tick();
-    liveDataIntervalId = setInterval(tick, LIVE_DATA_INTERVAL_MS);
-    __liveDataVisibilityHandler = () => { if (!document.hidden && Date.now() - __liveDataAt >= LIVE_DATA_INTERVAL_MS) tick(); };
-    document.addEventListener('visibilitychange', __liveDataVisibilityHandler);
-}
-function stopLiveDataPolling() {
-    if (__liveDataVisibilityHandler) { document.removeEventListener('visibilitychange', __liveDataVisibilityHandler); __liveDataVisibilityHandler = null; }
-    if (liveDataIntervalId) {
-        clearInterval(liveDataIntervalId);
-        liveDataIntervalId = null;
-    }
-}
-
 // 2b. SESSION HEARTBEAT
 // Keeps the server-side `heartbeats` row fresh so requireSession() (see
 // _utils.js) keeps treating this tab as logged in. If this stops ticking,
@@ -290,6 +247,11 @@ function mcShared(name, fn) {
     return s.p;
 }
 function loadUsersDataOnce() { return mcShared('users', loadUsersData); }
+// The Suites with everyone's access, and the lesson list: several parts of the admin page want them as it opens, one request serves all.
+function topicsOnce(fresh) { if (fresh) delete __mcShared.topics; return mcShared('topics', () => fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then(r => r.json())); }
+let __lessonIndex = null;
+function lessonIndexOnce() { return __lessonIndex || (__lessonIndex = fetch('/decks/data/index.json', { credentials: 'include' }).then(r => r.json()).then(l => Array.isArray(l) ? l : []).catch(() => { __lessonIndex = null; return []; })); }
+window.topicsOnce = topicsOnce; window.lessonIndexOnce = lessonIndexOnce;
 function loadOverviewStatsOnce() { return mcShared('overview', loadOverviewStats); }
 
 // Locking is restricted to the Master Account, which now logs in normally
@@ -310,14 +272,10 @@ function applyLockPermissionUI() {
     if (lockBtn) lockBtn.classList.toggle('hidden', !isMasterAccount);
     if (note) note.classList.toggle('hidden', isMasterAccount);
 }
-function exitMasterControl() {
-    document.getElementById('master-control-page').classList.remove('open');
-}
 const MC_TAB_LABELS = {
     overview: 'Admin Dashboard — Overview', registrations: 'Admin Dashboard — Registrations',
-    users: 'Admin Dashboard — Users',
     'activity-logs': 'Admin Dashboard — Activity Logs', announce: 'Admin Dashboard — Announcements & Alerts',
-    finance: 'Admin Dashboard — Finance', access: 'Admin Dashboard — Access Control', 'program-access': 'Admin Dashboard — Program Access & Access Requests'
+    finance: 'Admin Dashboard — Finance', access: 'Admin Dashboard — Access Control', 'program-access': 'Admin Dashboard — Members & Access'
 };
 function showAdminDashTab(tab) {
     __currentViewLabel = MC_TAB_LABELS[tab] || ('Admin Dashboard — ' + tab);
@@ -327,9 +285,9 @@ function showAdminDashTab(tab) {
     document.querySelectorAll('.mc-nav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-mc') === tab));
     const pane = document.getElementById('admin-dash-' + tab);
     if (pane) pane.classList.add('active');
-    if (tab === 'program-access') loadProgramAccess();
+    if (tab === 'program-access') loadProgramAccess('nav');
     if (tab === 'overview') { loadUsersDataOnce(); loadOverviewStatsOnce(); mcShared('badge', refreshAccessRequestBadge); }   // the Dashboard's counts: accounts, log-ins waiting, access requests waiting
-    if (tab === 'registrations' || tab === 'users') loadUsersDataOnce();
+    if (tab === 'registrations') loadUsersDataOnce();
     if (tab === 'activity-logs') renderActivityLogs();
 }
 
@@ -348,15 +306,6 @@ async function loadOverviewStats() {
             const n = Number(data.waiting) || 0, el = document.getElementById('admin-stat-chats'), side = document.getElementById('chat-wait-badge-side');
             if (el) el.textContent = n;
             if (side) side.textContent = n > 0 ? n : '';
-        }
-    } catch (e) { /* leave whatever was last shown */ }
-
-    try {   // the count only: /api/progress already carries it for an admin (the whole submissions list, answers included, is not needed for one number)
-        const res = await fetch('/api/progress', { credentials: 'include' });
-        const data = await res.json().catch(() => null);
-        if (data && data.success && data.summary && typeof data.summary.totalSubmissions === 'number') {
-            const el = document.getElementById('admin-stat-submissions');
-            if (el) el.textContent = data.summary.totalSubmissions;
         }
     } catch (e) { /* leave whatever was last shown */ }
 
@@ -390,7 +339,7 @@ async function loadUsersData() {
         }
         __usersCache = Array.isArray(data) ? data : [];
         renderRegistrations();
-        renderUsersList();
+        if (__paTopics.length && !__paLoading) renderProgramAccess();   // (Members & Access carries the accounts too)
         updateUserStats();
         if (!__revokesChecked) { __revokesChecked = true; resumeRevokes(); }   // (⏯ a revoke that stopped partway is finished now: asked once per page load, not on every list refresh)
     } catch (e) {
@@ -487,47 +436,6 @@ function batchCohort(id) {
     const mmdd = !legacy && real(+m[1], +m[2]);
     return { key: v, sort: '20' + m[3] + (mmdd ? m[1] + m[2] : m[2] + m[1]) };
 }
-function renderUsersList() {
-    const container = document.getElementById('users-list');
-    if (!container) return;
-
-    // The Master Account (MASTERLEI) signs in with its own secret and can't be edited, suspended or revoked,
-    // so it isn't listed here even when a users row exists for it.
-    const visible = __usersCache.filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
-    if (visible.length === 0) {
-        container.innerHTML = `<p class="pa-empty">No accounts yet.</p>`;
-        return;
-    }
-
-    const q = ((document.getElementById('users-search') || {}).value || '').trim().toLowerCase();
-    const match = u => !q || [u.fullName, u.username, u.email].some(v => String(v || '').toLowerCase().includes(q));
-    const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
-
-    const admins = visible.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
-    const trainees = visible.filter(u => u.userType === 'Trainee' && match(u)).sort(byName);
-
-    // Same layout as Program Access: the trainees in one retractable table by name (open), the trainers in a
-    // section of their own; which sections are open is kept across re-renders, and a search opens every match.
-    const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
-    const chip = (n, label, cls) => n ? `<span class="pa-chip ${cls}">${n} ${label}</span>` : '';
-    const section = (key, title, cls, users, isTrainer, dflt) => {
-        const sus = users.filter(u => u.status === 'Suspended').length;
-        return `<details class="pa-batch ${cls}" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, dflt) ? ' open' : ''}>
-            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
-                <span class="pa-chip">${users.length} ${users.length === 1 ? 'login' : 'logins'}</span>${chip(users.length - sus, 'active', 'ok')}${chip(sus, 'suspended', 'bad')}</summary>
-            <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:26%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
-                <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
-    };
-
-    const search = `<input type="text" id="users-search" placeholder="Search name, username or email" value="${escapeHtml(q)}" oninput="usersSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
-    const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'users-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'users-list')">Collapse all</button></div>`;
-    container.innerHTML = search
-        + ((!admins.length && !trainees.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
-            + (trainees.length ? section('users:trainees', '🎓 Trainees', '', trainees, false, true) : '')
-            + (admins.length ? section('users:trainers', '🧑‍🏫 Admins', 'pa-trainers', admins, true, false) : ''));   // trainers below the trainees: rarely needed day to day
-}
-
 // =========================================================
 // ACTIVITY LOGS (Master Control: search + timestamped audit trail)
 // The same layout as Server Logs (logSectionsHtml): trainers' uploads and gradings in a section of their own,
@@ -588,25 +496,6 @@ async function renderActivityLogs() {
     } catch (e) {
         if (seq === __alSeq) container.innerHTML = '<p class="pa-empty" style="color:#b91c1c;">Network error loading activity logs.</p>';
     }
-}
-
-// One row of the Users tab's tables (trainees and trainers alike: name, username, email, status, actions).
-function renderUserRow(u, isTrainer) {
-    const isSuspended = u.status === 'Suspended';
-    const safeName = escapeHtml(escapeJs(u.fullName));   // JS-escape first: escapeHtml turns ' into &#39;, which the attribute decodes back, so escaping after would be a no-op (O'Brien broke the onclick)
-    return `<tr>
-        <td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td>
-        <td>${escapeHtml(u.username)}</td>
-        <td class="mc-sub">${escapeHtml(u.email || '')}</td>
-        <td><span class="mc-pill ${isSuspended ? 'denied' : 'approved'}">${escapeHtml(u.status === 'Approved' ? 'Active' : u.status)}</span></td>
-        <td class="mc-actions">
-            ${canEditUser(u) ? `<button class="btn-primary" onclick="openEditUser(${u.id})">Edit</button>` : ''}
-            ${isSuspended
-                ? `<button class="btn-primary" onclick="reactivateUser(${u.id})" title="Restore the account: the user can sign in again">▶ Restore</button>`
-                : `<button class="btn-ghost" onclick="suspendUser(${u.id})">⏸ Suspend</button>`}
-            <button class="btn-ghost btn-danger-ghost" onclick="revokeUser(${u.id}, '${safeName}')">Revoke</button>
-        </td>
-    </tr>`;
 }
 
 // Three dedicated endpoints, matching the backend's split: update-status.js
@@ -1086,103 +975,6 @@ function buildSubmissionReportLines(sub, activity) {
     }
 
     return lines;
-}
-
-// Opens the grading modal for a specific submission id, showing every
-// answer alongside auto-graded correctness so the admin doesn't need to
-// cross-reference the answer key separately.
-// AI-Assisted Review (Gemini) — shows different content depending on
-// viewer: trainees see traineeCommentary + keyToCorrection, admins get
-// the fuller adminCommentary + insights + gradingSuggestion, plus a
-// "Regenerate" control and a shortcut to apply the suggested score.
-// sub.ai_review is null until generateAiReview() (see _utils.js) finishes
-// — that happens automatically a few seconds after submission, or
-// on-demand via the Regenerate button below.
-function renderAiReviewHtml(sub, isAdminView) {
-    const review = sub.ai_review;
-    if (!review) {
-        return `<div class="admin-tile" style="text-align:left;background:#fffdf0;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:var(--navy);margin-bottom:4px;">🤖 AI-Assisted Review</div>
-            <div style="font-size:12px;color:#94a3b8;">Not yet available — this is usually ready within a few seconds of submitting.${isAdminView ? ' Click "Regenerate AI Review" below once it\'s configured.' : ' Check back shortly.'}</div>
-            ${isAdminView ? `<button class="btn-ghost" style="margin-top:8px;padding:8px 14px;font-size:11px;border-radius:6px;" onclick="regenerateAiReview(${sub.id})">🔄 Generate AI Review</button>` : ''}
-        </div>`;
-    }
-
-    if (!isAdminView) {
-        return `
-            <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-                <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🤖 AI Commentary</div>
-                <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.traineeCommentary || '')}</div>
-            </div>
-            <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-                <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction</div>
-                <div style="font-size:12.5px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(review.keyToCorrection || '')}</div>
-            </div>
-        `;
-    }
-
-    const scoreBtn = (review.suggestedScore !== undefined && review.suggestedScore !== null)
-        ? `<button class="mini-btn" style="margin-top:6px;" onclick="document.getElementById('grade-score-input').value='${escapeHtml(String(review.suggestedScore))}'">Use Suggested Score (${escapeHtml(String(review.suggestedScore))})</button>`
-        : '';
-
-    return `
-        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🤖 AI Commentary (Admin View)</div>
-            <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.adminCommentary || '')}</div>
-        </div>
-        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">💡 Insights</div>
-            <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.insights || '')}</div>
-        </div>
-        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">📊 Grading Suggestion</div>
-            <div style="font-size:12.5px;line-height:1.6;margin-bottom:4px;">${escapeHtml(review.gradingSuggestion || '')}</div>
-            ${scoreBtn}
-        </div>
-        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction (also shown to the trainee)</div>
-            <div style="font-size:12.5px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(review.keyToCorrection || '')}</div>
-        </div>
-        <button class="btn-ghost" style="margin-bottom:8px;padding:8px 14px;font-size:11px;border-radius:6px;" onclick="regenerateAiReview(${sub.id})">🔄 Regenerate AI Review</button>
-    `;
-}
-
-async function regenerateAiReview(submissionId) {
-    showToast('Regenerating AI review...', 'info');
-    try {
-        const data = await postJson('/api/ai-review', { submissionId });
-        const sub = __submissionsCache.find(s => s.id === submissionId);
-        if (sub) sub.ai_review = data.review;
-        showToast('AI review updated.', 'success');
-        openGradeModal(submissionId); // re-render with the fresh data
-    } catch (e) {
-        showToast(e.message, 'error');
-    }
-}
-
-async function openGradeModal(submissionId) {
-    const sub = __submissionsCache.find(s => s.id === submissionId);
-    if (!sub) { showToast('Submission not found.', 'error'); return; }
-
-    if (!__activitiesCache.length) {
-        try {
-            const res = await fetch('/api/activities', { credentials: 'include' });
-            const data = await res.json();
-            if (data.success) __activitiesCache = data.activities;
-        } catch (e) { /* grading still works without the answer-key cross-reference */ }
-    }
-
-    document.getElementById('grade-modal-subtitle').innerText = `${sub.trainee_name} - ${sub.activity_title}`;
-    // (the grade is a percentage; auto_score is the objective questions' raw points, so it is a hint here, not the grade)
-    const scoreInput = document.getElementById('grade-score-input');
-    scoreInput.value = sub.status === 'Graded' ? sub.score : '';
-    scoreInput.placeholder = sub.status !== 'Graded' && sub.auto_score !== null && sub.auto_score !== undefined ? `Objective part: ${sub.auto_score} pt — enter the overall %` : '';
-    document.getElementById('grade-feedback-input').value = sub.feedback || '';
-    document.getElementById('modal-grade-submission').dataset.submissionId = submissionId;
-
-    const activity = __activitiesCache.find(a => a.id === sub.activity_id);
-    document.getElementById('grade-modal-answers').innerHTML = renderAiReviewHtml(sub, true) + renderSubmissionAnswersHtml(sub, activity);
-    document.getElementById('modal-grade-submission').classList.add('open');
 }
 
 // The activities are stored under 'Day N'; the course is self-paced, so everybody reads 'Part N'.
@@ -1682,91 +1474,6 @@ function formatDate(isoString) {
     return d.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
 }
 
-// ===== PROGRESS (Trainee Progress, and Admin Tracker) =====
-async function loadProgressData() {
-    const session = getSession();
-    if (!session) return;
-
-    try {
-        const res = await fetch('/api/progress', { credentials: 'include' });
-        const data = await res.json();
-        if (!res.ok || !data.success) return;
-
-        if (data.scope === 'admin') {
-            renderAdminProgress(data);
-        }
-    } catch (e) {
-        console.warn('Failed to load progress data', e);
-    }
-}
-
-function renderAdminProgress(data) {
-    const s = data.summary;
-    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-
-    setText('admin-landing-active-trainees', s.activeTrainees);
-    setText('admin-landing-total-submissions', s.totalSubmissions);
-    setText('admin-landing-avg-score', s.avgBatchScore !== null ? s.avgBatchScore + '%' : '\u2014');
-    setText('admin-landing-pending-grades', s.pendingGrades);
-    setText('admin-landing-active-trainees-hero', s.activeTrainees); // hero banner mirror, same value
-    setText('admin-landing-pending-grades-hero', s.pendingGrades); // hero banner mirror, same value
-
-    const body = document.getElementById('admin-progress-tracker-body');
-    if (!body) return;
-
-    if (!data.trainees.length) {
-        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No trainees yet.</td></tr>`;
-        return;
-    }
-
-    body.innerHTML = data.trainees.map(t => `
-        <tr>
-            <td class="font-bold">${escapeHtml(t.fullName)}</td>
-            <td class="font-mono">${t.pct}% <span class="text-slate-400">(${t.completed}/${t.total})</span></td>
-            <td class="font-mono ${t.pendingChecks > 0 ? 'text-red-600 font-bold' : ''}">${t.pendingChecks}</td>
-            <td class="font-mono font-bold ${t.avgScore !== null ? 'text-emerald-700' : 'text-slate-400'}">${t.avgScore !== null ? t.avgScore + '%' : '\u2014'}</td>
-        </tr>
-    `).join('');
-}
-
-// ===== LIVE LEADERBOARD (pulls from every approved trainee, shown on both trainee + admin landing) =====
-async function loadLeaderboardData() {
-    const session = getSession();
-    if (!session) return;
-
-    try {
-        const res = await fetch('/api/leaderboard', { credentials: 'include' });
-        const data = await res.json();
-        if (!res.ok || !data.success) return;
-        renderLeaderboard(data.leaderboard, 'admin-leaderboard-body', 'admin-leaderboard-updated');
-    } catch (e) {
-        console.warn('Failed to load leaderboard', e);
-    }
-}
-
-function renderLeaderboard(rows, bodyId, updatedId) {
-    const body = document.getElementById(bodyId);
-    if (!body) return;
-
-    if (!rows || rows.length === 0) {
-        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No graded activity yet.</td></tr>`;
-    } else {
-        body.innerHTML = rows.map(r => `
-            <tr>
-                <td class="font-mono font-bold ${r.rank <= 3 ? 'text-violet-600' : ''}">#${r.rank}</td>
-                <td class="font-bold">${escapeHtml(r.fullName)}</td>
-                <td class="font-mono">${r.activitiesCompleted}</td>
-                <td class="font-mono font-bold ${r.rating !== null ? 'text-emerald-700' : 'text-slate-400'}">${r.rating !== null ? r.rating + '%' : '\u2014'}</td>
-            </tr>
-        `).join('');
-    }
-
-    const updatedEl = document.getElementById(updatedId);
-    if (updatedEl) {
-        updatedEl.textContent = ' \u00b7 ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    }
-}
-
 // ===== ACTIVITY LIFECYCLE: create (Draft), edit, publish/unpublish, close, archive =====
 async function saveNewActivity() {
     const title = document.getElementById('act-title-input').value.trim();
@@ -2019,7 +1726,6 @@ async function publishActivityAction(id) {
         await loadActivitiesData();
         const refreshed = __activitiesCache.find(a => a.id === id);
         if (refreshed) openActivityDetail(refreshed.id); else closeModals();
-        loadProgressData();
     } catch (e) {
         showToast(e.message, 'error');
     }
@@ -2128,267 +1834,6 @@ async function saveNewLecture() {
     }
 }
 
-async function releaseGrade() {
-    const modal = document.getElementById('modal-grade-submission');
-    const submissionId = modal.dataset.submissionId;
-    const score = document.getElementById('grade-score-input').value.trim();
-    const feedback = document.getElementById('grade-feedback-input').value.trim();
-
-    if (!submissionId) { closeModals(); return; }
-    if (score === '' || isNaN(Number(score))) {
-        showToast('Please enter a valid numeric score.', 'error');
-        return;
-    }
-
-    try {
-        await postJson('/api/submissions', {
-            action: 'GRADE',
-            submissionId: Number(submissionId),
-            score: Number(score),
-            feedback
-        });
-        closeModals();
-        showToast('Grade released to trainee!', 'success');
-        loadAdminSubmissions();
-        loadProgressData();
-        loadLeaderboardData();
-    } catch (e) {
-        showToast(e.message, 'error');
-    }
-}
-
-// Generates a PDF report for a submission. Same underlying content
-// as the on-screen detail views (renderSubmissionAnswersHtml /
-// buildSubmissionReportLines), just laid out for print.
-async function downloadSubmissionReport(submissionId) {
-    const sub = __submissionsCache.find(s => s.id === submissionId);
-    if (!sub) { showToast('Submission not found.', 'error'); return; }
-
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-        showToast('PDF library failed to load — check your connection and try again.', 'error');
-        return;
-    }
-
-    if (!__activitiesCache.length) {
-        try {
-            const res = await fetch('/api/activities', { credentials: 'include' });
-            const data = await res.json();
-            if (data.success) __activitiesCache = data.activities;
-        } catch (e) { /* report still generates without the answer-key cross-reference */ }
-    }
-    const activity = __activitiesCache.find(a => a.id === sub.activity_id);
-
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-    const pageWidth = doc.internal.pageSize.getWidth();
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const marginX = 48;
-    const maxWidth = pageWidth - marginX * 2;
-    let y = 0;
-
-    function ensureSpace(height) {
-        if (y + height > pageHeight - 56) {
-            doc.addPage();
-            y = 48;
-        }
-    }
-
-    // Header band
-    doc.setFillColor(15, 33, 72);
-    doc.rect(0, 0, pageWidth, 70, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(16);
-    doc.text('The Virtual Circle VA Bootcamp', marginX, 30);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    doc.text('Activity Report', marginX, 48);
-
-    y = 96;
-    doc.setTextColor(15, 33, 72);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.text(sub.activity_title || 'Activity', marginX, y);
-    y += 22;
-
-    const scoreText = (sub.status === 'Graded' && sub.score !== null && sub.score !== undefined) ? `${sub.score} / 100` : 'Awaiting review';
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    doc.setTextColor(80, 80, 80);
-    [
-        `Trainee: ${sub.trainee_name || sub.trainee_username}`,
-        `Submitted: ${formatDate(sub.submitted_at)}`,
-        `Status: ${sub.status}`,
-        `Score: ${scoreText}`
-    ].forEach(line => { doc.text(line, marginX, y); y += 14; });
-
-    y += 8;
-    doc.setDrawColor(226, 232, 240);
-    doc.line(marginX, y, pageWidth - marginX, y);
-    y += 20;
-
-    buildSubmissionReportLines(sub, activity).forEach(line => {
-        if (line.type === 'spacer') { y += 10; return; }
-
-        let color = [30, 41, 59], font = ['helvetica', 'normal'], size = 10;
-        if (line.type === 'question') { color = [15, 33, 72]; font = ['helvetica', 'bold']; size = 11; }
-        else if (line.type === 'scenario') { color = [100, 116, 139]; font = ['helvetica', 'italic']; size = 9; }
-        else if (line.type === 'label') { color = [15, 33, 72]; font = ['helvetica', 'bold']; size = 10; }
-        else if (line.type === 'status-good') { color = [22, 101, 52]; font = ['helvetica', 'bold']; size = 9; }
-        else if (line.type === 'status-bad') { color = [185, 28, 28]; font = ['helvetica', 'bold']; size = 9; }
-        else if (line.type === 'status-neutral') { color = [148, 163, 184]; font = ['helvetica', 'bold']; size = 9; }
-
-        doc.setFont(font[0], font[1]);
-        doc.setFontSize(size);
-        doc.setTextColor(color[0], color[1], color[2]);
-        const wrapped = doc.splitTextToSize(line.text, maxWidth);
-        ensureSpace(wrapped.length * 12 + 6);
-        doc.text(wrapped, marginX, y);
-        y += wrapped.length * 12 + 4;
-    });
-
-    if (sub.feedback) {
-        ensureSpace(40);
-        y += 10;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.setTextColor(15, 33, 72);
-        doc.text('Evaluator Feedback', marginX, y);
-        y += 14;
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(30, 41, 59);
-        const wrapped = doc.splitTextToSize(sub.feedback, maxWidth);
-        ensureSpace(wrapped.length * 12);
-        doc.text(wrapped, marginX, y);
-        y += wrapped.length * 12;
-    }
-
-    const pageCount = doc.internal.getNumberOfPages();
-    for (let p = 1; p <= pageCount; p++) {
-        doc.setPage(p);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(148, 163, 184);
-        doc.text(`Generated ${new Date().toLocaleString()} \u2014 The Virtual Circle VA Bootcamp`, marginX, pageHeight - 30);
-        doc.text(`Page ${p} of ${pageCount}`, pageWidth - marginX - 60, pageHeight - 30);
-    }
-
-    const safeTrainee = (sub.trainee_username || 'trainee').replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-    const safeTitle = (sub.activity_title || 'activity').replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-    doc.save(`${safeTrainee}_${safeTitle}_report.pdf`);
-    playSound('notification');
-}
-
-// ===== ADMIN: SUBMITTED ACTIVITIES & GRADING =====
-async function loadAdminSubmissions() {
-    const body = document.getElementById('admin-submissions-body');
-    if (!body) return;
-    if (body.closest('[hidden]')) return;   // the old grading tools are kept in the page but hidden (grades-report.js): no download, no rows nobody can see
-
-    try {
-        const res = await fetch('/api/submissions', { credentials: 'include' });
-        const data = await res.json();
-        if (!data.success) throw new Error(data.error || 'Failed to load submissions.');
-        __submissionsCache = data.submissions;
-
-        if (!__submissionsCache.length) {
-            body.innerHTML = `<tr><td colspan="7" class="text-xs text-slate-400 p-4">No submissions yet.</td></tr>`;
-            refreshGradeTools();
-            return;
-        }
-
-        body.innerHTML = __submissionsCache.map(s => {
-            const statusCell = s.status === 'Graded'
-                ? `<span class="status-pill status-approved">Graded &middot; ${s.score}%</span>`
-                : `<span class="status-pill status-pending">Needs Review</span>`;
-            const answerCount = Array.isArray(s.answers) ? s.answers.length : 0;
-            const autoNote = (s.auto_score !== null && s.auto_score !== undefined) ? ` &middot; auto ${s.auto_score}pt` : '';
-            return `
-                <tr>
-                    <td><input type="checkbox" class="grade-pick" value="${s.id}" onclick="refreshGradeTools()" aria-label="Select this submission"></td>
-                    <td class="font-bold">${escapeHtml(s.trainee_name)}</td>
-                    <td>${escapeHtml(s.activity_title)}</td>
-                    <td>${formatDate(s.submitted_at)}</td>
-                    <td class="text-xs">${answerCount} answer${answerCount === 1 ? '' : 's'}${autoNote}</td>
-                    <td>${statusCell}</td>
-                    <td><button class="mini-btn approve" onclick="openGradeModal(${s.id})">${s.status === 'Graded' ? 'Review' : 'Grade'}</button></td>
-                </tr>
-            `;
-        }).join('');
-        refreshGradeTools();
-    } catch (e) {
-        body.innerHTML = `<tr><td colspan="7" class="text-xs text-red-500 p-4">Failed to load: ${escapeHtml(e.message)}</td></tr>`;
-    }
-}
-
-// ===== Check & Release Grades: download, then delete =====
-// Deleting a submission removes the trainee's progress for that activity as well
-// as its grade (/api/progress counts the same rows), so it is gated on the CSV:
-// the delete buttons stay disabled until this screen's grades have been
-// downloaded in this session, and the download carries the Trainee Progress
-// Tracker alongside the submissions so the file is the whole record, not half of it.
-let __gradesExported = false;
-const csvCell = (v) => { const t = String(v == null ? '' : v); return `"${(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`; };
-function pickedSubmissionIds() {
-    return [].slice.call(document.querySelectorAll('.grade-pick:checked')).map(el => Number(el.value)).filter(Number.isFinite);
-}
-function toggleAllSubmissions(on) {
-    document.querySelectorAll('.grade-pick').forEach(el => { el.checked = !!on; });
-    refreshGradeTools();
-}
-function refreshGradeTools() {
-    const picked = pickedSubmissionIds().length, shown = (__submissionsCache || []).length;
-    const sel = document.getElementById('grades-del-selected'), all = document.getElementById('grades-del-all');
-    const hint = document.getElementById('grades-del-hint'), checkAll = document.getElementById('grades-check-all');
-    if (checkAll) checkAll.checked = shown > 0 && picked === shown;
-    if (sel) { sel.disabled = !__gradesExported || !picked; sel.textContent = picked ? `🗑 Delete selected (${picked})` : '🗑 Delete selected'; }
-    if (all) all.disabled = !__gradesExported || !shown;
-    if (hint) {
-        hint.className = 'grades-hint' + (__gradesExported ? ' ready' : '');
-        hint.textContent = !shown ? 'Nothing to download or delete yet.'
-            : __gradesExported ? 'Downloaded — the CSV is your copy. Deleting is permanent and cannot be undone.'
-            : 'Download the CSV first — deleting is permanent, and the file is the only copy left.';
-    }
-}
-function exportGradesCsv() {
-    const subs = __submissionsCache || [];
-    if (!subs.length) { showToast('There is nothing to download yet.', 'error'); return; }
-    const lines = [['Record', 'Trainee', 'Username', 'Activity', 'Submitted', 'Answers', 'Auto score', 'Status', 'Score %', 'Feedback', 'Graded at'].map(csvCell).join(',')];
-    subs.forEach(s => lines.push(['Submission', s.trainee_name, s.trainee_username, s.activity_title, s.submitted_at,
-        Array.isArray(s.answers) ? s.answers.length : 0, s.auto_score == null ? '' : s.auto_score,
-        s.status, s.score == null ? '' : s.score, s.feedback || '', s.graded_at || ''].map(csvCell).join(',')));
-    // The Trainee Progress Tracker on this same screen, so the file keeps the
-    // completion picture the deleted rows were feeding.
-    document.querySelectorAll('#admin-progress-tracker-body tr').forEach(tr => {
-        const c = [].slice.call(tr.children).map(td => td.textContent.trim());
-        if (c.length === 4) lines.push(['Progress', c[0], '', '', '', '', '', 'Completion ' + c[1], c[3].replace('%', ''), 'Pending checks ' + c[2], ''].map(csvCell).join(','));
-    });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-    a.download = `grades-and-progress-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    __gradesExported = true;
-    refreshGradeTools();
-    showToast('Downloaded. The delete buttons are open now.', 'success');
-}
-async function deleteSubmissions(which) {
-    if (!__gradesExported) { showToast('Download the CSV first.', 'error'); return; }
-    const ids = which === 'all' ? (__submissionsCache || []).map(s => s.id) : pickedSubmissionIds();
-    if (!ids.length) { showToast('Nothing selected.', 'error'); return; }
-    const what = `${ids.length} submission${ids.length === 1 ? '' : 's'}`;
-    if (!confirm(`Permanently delete ${what}, with their grades and the progress they count towards?\n\nThis cannot be undone. Your CSV download is the only remaining copy.`)) return;
-    if (prompt(`Type DELETE to confirm removing ${what}.`) !== 'DELETE') { showToast('Deletion cancelled.', 'error'); return; }
-    try {
-        await postJson('/api/submissions', { action: 'DELETE_SUBMISSIONS', submissionIds: ids });
-        showToast(`Deleted ${what}.`, 'success');
-        __gradesExported = false;
-        loadAdminSubmissions();
-        loadProgressData();
-    } catch (e) { showToast(e.message, 'error'); }
-}
-
 // 5. CLOCK & NOTIFICATIONS
 function refreshClock() {
     const tzSelect = document.getElementById('tz-select');
@@ -2452,30 +1897,30 @@ function mcGo(tab) {
 
 // ===== Program Access: who can open which program (functions/api/topics.js) =====
 // 💳 Pay per view: a Suite opens when it is paid for, or when the Master Account opens it for someone (paOpenSuite, below). 🙋 Access Requests shows only requests left from before that rule
-// (the same queue Virtual Circle Training Hub shows an admin). Then each trainee's programs, with the ways an admin changes
-// one: Mark completed, Revoke (close it; only the Master Account can undo that), ⏸ Suspend (pause it)
-// and ▶ Restore (give back what they had, Completed included).
+// (the same queue Virtual Circle Training Hub shows an admin). Then ONE list of everyone with a login: a row a trainee, with the account
+// (Edit, Suspend, Revoke) and their Suites; the admins in a section of their own. One button opens the pop-up where their Suites are changed:
+// Mark completed, Suspend (pause it), Restore (give back what they had), Revoke (close it; only the Master Account can undo that), and Grant.
 let __paTopics = [], __paAccess = [];
 // 📊 how each trainee is using the platform (functions/api/trainee-usage.js), and the lesson titles to name what they opened
 // (decks/data/index.json, read once a page load): both in the same load as the access list, never one request a person
 let __paUsage = null, __paLessons = null;
-async function loadProgramAccess() {
+let __paLoading = false;
+async function loadProgramAccess(why) {   // ('nav': the panel was only opened, so lists that just arrived will do; anything else asks again)
     const box = document.getElementById('program-access-list');
-    if (box && !__paTopics.length) box.innerHTML = '<p style="font-size:12px;color:#94a3b8;">Loading…</p>';
+    if (box && !__paTopics.length) box.innerHTML = '<p class="pa-empty">Loading…</p>';
+    __paLoading = true;
     try {
-        const [tRes, usage, lessons] = await Promise.all([fetch('/api/topics', { credentials: 'include', cache: 'no-store' }),
+        const [data, usage] = await Promise.all([topicsOnce(why !== 'nav'),
             fetch('/api/trainee-usage', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => d && d.success ? d : null).catch(() => null),
-            __paLessons ? Promise.resolve(null) : fetch('/decks/data/index.json', { credentials: 'include' }).then(r => r.json()).catch(() => null),
             loadUsersDataOnce()]);
-        const data = await tRes.json();
         if (!data.success) throw new Error(data.error || 'Could not load program access.');
         __paTopics = data.topics || []; __paAccess = data.access || [];
         __paUsage = usage;
-        if (Array.isArray(lessons)) __paLessons = new Map(lessons.map(l => [l.slug, l]));
         renderProgramAccess();
+        if (!__paLessons) lessonIndexOnce().then(l => { if (!l.length || __paLessons) return; __paLessons = new Map(l.map(x => [x.slug, x])); renderProgramAccess(); });   // (the lessons' titles: the list does not wait for them)
     } catch (e) {
-        if (box) box.innerHTML = '<p style="font-size:12px;color:#b91c1c;">' + escapeHtml(e.message) + '</p>';
-    }
+        if (box) box.innerHTML = '<p class="pa-empty" style="color:#b91c1c;">' + escapeHtml(e.message) + '</p>';
+    } finally { __paLoading = false; }
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
@@ -2492,8 +1937,7 @@ async function refreshAccessRequestBadge() {
     try {
         const s = typeof getSession === 'function' ? getSession() : null;
         if (!s || s.userType !== 'Admin') return;
-        const res = await fetch('/api/topics', { credentials: 'include', cache: 'no-store' });
-        const data = await res.json().catch(() => null);
+        const data = await topicsOnce();
         if (data && data.success) updateAccessRequestBadge((data.access || []).filter(a => a.status === 'Pending').length);
     } catch (e) { /* no badge */ }
 }
@@ -2547,9 +1991,12 @@ function paUsageHtml(u) {
     const on = x.last_open && x.last_open.slug
         ? `<div class="pa-on">Now training on: <b>${escapeHtml(paOpenName(x.last_open.slug))}</b>${x.last_open.at ? ' <span class="pa-when">' + escapeHtml(paAgo(x.last_open.at, now)) + '</span>' : ''}</div>`
         : '<div class="pa-on none">Has not opened a lesson yet.</div>';
-    const n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
-    return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}`
-        + `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.checks, 'Knowledge Check taken', 'Knowledge Checks taken')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div></div>`;
+    return `<div class="pa-usage"><div class="pa-act ${cls}"><span class="pa-dot" aria-hidden="true"></span>${escapeHtml(act)}</div>${on}</div>`;
+}
+function paCountsHtml(u) {
+    if (!__paUsage) return '';
+    const x = paUse(u) || {}, n = (v, one, many) => `<span>${Number(v) || 0} ${(Number(v) || 0) === 1 ? one : many}</span>`;
+    return `<div class="pa-counts">${n(x.lessons_opened, 'lesson opened', 'lessons opened')}${n(x.submissions, 'piece of work handed in', 'pieces of work handed in')}${n(x.checks, 'Knowledge Check taken', 'Knowledge Checks taken')}${n(x.sim_runs, 'simulator run', 'simulator runs')}${x.tools_opened ? n(x.tools_opened, 'tool opened', 'tools opened') : ''}</div>`;
 }
 let __paShow = 'all', __paSort = 'name';
 function paSetView(which, v) { if (which === 'show') __paShow = v; else __paSort = v; renderProgramAccess(); }
@@ -2575,9 +2022,7 @@ function renderAccessRequests() {
                 <td class="mc-sub">${paWhen(a.requested_at)}</td><td class="mc-actions">${actions}</td></tr>`;
         }).join('')}</tbody></table></div>`;
 }
-// Each trainee's programs, as one retractable table by name (the course is self-paced: no batches), and the trainers
-// (Admin / Trainer accounts) in a section of their own: a trainer opens every program, so theirs is read-only.
-// Which sections are open is kept across re-renders (a Grant / Revoke reloads the list).
+// Which sections are open is kept across re-renders (a change reloads the list).
 const __paOpen = new Map();
 function paToggle(el) { __paOpen.set(el.dataset.key, el.open); }
 function paExpandAll(open, listId) { document.querySelectorAll('#' + (listId || 'program-access-list') + ' details.pa-batch').forEach(d => { d.open = open; __paOpen.set(d.dataset.key, open); }); }
@@ -2586,85 +2031,72 @@ const PA_PAGE = 50;
 let __paShowAll = false;
 function paShowAll() { __paShowAll = true; renderProgramAccess(); }
 window.paShowAll = paShowAll;
+const PA_FREE = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // free Suites: open to every registered trainee, so they show as "Free" even with no access row
+const paBoss = () => { const me = typeof getSession === 'function' ? getSession() : null; return !!me && me.username === 'MASTERLEI'; };
+// a trainee's Suites: [{ key, st, by }], the free ones included
+function paOwned(u) {
+    const rows = new Map(__paAccess.filter(a => a.trainee_username === u.username).map(a => [a.topic_key, a]));
+    return __paTopics.filter(t => !PA_HIDDEN.includes(t.key)).map(t => { const r = rows.get(t.key); return { key: t.key, st: r ? r.status : PA_FREE.includes(t.key) ? 'Free' : '', by: r && r.decided_by ? String(r.decided_by) : '' }; }).filter(x => x.st);
+}
+// the whole account: Edit, Suspend (or Restore), Revoke
+function paAccountBtns(u) {
+    const safeName = escapeHtml(escapeJs(u.fullName));   // JS-escape first: escapeHtml turns ' into &#39;, which the attribute decodes back, so escaping after would be a no-op (O'Brien broke the onclick)
+    return (canEditUser(u) ? `<button type="button" class="btn-ghost" onclick="openEditUser(${u.id})">Edit</button>` : '')
+        + (u.status === 'Suspended' ? `<button type="button" class="btn-primary" onclick="reactivateUser(${u.id})" title="Restore the account: they can sign in again">▶ Restore</button>`
+            : `<button type="button" class="btn-ghost" onclick="suspendUser(${u.id})" title="Suspend the whole account: they can't sign in until you restore it">⏸ Suspend</button>`)
+        + `<button type="button" class="btn-ghost btn-danger-ghost" onclick="revokeUser(${u.id}, '${safeName}')" title="Revoke the whole account">Revoke</button>`;
+}
+const paAccountPill = (u) => `<span class="mc-pill ${u.status === 'Suspended' ? 'denied' : 'approved'}">${u.status === 'Suspended' ? 'Suspended' : 'Active'}</span>`;
 function renderProgramAccess() {
     renderAccessRequests();
     const box = document.getElementById('program-access-list');
     if (!box) return;
     const q = ((document.getElementById('pa-search') || {}).value || '').trim().toLowerCase();
-    const match = u => !q || [u.fullName, u.username].some(v => String(v || '').toLowerCase().includes(q));
+    const match = u => !q || [u.fullName, u.username, u.email].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
-    const topics = __paTopics.filter(t => !PA_HIDDEN.includes(t.key));
-    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
-    const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
+    // (the Master Account signs in with its own secret and can't be edited, suspended or revoked, so it isn't listed even when a users row exists for it)
+    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI' && match(u));
+    const admins = active.filter(u => u.userType === 'Admin').sort(byName), allTrainees = active.filter(u => u.userType === 'Trainee');
     const idle7 = u => paIdleMs(u) >= 7 * PA_DAY;
-    const allTrainees = active.filter(u => u.userType === 'Trainee' && match(u));
-    const trainees = __paShow === 'idle7' ? allTrainees.filter(idle7) : allTrainees;
-    const batches = trainees.length ? [{ key: 'trainees', users: trainees }] : [];   // one section: every trainee, by name
-    const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true)">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false)">Collapse all</button>
-        <label class="pa-view">Show <select id="pa-show" onchange="paSetView('show', this.value)"><option value="all"${__paShow === 'all' ? ' selected' : ''}>All trainees</option><option value="idle7"${__paShow === 'idle7' ? ' selected' : ''}>Not active in 7+ days (${allTrainees.filter(idle7).length})</option></select></label>
-        <label class="pa-view">Sort by <select id="pa-sort" onchange="paSetView('sort', this.value)"><option value="name"${__paSort === 'name' ? ' selected' : ''}>Name</option><option value="recent"${__paSort === 'recent' ? ' selected' : ''}>Most recently active</option><option value="idle"${__paSort === 'idle' ? ' selected' : ''}>Longest not active</option></select></label></div>`;
-    if (!trainers.length && !batches.length) { box.innerHTML = toolbar + `<p class="pa-empty">${__paShow === 'idle7' && allTrainees.length ? 'Every trainee was active in the last 7 days.' : 'No trainees or admins match.'}</p>`; return; }
     const order = __paSort === 'recent' ? (a, b) => paIdleMs(a) - paIdleMs(b) || byName(a, b)
         : __paSort === 'idle' ? (a, b) => paIdleMs(b) - paIdleMs(a) || byName(a, b) : byName;
+    const trainees = (__paShow === 'idle7' ? allTrainees.filter(idle7) : allTrainees.slice()).sort(order);
+    const opt = (v, cur, label) => `<option value="${v}"${v === cur ? ' selected' : ''}>${label}</option>`;
+    const toolbar = `<div class="pa-toolbar"><label class="pa-view">Show <select id="pa-show" onchange="paSetView('show', this.value)">${opt('all', __paShow, 'All trainees')}${opt('idle7', __paShow, `Not active in 7+ days (${allTrainees.filter(idle7).length})`)}</select></label>
+        <label class="pa-view">Sort by <select id="pa-sort" onchange="paSetView('sort', this.value)">${opt('name', __paSort, 'Name')}${opt('recent', __paSort, 'Most recently active')}${opt('idle', __paSort, 'Longest not active')}</select></label></div>`;
+    if (!trainees.length && !admins.length) { box.innerHTML = toolbar + `<p class="pa-empty">${__paShow === 'idle7' && allTrainees.length ? 'Every trainee was active in the last 7 days.' : q ? 'Nobody matches.' : 'No accounts yet.'}</p>`; return; }
 
-    const statusOf = new Map(), rowOf = new Map();   // one look-up table per draw (a search through every access row for each trainee and program was most of the wait)
-    for (const a of __paAccess) { const k = a.trainee_username + '|' + a.topic_key; if (!statusOf.has(k)) { statusOf.set(k, a.status); rowOf.set(k, a); } }
-    const status = (u, key) => statusOf.get(u.username + '|' + key) || '';
-    // who or what set it: an admin's username, or "PayMongo (auto: pay_…)" for a Suite that unlocked by itself on a confirmed online payment
-    const paBy = (u, key) => { const r = rowOf.get(u.username + '|' + key); const by = r && r.decided_by ? String(r.decided_by) : '';
-        return by ? `<div class="mc-sub" style="margin-top:3px;">${/^PayMongo refund/.test(by) ? '↩ refunded online' : /^PayMongo/.test(by) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(by) ? '🎁 promo' : 'by ' + escapeHtml(by)}${/^PayMongo/.test(by) ? `<br><span title="${escapeHtml(by)}">${escapeHtml(by.replace(/^PayMongo( refund)? \(auto: (.*)\)$/, '$2'))}</span>` : ''}</div>` : ''; };
-    const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
-    const me = typeof getSession === 'function' ? getSession() : null, isBoss = !!me && me.username === 'MASTERLEI';
-    const actionsFor = (u, key, st) => st === 'Free' ? '' : st === 'Approved' || st === 'Passed'
-        ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
-          + btn('btn-ghost', '⏸ Suspend', u, key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
-        : paIsSuspended(st)
-        ? btn('btn-primary', '▶ Restore', u, key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
-        : st === 'Pending'
-        ? btn('btn-primary', 'Approve', u, key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', u, key, 'DENY')
-        : isBoss ? btn('btn-ghost', '↩ Undo revoke', u, key, 'GRANT') : '';   // (only the Master Account can undo a revoke)
-    // a section opens the way it was left; with nothing recorded, the trainees' section is open;
-    // while searching, every section with a match is open
-    const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
+    const boss = paBoss(), owned = new Map(trainees.map(u => [u.username, []]));
+    const shown = new Set(__paTopics.filter(t => !PA_HIDDEN.includes(t.key)).map(t => t.key));
+    for (const a of __paAccess) if (shown.has(a.topic_key) && owned.has(a.trainee_username)) owned.get(a.trainee_username).push(a);   // (one pass: a search through every access row for each trainee was most of the wait)
+    const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);   // while searching, every section with a match is open
     const chip = (n, label, cls) => n ? `<span class="pa-chip ${cls}">${n} ${label}</span>` : '';
-
-    const traineeRows = (u) => {
-        const PA_FREE = ['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'];   // free Suites: open to every registered trainee, so they show as "Free" even with no access row
-        const owned = topics.map(t => ({ t, st: status(u, t.key) || (PA_FREE.includes(t.key) ? 'Free' : '') })).filter(x => x.st);
-        // the Master Account's "Grant Access": one button a trainee, on their first row; the Suites come up in a pop-up
-        const open = isBoss && u.status !== 'Suspended' ? `<button type="button" class="btn-ghost pa-open-suite" style="display:block;margin:0 0 8px auto" onclick="paOpenSuite('${escapeHtml(u.username)}')">Grant Access</button>` : '';
-        const who = `<td class="pa-who" rowspan="${Math.max(owned.length, 1)}"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}${u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</div>${paUsageHtml(u)}</td>`;
-        if (!owned.length) return `<tr class="pa-first">${who}<td colspan="${open ? 2 : 3}" class="pa-none">No program access yet.</td>${open ? `<td class="mc-actions">${open}</td>` : ''}</tr>`;
-        return owned.map((x, i) => `<tr class="${i === 0 ? 'pa-first' : ''}">${i === 0 ? who : ''}<td class="pa-prog">${escapeHtml(paName(x.t.key))}</td><td><span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(paPillText(x.st))}</span>${paBy(u, x.t.key)}</td><td class="mc-actions">${i === 0 ? open : ''}${actionsFor(u, x.t.key, x.st)}</td></tr>`).join('');
+    const who = (u) => `<td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div><div class="pa-user">${escapeHtml(u.username)}</div><div class="pa-user pa-mail">${escapeHtml(u.email || '')}</div></td>`;
+    // their Suites in short (the first few by name; the pop-up has them all, with what can be done to each)
+    const suites = (u) => {
+        const rows = owned.get(u.username).map(a => ({ n: paName(a.topic_key), st: a.status })).sort((a, b) => a.n.localeCompare(b.n)), few = rows.length > 5 ? rows.slice(0, 4) : rows;
+        const tag = (r) => `<span class="pa-suite ${r.st === 'Approved' || r.st === 'Passed' ? '' : r.st === 'Pending' ? 'warn' : 'off'}">${escapeHtml(r.n)}${r.st === 'Approved' ? '' : ': ' + escapeHtml(r.st === 'Denied' ? 'revoked' : paPillText(r.st).toLowerCase())}</span>`;
+        return `<div class="pa-suites">${few.map(tag).join('')}${rows.length > few.length ? `<button type="button" class="pa-suite more" onclick="paOpenSuite('${escapeHtml(escapeJs(u.username))}')">+${rows.length - few.length} more</button>` : ''}<span class="pa-suite free">Free Suites</span></div>`;
     };
-    const batchSection = (g, i) => {
-        const rows = g.users.flatMap(u => topics.map(t => status(u, t.key)).filter(Boolean));
-        const count = st => rows.filter(st).length;
-        const title = 'Trainees';
-        const key = 'trainees';
-        g.users.sort(order);
-        // a long list is drawn a page at first (hundreds of rows at once made this tab slow to open); "Show all" draws the rest
-        const first = __paShowAll ? g.users : g.users.slice(0, PA_PAGE);
-        return `<details class="pa-batch" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, i === 0) ? ' open' : ''}>
-            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🎓 ${escapeHtml(title)}</span>
-                <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'trainee' : 'trainees'}</span>
-                ${chip(g.users.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(g.users.filter(idle7).length, 'not active in 7+ days', 'warn')}${chip(count(s => s === 'Approved'), 'in progress', 'ok')}${chip(count(s => s === 'Passed'), 'completed', 'ok')}${chip(count(s => s === 'Pending'), 'pending', 'warn')}${chip(count(paIsSuspended), 'suspended', 'sus')}${chip(count(s => s === 'Denied'), 'denied', 'bad')}</summary>
-            <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:30%;">Trainee</th><th>Program / tool</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
-                <tbody>${first.map(traineeRows).join('')}</tbody></table></div>
-            ${first.length < g.users.length ? `<p class="pa-more" style="margin:10px 12px 12px;font-size:14px;font-weight:600;color:#334155;"><button type="button" class="btn-ghost" id="pa-show-all" onclick="paShowAll()">Show all ${g.users.length} trainees</button> Showing the first ${first.length}. The search above finds anyone.</p>` : ''}</details>`;
-    };
-    box.innerHTML = toolbar + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
+    const row = (u) => `<tr class="pa-first">${who(u)}<td>${paAccountPill(u)}${paUsageHtml(u)}</td><td>${suites(u)}</td>
+        <td class="mc-actions"><div class="pa-acts"><button type="button" class="btn-primary pa-open-suite" onclick="paOpenSuite('${escapeHtml(escapeJs(u.username))}')">${boss && u.status !== 'Suspended' ? 'Grant Access' : 'Suites'}</button>${paAccountBtns(u)}</div></td></tr>`;
+    const section = (key, title, cls, chips, heads, rows, dflt, more) => `<details class="pa-batch ${cls}" data-key="${key}" ontoggle="paToggle(this)"${isOpen(key, dflt) ? ' open' : ''}>
+            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${title}</span>${chips}</summary>
+            <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table pa-merged"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${more || ''}</details>`;
+    const sus = (l) => l.filter(u => u.status === 'Suspended').length;
+    // a long list is drawn a page at first (hundreds of rows at once made this tab slow to open); "Show all" draws the rest
+    const first = __paShowAll ? trainees : trainees.slice(0, PA_PAGE);
+    box.innerHTML = toolbar
+        + (trainees.length ? section('trainees', '🎓 Trainees', '', `<span class="pa-chip">${trainees.length} ${trainees.length === 1 ? 'trainee' : 'trainees'}</span>${chip(trainees.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(trainees.filter(idle7).length, 'not active in 7+ days', 'warn')}${chip(sus(trainees), 'suspended', 'bad')}`,
+            ['Trainee', 'Account', 'Suites', 'Actions'], first.map(row).join(''), true,
+            first.length < trainees.length ? `<p class="pa-more" style="margin:10px 12px 12px;font-size:14px;font-weight:600;color:#334155;"><button type="button" class="btn-ghost" id="pa-show-all" onclick="paShowAll()">Show all ${trainees.length} trainees</button> Showing the first ${first.length}. The search above finds anyone.</p>` : '') : '')
+        + (admins.length ? section('trainers', '🧑‍🏫 Admins', 'pa-trainers', `<span class="pa-chip">${admins.length} ${admins.length === 1 ? 'login' : 'logins'}</span>${chip(sus(admins), 'suspended', 'bad')}`,
+            ['Admin', 'Account', 'Actions'], admins.map(u => `<tr>${who(u)}<td>${paAccountPill(u)}</td><td class="mc-actions"><div class="pa-acts">${paAccountBtns(u)}</div></td></tr>`).join(''), false) : '');   // (an admin opens every Suite, so there is nothing to grant)
 }
 // typing in a search box waits a moment before the list is drawn again (it used to redraw on every letter)
-let __paSearchTimer = null, __usersSearchTimer = null;
+let __paSearchTimer = null;
 function paSearchSoon() { clearTimeout(__paSearchTimer); __paSearchTimer = setTimeout(renderProgramAccess, 200); }
-function usersSearchSoon() { clearTimeout(__usersSearchTimer); __usersSearchTimer = setTimeout(() => {
-    const had = document.activeElement && document.activeElement.id === 'users-search';
-    renderUsersList();
-    const i = document.getElementById('users-search'); if (had && i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
-}, 200); }
-window.paSearchSoon = paSearchSoon; window.usersSearchSoon = usersSearchSoon;
+window.paSearchSoon = paSearchSoon;
 const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)
 async function paFtSweep() {
@@ -2703,46 +2135,60 @@ async function usersRevokedSweep() {
     if (btn) btn.disabled = false;
 }
 window.usersRevokedSweep = usersRevokedSweep;
-// "Grant Access" (the Master Account only; functions/api/topics.js GRANT): a pop-up with every paid Suite, to tick and open without a payment
+// The pop-up of one trainee's Suites: what they have, with the ways to change each one, and (the Master Account only; functions/api/topics.js
+// GRANT) the other paid Suites, to tick and open without a payment.
+function paSuitesHtml(u) {
+    const boss = paBoss(), owned = paOwned(u), has = new Set(owned.map(x => x.key));
+    const btn = (cls, label, key, action) => `<button type="button" class="${cls}" onclick="paSet('${escapeHtml(escapeJs(u.username))}','${escapeHtml(escapeJs(key))}','${action}')">${label}</button>`;
+    const acts = (key, st) => st === 'Free' ? '' : st === 'Approved' || st === 'Passed'
+        ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', key, 'MARK_PASSED') : '') + btn('btn-ghost', '⏸ Suspend', key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', key, 'DENY')
+        : paIsSuspended(st) ? btn('btn-primary', '▶ Restore', key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', key, 'DENY')
+        : st === 'Pending' ? btn('btn-primary', 'Approve', key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', key, 'DENY')
+        : boss ? btn('btn-ghost', '↩ Undo revoke', key, 'GRANT') : '';   // (only the Master Account can undo a revoke)
+    // who or what set it: an admin's username, or "PayMongo (auto: pay_…)" for a Suite that unlocked by itself on a confirmed online payment
+    const by = (v) => !v ? '' : `<small title="${escapeHtml(v)}">${/^PayMongo refund/.test(v) ? '↩ refunded online' : /^PayMongo/.test(v) ? '🌐 paid online, unlocked by itself' : /^Promo/.test(v) ? '🎁 promo' : 'by ' + escapeHtml(v)}</small>`;
+    const mine = owned.slice().sort((a, b) => (a.st === 'Free') - (b.st === 'Free') || paName(a.key).localeCompare(paName(b.key)))
+        .map(x => `<li><div><b>${escapeHtml(paName(x.key))}</b> <span class="mc-pill ${paPillClass(x.st)}">${escapeHtml(x.st === 'Denied' ? 'Revoked' : paPillText(x.st))}</span>${by(x.by)}</div><div class="pa-acts">${acts(x.key, x.st)}</div></li>`).join('');
+    const rest = boss && u.status !== 'Suspended' ? __paTopics.filter(t => !PA_HIDDEN.includes(t.key) && !has.has(t.key)).map(t => [t.key, paName(t.key)]).sort((a, b) => a[1].localeCompare(b[1])) : [];
+    return `<h3 id="pa-open-title">${escapeHtml(u.fullName)}</h3>${paCountsHtml(u)}<p class="pa-open-msg" id="pa-open-msg" role="status"></p>
+        ${rest.length ? `<h4>Grant Access</h4><p>Tick the Suites to give them. They open at once, without a payment.</p>
+            <input type="search" id="pa-open-find" placeholder="Search Suites" aria-label="Search Suites" oninput="paOpenFind(this.value)">
+            <div class="pa-open-list">${rest.map(([k, n]) => `<label><input type="checkbox" value="${escapeHtml(k)}"><span>${escapeHtml(n)}</span></label>`).join('')}</div>` : ''}
+        <h4>Suites they have</h4><ul class="pa-open-mine">${mine || '<li>None yet.</li>'}</ul>`;
+}
+function paOpenFind(v) { const q = v.trim().toLowerCase(); document.querySelectorAll('#pa-open-dlg .pa-open-list label').forEach(l => { l.hidden = !!q && !l.textContent.toLowerCase().includes(q); }); }
+const paPerson = (username) => (__usersCache || []).find(x => x.username === username) || { username, fullName: username };
+// the pop-up drawn again, after a change (say: what happened, shown inside it, because a toast would be behind it)
+function paDrawSuites(username, say, bad) {
+    const d = document.getElementById('pa-open-dlg'); if (!d || d.dataset.user !== username) return false;
+    const body = d.querySelector('.pa-open-body'), y = body.scrollTop; body.innerHTML = paSuitesHtml(paPerson(username)); body.scrollTop = y;
+    d.onchange();
+    if (say) { const m = document.getElementById('pa-open-msg'); m.textContent = say; m.classList.toggle('bad', !!bad); body.scrollTop = 0; }
+    return true;
+}
 function paOpenSuite(username) {
-    const u = (__usersCache || []).find(x => x.username === username) || { fullName: username };
-    const had = new Map(__paAccess.filter(a => a.trainee_username === username).map(a => [a.topic_key, a.status]));
-    const list = __paTopics.filter(t => !PA_HIDDEN.includes(t.key) && !['VA FOUNDATIONS', 'FREE UPSKILL PROGRAMS'].includes(t.key))
-        .map(t => ({ key: t.key, name: paName(t.key), st: had.get(t.key) || '' })).sort((a, b) => a.name.localeCompare(b.name));
     const old = document.getElementById('pa-open-dlg'); if (old) old.remove();
-    const d = document.createElement('dialog'); d.id = 'pa-open-dlg'; d.setAttribute('aria-labelledby', 'pa-open-title');
-    d.innerHTML = `<style>#pa-open-dlg{width:min(480px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:#0f1b4d;box-shadow:0 24px 60px rgba(15,27,77,.35)}
-        #pa-open-dlg::backdrop{background:rgba(15,27,77,.5)} #pa-open-dlg form{display:flex;flex-direction:column;max-height:inherit;padding:20px;box-sizing:border-box;gap:12px}
-        #pa-open-dlg h3{margin:0;font-size:20px;font-weight:800} #pa-open-dlg p{margin:0;font-size:14px;font-weight:600;color:#334155;line-height:1.5}
-        #pa-open-dlg input[type=search]{width:100%;box-sizing:border-box;padding:11px 13px;border:1.5px solid #94a3b8;border-radius:10px;font-size:16px;font-weight:600;color:#0f1b4d}
-        .pa-open-list{flex:1 1 auto;min-height:0;overflow:auto;border:1px solid #cbd5e1;border-radius:12px} .pa-open-list label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:700;cursor:pointer}
-        .pa-open-list label:last-child{border-bottom:0} .pa-open-list label[hidden]{display:none} .pa-open-list label.off{color:#64748b;cursor:default} .pa-open-list input{width:18px;height:18px;flex:none;margin:0} .pa-open-list small{margin-left:auto;font-size:12.5px;font-weight:700;white-space:nowrap}
-        .pa-open-foot{display:flex;justify-content:flex-end;gap:10px} .pa-open-foot button{width:auto;margin:0;padding:11px 20px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer} .pa-open-foot button:disabled{opacity:.5;cursor:default}</style>
-        <form method="dialog"><h3 id="pa-open-title">Grant Access: ${escapeHtml(u.fullName)}</h3><p>Tick the Suites to give them. They open at once, without a payment.</p>
-        <input type="search" placeholder="Search Suites" aria-label="Search Suites">
-        <div class="pa-open-list">${list.map(s => { const off = paIsSuspended(s.st) ? 'Suspended' : s.st === 'Approved' || s.st === 'Passed' ? 'Already open' : '';
-            return `<label${off ? ' class="off"' : ''}><input type="checkbox" value="${escapeHtml(s.key)}"${off ? ' disabled' : ''}><span>${escapeHtml(s.name)}</span>${off || s.st === 'Denied' ? `<small>${off || 'Revoked before'}</small>` : ''}</label>`; }).join('')}</div>
-        <div class="pa-open-foot"><button type="button" class="btn-ghost" data-close>Cancel</button><button type="submit" class="btn-primary" disabled>Grant Access</button></div></form>`;
+    const d = document.createElement('dialog'); d.id = 'pa-open-dlg'; d.dataset.user = username; d.setAttribute('aria-labelledby', 'pa-open-title');
+    d.innerHTML = '<form><div class="pa-open-body"></div><div class="pa-open-foot"><button type="button" class="btn-ghost" data-close>Close</button><button type="submit" class="btn-primary">Grant Access</button></div></form>';
     document.body.appendChild(d);
     const go = d.querySelector('[type=submit]'), ticked = () => [...d.querySelectorAll('.pa-open-list input:checked')];
-    d.querySelector('[type=search]').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); d.querySelectorAll('.pa-open-list label').forEach(l => { l.hidden = !!q && !l.textContent.toLowerCase().includes(q); }); };
-    d.querySelector('[type=search]').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };   // (Enter in the search never opens anything)
-    d.onchange = () => { const n = ticked().length; go.disabled = !n; go.textContent = n > 1 ? `Grant ${n} Suites` : 'Grant Access'; };
-    d.querySelector('[data-close]').onclick = () => d.close();
-    d.onclick = (e) => { if (e.target === d) d.close(); };
+    d.onchange = () => { const n = ticked().length; go.hidden = !d.querySelector('.pa-open-list'); go.disabled = !n; go.textContent = n > 1 ? `Grant ${n} Suites` : 'Grant Access'; };
+    d.onkeydown = (e) => { if (e.key === 'Enter' && e.target.id === 'pa-open-find') e.preventDefault(); };   // (Enter in the search never opens anything)
+    d.onclick = (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); };
     d.onclose = () => d.remove();
     d.querySelector('form').onsubmit = async (e) => {
         e.preventDefault(); const picks = ticked(); if (!picks.length || go.disabled) return;
         go.disabled = true; go.textContent = 'Granting…';
-        const opened = [];
+        const opened = []; let failed = '';
         try { for (const p of picks) { await postJson('/api/topics', { action: 'GRANT', topicKey: p.value, traineeUsername: username }); opened.push(paName(p.value)); } }
-        catch (err) { showToast(err.message, 'error'); }
-        if (opened.length) showToast(`Access granted to ${u.fullName}: ${opened.join(', ')}.`, 'success');
-        d.close(); loadProgramAccess();
+        catch (err) { failed = err.message; }
+        await window.loadProgramAccess();
+        paDrawSuites(username, [opened.length ? `Access granted: ${opened.join(', ')}.` : '', failed].filter(Boolean).join(' '), !!failed);
     };
+    paDrawSuites(username);
     d.showModal();
 }
-window.paOpenSuite = paOpenSuite;
+window.paOpenSuite = paOpenSuite; window.paOpenFind = paOpenFind;
 async function paSet(username, topicKey, action) {
     const name = paName(topicKey);
     if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nA revoked Suite opens again only with a new payment, or if the Master Account opens it.`)) return;
@@ -2750,10 +2196,10 @@ async function paSet(username, topicKey, action) {
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });
         const ft = r && r.ft;
-        showToast((PA_DONE[action] || 'Saved.') + (ft && ft.blocked && ft.blocked.length ? ' They are off the Legal VA Foundational Suite sheets.' : ft && ft.unblocked && ft.unblocked.length ? ' They are back on the Legal VA Foundational Suite sheets.' : ''), 'success');
-        if (ft && ft.error) showToast('Legal VA Foundational Suite wasn’t told: ' + ft.error, 'error');
-        loadProgramAccess();
-    } catch (e) { showToast(e.message, 'error'); }
+        const done = (PA_DONE[action] || 'Saved.') + (ft && ft.blocked && ft.blocked.length ? ' They are off the Legal VA Foundational Suite sheets.' : ft && ft.unblocked && ft.unblocked.length ? ' They are back on the Legal VA Foundational Suite sheets.' : ''), warn = ft && ft.error ? ' Legal VA Foundational Suite wasn’t told: ' + ft.error : '';
+        await window.loadProgramAccess();
+        if (!paDrawSuites(username, done + warn, !!warn)) { showToast(done, 'success'); if (warn) showToast(warn.trim(), 'error'); }
+    } catch (e) { if (!paDrawSuites(username, e.message, true)) showToast(e.message, 'error'); }
 }
 // 🔑 Program Access & Requests in the menu (one entry for the one panel) opens Program Access, scrolled to the requests when any are waiting
 function openAccessRequests() {
