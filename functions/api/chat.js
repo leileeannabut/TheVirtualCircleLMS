@@ -321,8 +321,8 @@ export async function onRequestGet({ request, env }) {
         const url = new URL(request.url), s = auth.session;
         if (url.searchParams.get('view') === 'waiting') {
             if (s.userType !== 'Admin') return json({ success: false, error: 'The Chat Inbox is for the team.' }, 403, noCache);
-            const w = await env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads WHERE status = 'human' AND agent IS NULL`).first();
-            const u = await env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads t WHERE t.status = 'human' AND t.agent IS NOT NULL AND EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id = t.id AND m.role = 'user' AND m.id > t.admin_seen)`).first();
+            const [w, u] = await Promise.all([env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads WHERE status = 'human' AND agent IS NULL`).first(),
+                env.TRAINING_DB.prepare(`SELECT COUNT(*) AS n FROM chat_threads t WHERE t.status = 'human' AND t.agent IS NOT NULL AND EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id = t.id AND m.role = 'user' AND m.id > t.admin_seen)`).first()]);
             return json({ success: true, waiting: Number(w.n) || 0, unread: Number(u.n) || 0 }, 200, noCache);
         }
         if (url.searchParams.get('view') === 'inbox') return s.userType === 'Admin' ? inboxGet(env, url) : json({ success: false, error: 'The Chat Inbox is for the team.' }, 403, noCache);

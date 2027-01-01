@@ -1,6 +1,6 @@
 import { lessonUnlocked, lessonSlug, lessonTrack, packName, packLesson, packUnlocked, markPacks } from './_paywall.js';
 import { withRange } from './_range.js';
-import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
+import { requireSession, getCookie, verifySessionToken, hardenSessionSecret, getSiteState, sessionEnded, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie, isSessionHeartbeatAlive, doorOpen, doorKnock, isDoorPath, missingPage } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
 // The Simulators are for signed-in Virtual Circle people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
@@ -31,16 +31,19 @@ const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
 // a revoked account get the sign-in page.
 const ADMIN_SIGN_IN = /^\/admin-login(\.html)?\/?$/i;
 const FRONT_DOORS = [/^\/trainee-login(\.html)?\/?$/i, ADMIN_SIGN_IN];
-async function signedInPerson(request, env) {
+async function signedInPerson({ request, env, waitUntil }) {
     const session = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET);
     if (!session) return null;
     // (🔐 a session from before the @example.com Google rule, or without it: the sign-in page, to sign in with Google)
     if (!sessionGoogleOk(env, session)) return null;
-    // (asked together: one trip's wait, not three)
-    const [state, ended, u] = await Promise.all([getSiteState(env.DB), sessionEnded(env.DB, session),
+    // (asked together: one trip's wait, not four)
+    const [state, ended, alive, u] = await Promise.all([getSiteState(env.DB), sessionEnded(env.DB, session),
+        isSessionHeartbeatAlive(env.DB, session.username).catch(() => false),
         session.username === 'MASTERLEI' ? { status: 'Approved' } : env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first()]);
     if (state.locked || ended || !u || u.status !== 'Approved') return null;
-    await upsertSessionHeartbeat(env.DB, { username: session.username, fullName: session.fullName || session.username, batchId: session.batchId, userType: session.userType });
+    // (the page waits for this only after a long time away, when its own requests would find the session asleep)
+    const beat = upsertSessionHeartbeat(env.DB, { username: session.username, fullName: session.fullName || session.username, batchId: session.batchId, userType: session.userType });
+    if (alive && typeof waitUntil === 'function') waitUntil(beat.catch(() => {})); else await beat;
     return session;
 }
 
@@ -106,7 +109,7 @@ export async function onRequest(context) {
 }
 
 async function gate(context) {
-    const { request, env, next } = context;
+    const { request, env, next } = context, at = { request, env, waitUntil: context.waitUntil && ((p) => context.waitUntil(p)) };
     // The path every gate below matches: percent-decoded and with repeated slashes collapsed, so /%61ttendance-sync.gs,
     // /attendance-sync%2egs and //attendance-sync.gs are the same page as /attendance-sync.gs (the host serves them all).
     const rawPath = new URL(request.url).pathname;
@@ -122,7 +125,7 @@ async function gate(context) {
     if (request.method === 'GET' && FRONT_DOORS.some((re) => re.test(path)) && !new URL(request.url).searchParams.has('stay')) {
         try {
             // A trainee who wants to sign in as an admin must see the admin sign-in, so only an admin is sent on from it.
-            const person = await signedInPerson(request, env);
+            const person = await signedInPerson(at);
             const adminDoor = ADMIN_SIGN_IN.test(path);
             // back to the page that sent them here (a simulator a course opened), else Virtual Circle Training Hub
             // (only a path on this site: the browser drops tabs and line breaks from an address, so '/<TAB>/evil' would be
@@ -145,7 +148,7 @@ async function gate(context) {
     }
     if (request.method === 'GET' && MEMBER_PAGES.some((re) => re.test(path))) {
         let who = null;
-        try { who = await signedInPerson(request, env); } catch (e) { /* any trouble: show the page as usual */ }
+        try { who = await signedInPerson(at); } catch (e) { /* any trouble: show the page as usual */ }
         if (!who) return new Response(null, { status: 302, headers: { Location: '/trainee-login.html?next=' + encodeURIComponent(path), 'Cache-Control': 'no-store' } });
         // 💳 a lesson of a training that isn't unlocked for this subscriber yet (_paywall.js): not served
         const slug = lessonSlug(path);

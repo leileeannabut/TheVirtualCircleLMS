@@ -17,6 +17,15 @@ export function wholePage(request) {
     return new Request(request, { headers: h });
 }
 
+// /programs.html is kept at /programs: the host sends the browser on to it, but only after the sign-in was checked, and the check was then made
+// again for the short address. Someone signed in is sent on first, and their browser remembers it for a day. null: nothing to send on.
+export function shortAddress(request) {
+    if (request.method !== 'GET' || !/(?:^|;\s*)tvc_session=/.test(request.headers.get('cookie') || '')) return null;
+    const u = new URL(request.url);
+    if (!/^\/[\w\-]+(\/[\w\-]+)*\.html$/.test(u.pathname) || u.searchParams.has('ticket')) return null;
+    return new Response(null, { status: 307, headers: { Location: u.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') + u.search, 'Cache-Control': 'private, max-age=86400' } });
+}
+
 // A page's link to one of this site's files, with its fingerprint; null: leave it as it is.
 export function withVersion(link, page, versions) {
     let u; try { u = new URL(link, page); } catch (e) { return null; }

@@ -561,7 +561,7 @@
     scaleStage();
 
     if (!slug) { $('dk-stage').innerHTML = '<div class="dk-empty">No deck chosen. Open one from All decks.</div>'; $('dk-name').textContent = 'Training Decks'; return; }
-    fetch(`/decks/data/${slug}.json`, { credentials: 'include' })
+    (window.EARLY_DECK || fetch(`/decks/data/${slug}.json`, { credentials: 'include' }))
         .then((r) => { if (!r.ok) throw new Error(r.status === 403 ? 'locked' : r.status); return r.json(); })
         .then((d) => {
             deck = d;

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Training Deck · The Virtual Circle</title>
+<script>   // (the lesson asked for at once, with the page's own files and not after them: deck.js uses it)
+(function () { var d = (new URLSearchParams(location.search).get('d') || '').replace(/[^a-z0-9-]/gi, ''); if (d) { window.EARLY_DECK = fetch('/decks/data/' + d + '.json', { credentials: 'include' }); window.EARLY_DECK.catch(function () {}); } })();
+</script>
 <link rel="icon" type="image/png" href="/img/virtual-circle-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

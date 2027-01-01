@@ -118,12 +118,13 @@
     }
     const say = (id, text, good) => { const el = document.getElementById(id); if (el) { el.textContent = text; el.className = 'ul-msg ' + (good ? 'good' : 'bad'); } };
 
-    async function load() {
+    const ask = () => fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then((x) => x.json());
+    async function load(asked) {
         const box = document.getElementById('unlocks-panel');
         if (!box) return;
         try {
             const [r, idx] = await Promise.all([
-                fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()),
+                asked && asked.then ? asked : ask(),
                 lessons.length ? lessons : window.lessonIndexOnce()
             ]);
             if (!r || !r.success) throw new Error((r && r.error) || 'Could not load payments and unlocks.');
@@ -157,9 +158,9 @@
     function boot() {
         if (!document.getElementById('unlocks-panel')) return;
         const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-        // load with the Program Access tab (app.js loadProgramAccess), after the users list it names people from
+        // load with the Program Access tab (app.js loadProgramAccess): asked for beside it, drawn after the users list it names people from
         const orig = window.loadProgramAccess;
-        if (typeof orig === 'function') window.loadProgramAccess = async function () { const r = await orig.apply(this, arguments); load(); return r; };
+        if (typeof orig === 'function') window.loadProgramAccess = async function () { const asked = ask(); asked.catch(() => {}); const r = await orig.apply(this, arguments); load(asked); return r; };
         window.loadUnlocks = load;
         const pane = document.getElementById('admin-dash-program-access'); if (pane && pane.classList.contains('active')) load();   // (opened straight from its link, before this ran)
     }

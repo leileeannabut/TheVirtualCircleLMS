@@ -4,12 +4,17 @@
 // one, and only one runs at a time.
 import site from '../.wrangler/pages-functions/index.js';
 import versions from '../.wrangler/asset-versions.js';
-import { keepFiles, wholePage } from '../functions/_keep.js';
+import { keepFiles, wholePage, shortAddress } from '../functions/_keep.js';
+import { lazyTables } from '../functions/_lazy-tables.js';
 import { maybeTick } from '../functions/_growth-tick.js';
 import { hardenSessionSecret } from '../functions/_utils.js';
 
 export default {
-    fetch: async (request, env, ctx) => keepFiles(request, await site.fetch(wholePage(request), env, ctx), versions),   // (⏱ what the browser may keep)
+    fetch: async (request, env, ctx) => {
+        const onto = shortAddress(request); if (onto) return onto;
+        const later = (p) => ctx.waitUntil(p), own = { ...env, DB: lazyTables(env.DB, 'DB', later), TRAINING_DB: lazyTables(env.TRAINING_DB, 'TRAINING_DB', later) };   // (⏱ no waiting for table set-up: _lazy-tables.js)
+        return keepFiles(request, await site.fetch(wholePage(request), own, ctx), versions);   // (⏱ what the browser may keep)
+    },
     async scheduled(event, env) {
         await hardenSessionSecret(env);   // (as _middleware.js does: the emails' unsubscribe links are signed with it)
         const out = await maybeTick(env, { by: 'cron', minMinutes: 5 });

@@ -34,16 +34,18 @@ const pub = (r) => ({ code: r.code, name: r.full_name, suite: SUITE_NAMES[r.topi
 export async function issueFor(env, username) {
     const db = env.TRAINING_DB;
     await ensureCertificatesTable(db);
-    const passed = (await db.prepare(`SELECT a.topic_key, a.decided_at, t.name FROM trainee_topic_access a
-        LEFT JOIN topics t ON t.key = a.topic_key WHERE a.trainee_username = ? AND a.status = 'Passed'`).bind(username).all()).results || [];
-    const byChecks = await completedSuites(db, username);
+    const all = async () => (await db.prepare(`SELECT * FROM certificates WHERE username = ? ORDER BY issued_at, suite_name`).bind(username).all()).results || [];
+    // (asked together: one trip's wait, not three)
+    const [done, byChecks, kept] = await Promise.all([db.prepare(`SELECT a.topic_key, a.decided_at, t.name FROM trainee_topic_access a
+        LEFT JOIN topics t ON t.key = a.topic_key WHERE a.trainee_username = ? AND a.status = 'Passed'`).bind(username).all(), completedSuites(db, username), all()]);
+    const passed = done.results || []; let rows = kept;
     for (const p of passed) byChecks.delete(p.topic_key);
     if (byChecks.size) {
         const access = new Map(((await db.prepare(`SELECT topic_key, status FROM trainee_topic_access WHERE trainee_username = ?`).bind(username).all()).results || []).map(r => [r.topic_key, String(r.status)]));
         for (const [key, at] of byChecks) if (!/^(Denied|Suspended)/.test(access.get(key) || '')) passed.push({ topic_key: key, decided_at: at, name: SUITE_NAMES[key] });
     }
     if (passed.length) {
-        const have = new Set(((await db.prepare(`SELECT topic_key FROM certificates WHERE username = ?`).bind(username).all()).results || []).map(r => r.topic_key));
+        const have = new Set(kept.map(r => r.topic_key));
         const todo = passed.filter(p => !have.has(p.topic_key));
         if (todo.length) {
             const user = await env.DB.prepare(`SELECT first_name, mi, last_name, suffix FROM users WHERE username = ?`).bind(username).first();
@@ -58,9 +60,9 @@ export async function issueFor(env, username) {
                     } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; if (/username/i.test(String(e.message))) break; }
                 }
             }
+            rows = await all();
         }
     }
-    const rows = (await db.prepare(`SELECT * FROM certificates WHERE username = ? ORDER BY issued_at, suite_name`).bind(username).all()).results || [];
     return rows.map(pub);
 }
 

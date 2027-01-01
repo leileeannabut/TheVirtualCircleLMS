@@ -41,25 +41,30 @@ export async function onRequestPost({ request, env }) {
         return json({ success: false, error: googleNeededMessage(env), code: 'GOOGLE_REQUIRED' }, 401);
     }
 
+    const db = env.DB;
+    // (the three questions are asked together, one trip's wait instead of three; each answer is still weighed in this order)
+    const asked = [sessionEnded(db, session),
+        session.username === MASTER_USERNAME ? null : db.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first(),
+        db.prepare(`SELECT 1 AS ok FROM heartbeats WHERE username = ? AND datetime(last_seen) >= datetime('now', ?)`).bind(session.username, `-${SESSION_IDLE_SECONDS} seconds`).first().catch(() => null)];
+    asked.forEach((p) => p && p.catch(() => {}));
+
     // Signed out, or the password changed since: a tab left open can't bring that sign-in back.
-    if (await sessionEnded(env.DB, session)) {
+    if (await asked[0]) {
         return json({ success: false, error: 'Session expired.', code: 'SESSION_EXPIRED' }, 401);
     }
 
     // The Master Account has no users row by design (login.js): skip the
     // revocation check for it, as requireSession, me.js and _middleware.js do.
     if (session.username !== MASTER_USERNAME) {
-        const liveUser = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first();
+        const liveUser = await asked[1];
         if (!liveUser || liveUser.status !== 'Approved') {
             return json({ success: false, error: 'Your access has been revoked.', code: 'ACCESS_REVOKED' }, 401);
         }
     }
 
-    const db = env.DB;
     // 🔓 8 hours with no activity ends a session (SESSION_IDLE_SECONDS): a tab that comes back after that can't bring it
     // back with a beat. A sign-in younger than that is good with no row yet (the first beat after logging in).
-    const row = await db.prepare(`SELECT 1 AS ok FROM heartbeats WHERE username = ? AND datetime(last_seen) >= datetime('now', ?)`)
-        .bind(session.username, `-${SESSION_IDLE_SECONDS} seconds`).first().catch(() => null);
+    const row = await asked[2];
     const fresh = Number(session.iat) && (Date.now() / 1000 - Number(session.iat)) < SESSION_IDLE_SECONDS;
     if (!row && !fresh) return json({ success: false, error: 'Session expired.', code: 'SESSION_EXPIRED' }, 401);
     let body;

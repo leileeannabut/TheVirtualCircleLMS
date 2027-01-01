@@ -229,7 +229,7 @@
     }
     async function loadPromo() {
         try { const d = await (await fetch('/api/promo?view=admin', { credentials: 'include', cache: 'no-store' })).json(); promo = d && d.success ? d : null; } catch (e) { promo = null; }
-        if (tab === 'promo') render();
+        if (tab === 'promo' && data) render();
     }
     window.fiStopSale = async (item) => {
         if (!confirm('End this sale now? The regular price is charged from this moment.')) return;
@@ -445,6 +445,7 @@
     async function load() {
         const box = document.getElementById('finance-panel');
         if (!box) return;
+        loadPromo();   // (beside the ledger, not after it)
         try {
             const [r, t, idx] = await Promise.all([
                 fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then(async (x) => ({ ...(await x.json().catch(() => ({ success: false, error: 'Finance could not load.' }))), status: x.status })),
@@ -458,7 +459,7 @@
             if (idx) lessons = (Array.isArray(idx) ? idx : []).slice().sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
             data = r;
             const bd = document.getElementById('fin-pending-badge'); if (bd) bd.textContent = data.summary && data.summary.pending ? data.summary.pending : '';
-            render(); loadPromo();
+            render();
         } catch (e) { box.innerHTML = '<p class="fi-msg bad" role="alert">Finance could not load just now. ' + esc(e.message) + '</p><p><button type="button" class="fi-btn gold" onclick="fiReload()">Try again</button></p>'; }
     }
     const badge = () => fetch('/api/payments?view=ledger', { credentials: 'include', cache: 'no-store' }).then((x) => x.json()).then((r) => {

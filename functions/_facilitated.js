@@ -39,8 +39,8 @@ export function calendarLink(s) {
 // ---------- places nobody answered or paid for in time go back on the calendar (never one with a payment being checked)
 export async function sweepSessions(db, now = Date.now()) {
     const day = manilaToday(now), hour = new Date(now + 8 * 3600e3).getUTCHours();
-    await db.prepare(`UPDATE facilitated_sessions SET status = 'Expired' WHERE status = 'Requested' AND (day < ? OR (day = ? AND hour <= ?))`).bind(day, day, hour).run();
-    const { results } = await db.prepare(`SELECT id FROM facilitated_sessions WHERE status = 'Accepted' AND pay_by <= ?`).bind(new Date(now).toISOString()).all();
+    const [, { results }] = await Promise.all([db.prepare(`UPDATE facilitated_sessions SET status = 'Expired' WHERE status = 'Requested' AND (day < ? OR (day = ? AND hour <= ?))`).bind(day, day, hour).run(),
+        db.prepare(`SELECT id FROM facilitated_sessions WHERE status = 'Accepted' AND pay_by <= ?`).bind(new Date(now).toISOString()).all()]);
     for (const r of results || []) if (!(await paymentOf(db, r.id))) await db.prepare(`UPDATE facilitated_sessions SET status = 'Expired' WHERE id = ? AND status = 'Accepted'`).bind(r.id).run();
 }
 // the live payment for a session ('Submitted' or 'Verified'), if there is one

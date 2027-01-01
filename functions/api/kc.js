@@ -47,8 +47,8 @@ export function bankOf(slug) {
     return b && Array.isArray(b.questions) && b.questions.length ? b : null;
 }
 async function mineOf(db, username, slug) {
-    const r = await db.prepare(`SELECT COUNT(*) AS attempts, MAX(score) AS best, MAX(passed) AS passed FROM kc_attempts WHERE username = ? AND slug = ?`).bind(username, slug).first();
-    const last = await db.prepare(`SELECT score, passed, created_at FROM kc_attempts WHERE username = ? AND slug = ? ORDER BY id DESC LIMIT 1`).bind(username, slug).first();
+    const [r, last] = await Promise.all([db.prepare(`SELECT COUNT(*) AS attempts, MAX(score) AS best, MAX(passed) AS passed FROM kc_attempts WHERE username = ? AND slug = ?`).bind(username, slug).first(),
+        db.prepare(`SELECT score, passed, created_at FROM kc_attempts WHERE username = ? AND slug = ? ORDER BY id DESC LIMIT 1`).bind(username, slug).first()]);
     return { attempts: Number(r && r.attempts) || 0, best: r && r.best != null ? Number(r.best) : null, passed: !!(r && r.passed), last: last || null };
 }
 // → { session, bank } | { response }
@@ -69,10 +69,11 @@ export async function onRequestGet({ request, env }) {
         if (g.response) return g.response;
         await ensureKcTable(env.TRAINING_DB);
         // (its questions seen is the lesson used, for the one free lesson: _niche.js)
-        if (g.session.userType === 'Trainee') await recordLessonOpen(env, g.session.username, slug).catch(() => false);
+        const trainee = g.session.userType === 'Trainee';
+        const [mine] = await Promise.all([trainee ? mineOf(env.TRAINING_DB, g.session.username, slug) : null, trainee ? recordLessonOpen(env, g.session.username, slug).catch(() => false) : null]);
         const questions = shuffled(g.bank.questions).map((q) => ({ id: q.id, q: q.q, options: shuffled(q.options.map((text, i) => ({ id: i, text }))) }));
         return json({ success: true, slug, title: g.bank.title || '', pass: g.bank.pass || DEFAULT_PASS, total: questions.length, questions,
-            mine: g.session.userType === 'Trainee' ? await mineOf(env.TRAINING_DB, g.session.username, slug) : null, admin: g.session.userType === 'Admin' }, 200, noCache);
+            mine, admin: g.session.userType === 'Admin' }, 200, noCache);
     } catch (e) { return json({ success: false, error: e.message }, 500, noCache); }
 }
 

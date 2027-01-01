@@ -337,12 +337,12 @@
             <div class="mc-pane" id="admin-dash-program-access">
                 <div id="unlocks-panel"></div>
                 <div id="access-requests-list"></div>
-                <input type="text" id="pa-search" placeholder="Search name, username or email" aria-label="Search members" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
+                <input type="search" id="pa-search" name="find-member" placeholder="Search name, username or email" aria-label="Search members" autocomplete="off" data-1p-ignore data-lpignore="true" readonly onfocus="this.readOnly=false;this.dataset.used=1" oninput="paSearchSoon()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">
                 <div id="program-access-list"></div>
                 <details class="pa-tidy"><summary>Clean up revoked trainees</summary>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
                     <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Wipe revoked trainees from every program</button>
-                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder (or downloaded), then deleted.</span>
+                    <span style="font-size:15px;font-weight:600;color:#0f1b4d;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every sheet, ranking and record there. This button does the same for anyone revoked <b>before</b> that: their records are filed to the records folder if Google Drive is connected, then deleted.</span>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
                     <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m19.5 3.5-7 7"/><path d="M9.6 9.6 14.4 14.4 11 20.5c-3.5-.6-6.4-3.5-7-7z"/><path d="M6 17.5l2.5-2.5"/></svg>Clear revoked trainees from every program's records</button>
@@ -374,7 +374,7 @@
                     <div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Admin password check: does every platform accept it?</div>
                     <p style="font-size:14px;font-weight:600;color:#0f1b4d;margin:4px 0 10px;line-height:1.5;">Type the admin password once; each platform is asked whether it accepts it, so you can see which has a different MASTER_ADMIN_PASSWORD. Nothing is stored.</p>
                     <form id="pw-check-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;" autocomplete="off">
-                        <input type="password" id="pw-check-input" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font-size:15px;font-weight:600;">
+                        <input type="text" name="username" autocomplete="username" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;"><input type="password" id="pw-check-input" autocomplete="current-password" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font-size:15px;font-weight:600;">
                         <button type="submit" class="btn-primary" id="pw-check-btn" style="padding:10px 16px;border-radius:10px;font-weight:800;">Check every platform →</button>
                     </form>
                     <div id="pw-check-out" style="margin-top:12px;"></div>
@@ -579,8 +579,8 @@
         <div id="lock-locked-by">Locked by an administrator</div>
         <p class="mono" style="font-size:11px; color:#334155; margin-bottom:20px;">Enter the system administrator's credentials to resume access.</p>
         <div style="width:300px;">
-            <input type="text" id="unlock-user" placeholder="Username" style="width:100%;padding:10px;margin-bottom:8px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f1b4d;">
-            <input type="password" id="unlock-pass" placeholder="Password" style="width:100%;padding:10px;margin-bottom:12px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f1b4d;">
+            <input type="text" id="unlock-user" autocomplete="username" placeholder="Username" style="width:100%;padding:10px;margin-bottom:8px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f1b4d;">
+            <input type="password" id="unlock-pass" autocomplete="current-password" placeholder="Password" style="width:100%;padding:10px;margin-bottom:12px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f1b4d;">
             <div id="unlock-error" style="display:none;color:#f87171;font-size:11px;margin-bottom:8px;">Invalid credentials.</div>
             <button class="btn-primary" style="width:100%;padding:10px;border-radius:6px;" onclick="attemptUnlock()">Unlock Page</button>
         </div>

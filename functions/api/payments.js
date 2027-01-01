@@ -340,12 +340,12 @@ async function settingsOf(db, full) {
 }
 // what each item costs right now (a running sale included, functions/_sales.js); regular: the prices as Financials sets them
 export async function pricesOf(db, { regular } = {}) {
-    const { results } = await db.prepare(`SELECT * FROM prices`).all();
+    const [{ results }, sales] = await Promise.all([db.prepare(`SELECT * FROM prices`).all(), regular ? null : salesOf(db)]);
     // an original price shows only when it is above the price (a discount)
     const was = (now, before) => before && now && before > now ? before : null;
     const list = Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
     if (!list.session) list.session = { php: SESSION_FEE_PHP, usd: null, phpWas: null, usdWas: null };   // (the facilitated session's fee)
-    return regular ? list : withSales(list, await salesOf(db));
+    return regular ? list : withSales(list, sales);
 }
 
 // 📒 the day a stored UTC time falls on in Manila ('2026-12-18 17:30:00' → '2026-12-19'): the business runs on Manila time, so
@@ -416,23 +416,25 @@ export async function onRequestGet({ request, env }) {
         settings.online = onlineEnabled(env);   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js): off until switched on
         const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
         const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
-        if (isMaster(me)) out.sales = await salesOf(db);
-        if (new URL(request.url).searchParams.get('view') === 'ledger') {
-            if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
-            const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
+        const ledger = new URL(request.url).searchParams.get('view') === 'ledger';
+        if (ledger && !isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
+        if (isMaster(me) && !ledger) out.sales = await salesOf(db);
+        if (ledger) {
+            // (asked together: one trip's wait, not five)
+            const [sales, { results }, back, rc, fl] = await Promise.all([salesOf(db), db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all(),
+                db.prepare(`SELECT payment_id, refunded FROM paymongo_refunds WHERE refunded > 0`).all().catch(() => ({ results: [] })),   // (PayMongo never used: no refunds table)
+                db.prepare(`SELECT payment_id FROM payment_receipts`).all(), db.prepare(`SELECT * FROM payment_flags WHERE rejections > 0 OR blocked = 1`).all()]);
+            out.sales = sales;
             out.ledger = results || [];
             // ↩ money that went back on an online payment that is still Verified (a part refund in PayMongo): shown on its row and
             // taken off the revenue, so the totals are what was really kept
-            try {
-                const back = await db.prepare(`SELECT payment_id, refunded FROM paymongo_refunds WHERE refunded > 0`).all();
+            {
                 const by = Object.fromEntries((back.results || []).map((x) => [String(x.payment_id), Number(x.refunded) || 0]));
                 for (const p of out.ledger) if (p.reference && (p.checkout || /^PayMongo/.test(p.method || '')) && by[p.reference]) p.refunded_part = Math.min(by[p.reference], Number(p.amount) || 0);
-            } catch (e) { /* PayMongo never used: no refunds table */ }
+            }
             out.summary = summarize(out.ledger);
             out.duplicates = ledgerDuplicates(out.ledger);
-            const rc = await db.prepare(`SELECT payment_id FROM payment_receipts`).all();
             out.receipts = (rc.results || []).map((r) => r.payment_id);
-            const fl = await db.prepare(`SELECT * FROM payment_flags WHERE rejections > 0 OR blocked = 1`).all();
             out.flags = Object.fromEntries((fl.results || []).map((f) => [f.username, { rejections: f.rejections, blocked: !!f.blocked, lastReason: f.last_reason || '' }]));
         }
         return json(out, 200, noCache);

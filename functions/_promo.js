@@ -52,8 +52,8 @@ export async function launchState(db) {
     const t = Date.parse(start), exact = Date.parse((kept.promo_ends || ''));
     const endsAt = Number.isFinite(t) ? new Date(exact > t ? exact : t + days * 86400000).toISOString() : null;
     const picked = (kept.promo_item || ''), item = launchable(picked) ? picked : null;
-    const named = item ? await db.prepare(`SELECT name FROM topics WHERE key = ?`).bind(item.slice(6)).first().catch(() => null) : null;
-    const c = await db.prepare(`SELECT COUNT(*) AS n FROM promo_claims WHERE item = ?`).bind(item || '').first();
+    const [named, c] = await Promise.all([item ? db.prepare(`SELECT name FROM topics WHERE key = ?`).bind(item.slice(6)).first().catch(() => null) : null,
+        db.prepare(`SELECT COUNT(*) AS n FROM promo_claims WHERE item = ?`).bind(item || '').first()]);
     const claimed = (c && c.n) || 0, left = Math.max(0, slots - claimed);
     const on = !!endsAt && !!named && Date.now() < Date.parse(endsAt) && left > 0;
     return { on, started: !!endsAt, startAt: endsAt ? start : null, endsAt, slots, days, claimed, left, item, name: named ? named.name || item.slice(6) : '' };

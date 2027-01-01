@@ -142,7 +142,7 @@ export async function onRequestPost({ request, env }) {
         try { const ft = await ftBlockRevoked(env, db, job.user, session.username); if (ft.blocked.length) job.gone.ftBlocked = ft.blocked; }
         catch (e) { job.gone.ftBlocked = `not told: ${e.message}`; }
         await logActivity(db, session.username, session.batchId, 'revoke-user',
-            { userId, username: job.user.username, backup: job.backup || 'downloaded by the admin', removed: job.gone, courseIncomplete: job.courseIncomplete });
+            { userId, username: job.user.username, backup: job.backup || 'no copy kept (Drive not connected)', removed: job.gone, courseIncomplete: job.courseIncomplete });
         await db.prepare(`DELETE FROM revoke_jobs WHERE user_id = ?`).bind(String(userId)).run();
         return json({ success: true, done: true, backup: job.backup || null, removed: job.gone, courseIncomplete: job.courseIncomplete });
     } catch (e) {

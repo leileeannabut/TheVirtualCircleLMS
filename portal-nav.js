@@ -236,6 +236,19 @@ const PortalNav = {
         Promise.race([fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => {}), new Promise(r => setTimeout(r, 2500))])
             .then(() => { location.href = '/index.html?stay=1'; });
     },
+    // ⏱ The next page, fetched as soon as the pointer rests on (or a finger touches) a link to it, so it is there when it is pressed. Only
+    // pages whose opening changes nothing (never an /api/ address or a lesson's file). Chrome and Edge do this; others open it as before.
+    READY: /^\/(programs|core|live|facilitated|chat-inbox|monitor|visitors|growth|referrals|feedback-admin|community-admin|community-chat|attendance|blueprint|simulators|simulators\/[\w-]+|decks|decks\/deck)?\/?$/,
+    getReady(href) {
+        let u; try { u = new URL(href, location.href); } catch (e) { return; }
+        const path = u.pathname.replace(/(\/index)?\.html$/, ''), key = path + u.search;
+        if (u.origin !== location.origin || !PortalNav.READY.test(path) || path === location.pathname.replace(/\.html$/, '') || (PortalNav.asked = PortalNav.asked || new Set()).has(key)) return;
+        if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
+        PortalNav.asked.add(key); setTimeout(() => PortalNav.asked.delete(key), 120000);
+        const s = document.createElement('script'); s.type = 'speculationrules';
+        s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [u.pathname + u.search], eagerness: 'immediate' }] });
+        document.head.appendChild(s);
+    },
     closeMenus() {
         document.querySelectorAll('.pn-menu.open').forEach(m => { m.classList.remove('open'); const b = m.previousElementSibling; if (b) b.setAttribute('aria-expanded', 'false'); });
     },
@@ -252,6 +265,12 @@ const PortalNav = {
     }
 };
 document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('.pn-menu')) PortalNav.closeMenus(); });
+(function () {   // (rested on for a moment, not just passed over; a touch or a press at once)
+    let t = 0;
+    const link = (e) => { const a = e.target.closest && e.target.closest('a[href], [data-goes]'); return a && (a.dataset.goes || a.getAttribute('href')); };
+    document.addEventListener('pointerover', (e) => { clearTimeout(t); const to = link(e); if (to) t = setTimeout(() => PortalNav.getReady(to), 80); }, { passive: true });
+    document.addEventListener('pointerdown', (e) => { const to = link(e); if (to) PortalNav.getReady(to); }, { passive: true });
+})();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') PortalNav.closeMenus(); });
 window.addEventListener('resize', () => PortalNav.closeMenus());
 window.addEventListener('scroll', () => PortalNav.closeMenus(), true);

@@ -248,7 +248,9 @@ function mcShared(name, fn) {
 }
 function loadUsersDataOnce() { return mcShared('users', loadUsersData); }
 // The Suites with everyone's access, and the lesson list: several parts of the admin page want them as it opens, one request serves all.
-function topicsOnce(fresh) { if (fresh) delete __mcShared.topics; return mcShared('topics', () => fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then(r => r.json())); }
+function topicsOnce(fresh) { if (fresh) delete __mcShared.topics; return mcShared('topics', () => fetch('/api/topics', { credentials: 'include', cache: 'no-store', signal: inTime() }).then(r => r.json())); }
+// (a request that never comes back gives up after 15 seconds, so a screen can say so and never stays on Loading…)
+function inTime() { return typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined; }
 let __lessonIndex = null;
 function lessonIndexOnce() { return __lessonIndex || (__lessonIndex = fetch('/decks/data/index.json', { credentials: 'include' }).then(r => r.json()).then(l => Array.isArray(l) ? l : []).catch(() => { __lessonIndex = null; return []; })); }
 window.topicsOnce = topicsOnce; window.lessonIndexOnce = lessonIndexOnce;
@@ -327,17 +329,18 @@ async function loadOverviewStats() {
 // =========================================================
 // 3b. REGISTRATIONS & USERS (Master Control: fetch, render, actions)
 // =========================================================
-let __usersCache = [], __revokesChecked = false;
+let __usersCache = [], __revokesChecked = false, __usersFailed = '';
 
 async function loadUsersData() {
+    __usersFailed = 'The member list could not be loaded.';
     try {
-        const res = await fetch('/api/users', { credentials: 'include' });
+        const res = await fetch('/api/users', { credentials: 'include', signal: inTime() });
         const data = await res.json();
         if (!res.ok || data.success === false) {
             showToast((data && data.error) || 'Failed to load user data.', 'error');
             return;
         }
-        __usersCache = Array.isArray(data) ? data : [];
+        __usersCache = Array.isArray(data) ? data : []; __usersFailed = '';
         renderRegistrations();
         if (__paTopics.length && !__paLoading) renderProgramAccess();   // (Members & Access carries the accounts too)
         updateUserStats();
@@ -591,23 +594,15 @@ async function reactivateUser(id) {
 // simulator results, calendaring work and evaluations, and the course's own
 // progress and trainer feedback. The backup comes first and the deleting second —
 // with Google Drive configured the Function files it in the trainees' records folder on Drive
-// itself; without it, it hands the record back here, this downloads it, and only
+// itself; without it, no copy is kept: the admin is told so and asked again, and only
 // then does the second call do the deleting. Scores are not kept behind.
 async function revokeUser(id, name) {
-    if (!confirm(`Permanently revoke ${name}'s account?\n\nEverything of theirs goes with it \u2014 grades, submitted activities, simulator results, drafts, their activity log, and their records in every training program, so they leave every program's records \u2014 after a copy is filed to their records folder. This cannot be undone.`)) return;
+    if (!confirm(`Permanently revoke ${name}'s account?\n\nEverything of theirs goes with it \u2014 grades, submitted activities, simulator results, drafts, their activity log, and their records in every training program, so they leave every program's records \u2014 after a copy is filed to their records folder, if Google Drive is connected. This cannot be undone.`)) return;
     try {
         const first = await revokeStep({ userId: id });
         if (first.needsBackup) {
-            // No Drive configured: this browser is where the only copy comes from,
-            // so it is saved before the account is touched.
-            const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '');
-            const file = `${String(first.name || name).replace(/[\\/:*?"<>|]/g, '')} — records ${stamp}.json`;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([JSON.stringify(first.records, null, 1)], { type: 'application/json' }));
-            a.download = file;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-            if (!confirm(`Their records were downloaded as "${file}".\n\nKeep that file safe (the trainees' records folder) \u2014 it is the only copy once this goes ahead.\n\nDelete everything now?`)) {
+            // No Drive configured: no copy is kept (nothing is downloaded any more), so that is said before the account is touched.
+            if (!confirm(`No copy of ${name}'s records will be kept, because Google Drive is not connected.\n\nDelete everything now? This cannot be undone.`)) {
                 showToast('Nothing was deleted.', 'error');
                 return;
             }
@@ -1814,23 +1809,26 @@ function mcGo(tab) {
 let __paTopics = [], __paAccess = [];
 // 📊 how each trainee is using the platform (functions/api/trainee-usage.js), and the lesson titles to name what they opened
 // (decks/data/index.json, read once a page load): both in the same load as the access list, never one request a person
-let __paUsage = null, __paLessons = null;
+let __paUsage = null, __paLessons = null, __paUsageWait = false;
 let __paLoading = false;
 async function loadProgramAccess(why) {   // ('nav': the panel was only opened, so lists that just arrived will do; anything else asks again)
     const box = document.getElementById('program-access-list');
     if (box && !__paTopics.length) box.innerHTML = '<p class="pa-empty">Loading…</p>';
     __paLoading = true;
     try {
-        const [data, usage] = await Promise.all([topicsOnce(why !== 'nav'),
-            fetch('/api/trainee-usage', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => d && d.success ? d : null).catch(() => null),
-            loadUsersDataOnce()]);
+        // (the members show as soon as they and their Suites are in; what each has been doing fills in when it arrives)
+        __paUsageWait = true;
+        const usage = fetch('/api/trainee-usage', { credentials: 'include', cache: 'no-store', signal: inTime() }).then(r => r.json()).then(d => d && d.success ? d : null).catch(() => null)
+            .then(d => { __paUsage = d; __paUsageWait = false; });
+        const [data] = await Promise.all([topicsOnce(why !== 'nav'), loadUsersDataOnce()]);
         if (!data.success) throw new Error(data.error || 'Could not load program access.');
+        if (__usersFailed && !__usersCache.length) throw new Error(__usersFailed);
         __paTopics = data.topics || []; __paAccess = data.access || [];
-        __paUsage = usage;
         renderProgramAccess();
+        usage.then(renderProgramAccess);
         if (!__paLessons) lessonIndexOnce().then(l => { if (!l.length || __paLessons) return; __paLessons = new Map(l.map(x => [x.slug, x])); renderProgramAccess(); });   // (the lessons' titles: the list does not wait for them)
     } catch (e) {
-        if (box) box.innerHTML = '<p class="pa-empty" style="color:#b91c1c;">' + escapeHtml(e.message) + '</p>';
+        if (box) box.innerHTML = '<p class="pa-empty" style="color:#b91c1c;">' + escapeHtml(/abort|timeout|signal/i.test(e.name + e.message) ? 'The member list is taking too long to answer.' : e.message) + '</p><p><button type="button" class="btn-primary" onclick="loadProgramAccess()">Try again</button></p>';
     } finally { __paLoading = false; }
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
@@ -1892,7 +1890,7 @@ function paIdleMs(u) {
     const t = Date.parse(x.last_active || ''); return isNaN(t) ? Infinity : Math.max(0, paNow() - t);
 }
 function paUsageHtml(u) {
-    if (!__paUsage) return '<div class="pa-usage"><div class="pa-act none">Usage could not be loaded.</div></div>';
+    if (!__paUsage) return `<div class="pa-usage"><div class="pa-act none">${__paUsageWait ? 'Activity is loading…' : 'Usage could not be loaded.'}</div></div>`;
     const x = paUse(u) || {}, now = paNow(), idle = paIdleMs(u);
     const cls = idle === 0 ? 'on' : idle < 3 * PA_DAY ? 'ok' : idle < 14 * PA_DAY ? 'warn' : 'old';
     const joined = u.created_at ? paAgo(u.created_at, now) : '';
@@ -1962,7 +1960,9 @@ function renderProgramAccess() {
     renderAccessRequests();
     const box = document.getElementById('program-access-list');
     if (!box) return;
-    const q = ((document.getElementById('pa-search') || {}).value || '').trim().toLowerCase();
+    // (only what someone typed: the browser's password filler puts the admin's own username in here, which hid everyone else)
+    const find = document.getElementById('pa-search'); if (find && find.value && !find.dataset.used) find.value = '';
+    const q = ((find || {}).value || '').trim().toLowerCase();
     const match = u => !q || [u.fullName, u.username, u.email].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
     // (the Master Account signs in with its own secret and can't be edited, suspended or revoked, so it isn't listed even when a users row exists for it)
@@ -1973,7 +1973,7 @@ function renderProgramAccess() {
         : __paSort === 'idle' ? (a, b) => paIdleMs(b) - paIdleMs(a) || byName(a, b) : byName;
     const trainees = (__paShow === 'idle7' ? allTrainees.filter(idle7) : allTrainees.slice()).sort(order);
     const opt = (v, cur, label) => `<option value="${v}"${v === cur ? ' selected' : ''}>${label}</option>`;
-    const toolbar = `<div class="pa-toolbar"><label class="pa-view">Show <select id="pa-show" onchange="paSetView('show', this.value)">${opt('all', __paShow, 'All trainees')}${opt('idle7', __paShow, `Not active in 7+ days (${allTrainees.filter(idle7).length})`)}</select></label>
+    const toolbar = `<div class="pa-toolbar"><label class="pa-view">Show <select id="pa-show" onchange="paSetView('show', this.value)">${opt('all', __paShow, 'All trainees')}${opt('idle7', __paShow, 'Not active in 7+ days' + (__paUsage ? ` (${allTrainees.filter(idle7).length})` : ''))}</select></label>
         <label class="pa-view">Sort by <select id="pa-sort" onchange="paSetView('sort', this.value)">${opt('name', __paSort, 'Name')}${opt('recent', __paSort, 'Most recently active')}${opt('idle', __paSort, 'Longest not active')}</select></label></div>`;
     if (!trainees.length && !admins.length) { box.innerHTML = toolbar + `<p class="pa-empty">${__paShow === 'idle7' && allTrainees.length ? 'Every trainee was active in the last 7 days.' : q ? 'Nobody matches.' : 'No accounts yet.'}</p>`; return; }
 
@@ -1998,7 +1998,7 @@ function renderProgramAccess() {
     // a long list is drawn a page at first (hundreds of rows at once made this tab slow to open); "Show all" draws the rest
     const first = __paShowAll ? trainees : trainees.slice(0, PA_PAGE);
     box.innerHTML = toolbar
-        + (trainees.length ? section('trainees', '🎓 Trainees', '', `<span class="pa-chip">${trainees.length} ${trainees.length === 1 ? 'trainee' : 'trainees'}</span>${chip(trainees.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(trainees.filter(idle7).length, 'not active in 7+ days', 'warn')}${chip(sus(trainees), 'suspended', 'bad')}`,
+        + (trainees.length ? section('trainees', '🎓 Trainees', '', `<span class="pa-chip">${trainees.length} ${trainees.length === 1 ? 'trainee' : 'trainees'}</span>${chip(trainees.filter(u => paIdleMs(u) === 0).length, 'online now', 'ok')}${chip(__paUsage ? trainees.filter(idle7).length : 0, 'not active in 7+ days', 'warn')}${chip(sus(trainees), 'suspended', 'bad')}`,
             ['Trainee', 'Account', 'Suites', 'Actions'], first.map(row).join(''), true,
             first.length < trainees.length ? `<p class="pa-more" style="margin:10px 12px 12px;font-size:14px;font-weight:600;color:#334155;"><button type="button" class="btn-ghost" id="pa-show-all" onclick="paShowAll()">Show all ${trainees.length} trainees</button> Showing the first ${first.length}. The search above finds anyone.</p>` : '') : '')
         + (admins.length ? section('trainers', '🧑‍🏫 Admins', 'pa-trainers', `<span class="pa-chip">${admins.length} ${admins.length === 1 ? 'login' : 'logins'}</span>${chip(sus(admins), 'suspended', 'bad')}`,
@@ -2006,7 +2006,7 @@ function renderProgramAccess() {
 }
 // typing in a search box waits a moment before the list is drawn again (it used to redraw on every letter)
 let __paSearchTimer = null;
-function paSearchSoon() { clearTimeout(__paSearchTimer); __paSearchTimer = setTimeout(renderProgramAccess, 200); }
+function paSearchSoon() { const s = document.getElementById('pa-search'); if (s && !s.dataset.used) { s.value = ''; return; } clearTimeout(__paSearchTimer); __paSearchTimer = setTimeout(renderProgramAccess, 200); }
 window.paSearchSoon = paSearchSoon;
 const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)
@@ -2023,18 +2023,14 @@ async function paFtSweep() {
 }
 window.paFtSweep = paFtSweep;
 // 🧹 Users: everyone revoked before Revoke reached every program is wiped from all six (revoked-sweep.js). Like a revocation,
-// nothing goes until a copy is safe: filed to the Drive, or (no Drive) downloaded here first and then the second call deletes.
+// a copy is filed to the Drive first; with no Drive, no copy is kept, and the admin is asked again before the second call deletes.
 async function usersRevokedSweep() {
-    if (!confirm('Wipe every revoked trainee from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Suite, Executive/Personal Assistant Suite, Case Management Suite, Property Damage Claims Suite, Medsum & Demand Suite or Lien Negotiator Suite is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder (or downloaded) first. This cannot be undone.')) return;
+    if (!confirm('Wipe every revoked trainee from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Suite, Executive/Personal Assistant Suite, Case Management Suite, Property Damage Claims Suite, Medsum & Demand Suite or Lien Negotiator Suite is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder first, if Google Drive is connected. This cannot be undone.')) return;
     const btn = document.getElementById('users-revoked-sweep-btn'); if (btn) btn.disabled = true;
     try {
         let r = await postJson('/api/revoked-sweep', {});
         if (r.needsBackup) {
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([JSON.stringify({ revokedTrainees: r.people, savedAt: new Date().toISOString() }, null, 1)], { type: 'application/json' }));
-            a.download = `revoked-trainees-${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            if (!confirm('No copy of these records will be kept, because Google Drive is not connected.\n\nDelete them now? This cannot be undone.')) { showToast('Nothing was deleted.', 'error'); if (btn) btn.disabled = false; return; }
             r = await postJson('/api/revoked-sweep', { backupSaved: true });
         }
         const people = r.people || [];

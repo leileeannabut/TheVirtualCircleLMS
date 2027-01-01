@@ -247,7 +247,7 @@ export async function onRequestGet({ request, env }) {
         if (!admin) return json({ success: false, error: 'Admin access required.' }, 403);
         const { results } = await db.prepare(`SELECT username, track, updated_at FROM gcal_drafts ORDER BY updated_at DESC LIMIT 600`).all();
         const people = {};
-        for (const r of results || []) if (!people[r.username]) people[r.username] = await person(env, r.username);
+        await Promise.all([...new Set((results || []).map(r => r.username))].map(async (u) => { people[u] = await person(env, u); }));
         return json({ success: true, drafts: (results || []).map(r => ({ username: r.username, track: r.track, updatedAt: r.updated_at, name: people[r.username].name, batch: people[r.username].batch })) });
     }
     if (q.get('rules') != null) {

@@ -18,6 +18,7 @@
     // go: a Master Control panel (mc), a workspace view (view), a function name (fn) or a page (href)
     // Each feature's emoji is drawn as the platform's line icon (PortalNav.icon); the emoji itself only where portal-nav.js isn't loaded.
     const ICON_OF = {"📝": "file", "🎬": "video", "🎓": "grad", "📚": "book", "🛰": "satellite", "🟢": "dot", "🗂": "briefcase", "📢": "megaphone", "🤖": "bot", "🔐": "lock", "🧭": "compass", "🔒": "lock", "📋": "clipboard", "🕘": "clock", "📈": "trend", "📊": "chart", "🤝": "user-plus", "🔑": "key", "👥": "users", "🔎": "search", "📨": "mail", "📇": "user", "🏷": "sheet", "💳": "cards", "🎁": "sparkle", "🛡": "shield", "💬": "message", "⭐": "check-circle", "👀": "eye", "🗨": "message"};
+    const goes = (f) => f.go.href ? ` data-goes="${f.go.href}"` : '';   // (the page it opens: fetched while the pointer rests on it, PortalNav.getReady)
     const ico = (e) => (typeof PortalNav !== 'undefined' && PortalNav.icon && ICON_OF[e]) ? PortalNav.icon(ICON_OF[e]) : e + ' ';
     const FEATURES = [
         // ---- Members
@@ -145,7 +146,7 @@
             const rows = FEATURES.filter(f => f.g === g.id && !f.hidden && (q || !f.sub) && match(f, g));
             if (!rows.length) return '';
             return `<section class="ov-card" id="ov-g-${g.id}" style="--ac:${g.color}"><header><span class="ov-ic">${typeof PortalNav !== 'undefined' ? PortalNav.icon(g.icon) : ''}</span><div><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p></div></header>`
-                + rows.map(f => `<div class="ov-row" data-g="${g.id}"><button type="button" class="ov-tool" data-open="${f.id}"><b>${ico(f.icon)}${esc(f.name)}</b><small>${esc(f.what)}</small></button><span class="ov-stat" data-stat="${f.id}">${f.stat() || ''}</span><button type="button" class="ov-info" data-guide="${f.id}" aria-expanded="false" aria-label="How to use ${esc(f.name)}">ⓘ</button></div>`).join('') + '</section>';
+                + rows.map(f => `<div class="ov-row" data-g="${g.id}"><button type="button" class="ov-tool" data-open="${f.id}"${goes(f)}><b>${ico(f.icon)}${esc(f.name)}</b><small>${esc(f.what)}</small></button><span class="ov-stat" data-stat="${f.id}">${f.stat() || ''}</span><button type="button" class="ov-info" data-guide="${f.id}" aria-expanded="false" aria-label="How to use ${esc(f.name)}">ⓘ</button></div>`).join('') + '</section>';
         }).join('');
         box.innerHTML = body || '<p style="color:#475569;font-size:14px">No tool matches that. Try another word, like member, revoke or price.</p>';
     }
@@ -153,7 +154,7 @@
     const BADGES = { registrations: 'reg-pending-badge-side', 'program-access': 'access-req-badge-side', finance: 'fin-pending-badge', chat: 'chat-wait-badge-side' };
     function paintMenu() {
         const nav = document.getElementById('admin-nav'); if (!nav) return;
-        const btn = (f) => `<button type="button" class="side-nav-btn ${f.go.view ? 'view-nav-btn' : 'mc-nav-btn'}" data-open="${f.id}" data-mc="${f.go.mc || f.id}" title="${esc(f.what)}"><span>${ico(f.icon)}</span> ${esc(f.name)}${BADGES[f.id] ? ` <span id="${BADGES[f.id]}" class="admin-nav-badge"></span>` : ''}</button>`;
+        const btn = (f) => `<button type="button" class="side-nav-btn ${f.go.view ? 'view-nav-btn' : 'mc-nav-btn'}" data-open="${f.id}"${goes(f)} data-mc="${f.go.mc || f.id}" title="${esc(f.what)}"><span>${ico(f.icon)}</span> ${esc(f.name)}${BADGES[f.id] ? ` <span id="${BADGES[f.id]}" class="admin-nav-badge"></span>` : ''}</button>`;
         nav.innerHTML = btn(byId('overview')) + groups().map(g => `<div class="admin-nav-group">${esc(g.title)}</div>` + FEATURES.filter(f => f.g === g.id && !f.hidden && !f.sub).map(btn).join('')).join('');
     }
     function refreshStats() { document.querySelectorAll('#ov-directory [data-stat]').forEach(td => { const f = byId(td.dataset.stat); const h = (f && f.stat()) || ''; if (td.innerHTML !== h) td.innerHTML = h; }); }
@@ -170,7 +171,7 @@
         pop.innerHTML = `<button type="button" class="x" data-guide-close aria-label="Close">×</button><h4>${ico(f.icon)}${esc(f.name)}</h4>
             <div class="where">${g && !f.hidden && !f.sub ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : ''}</div><p>${esc(f.what)}</p>
             <ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-            ${f.id === currentPane() ? '' : `<button type="button" class="ov-open" data-open="${f.id}">Open ${esc(f.name)} →</button>`}`;
+            ${f.id === currentPane() ? '' : `<button type="button" class="ov-open" data-open="${f.id}"${goes(f)}>Open ${esc(f.name)} →</button>`}`;
         pop.classList.add('open');
         const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
         let left = Math.min(window.innerWidth - w - 12, Math.max(12, r.right - w));

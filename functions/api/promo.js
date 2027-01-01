@@ -34,9 +34,8 @@ export async function onRequestGet({ request, env }) {
     const db = env.TRAINING_DB, q = new URL(request.url).searchParams;
     try {
         await ensureTables(db);
-        const launch = await launchState(db);
-        if (q.get('public') === '1') return json({ success: true, launch: pub(launch) }, 200, noCache);
-        const auth = await requireSession(request, env);
+        const open = q.get('public') === '1', [launch, auth] = await Promise.all([launchState(db), open ? null : requireSession(request, env)]);
+        if (open) return json({ success: true, launch: pub(launch) }, 200, noCache);
         if (!auth.ok) return auth.response;
         const me = auth.session, out = { success: true, launch: pub(launch) };
         if (me.userType === 'Trainee') out.me = await mine(db, me.username);

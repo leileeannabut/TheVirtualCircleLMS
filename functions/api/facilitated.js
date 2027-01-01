@@ -28,18 +28,21 @@ export async function onRequestGet({ request, env }) {
         await ensureTables(db); await ensureSessionTable(db); await sweepSessions(db);
         if (new URL(request.url).searchParams.get('view') === 'all') {
             if (me.userType !== 'Admin') return bad('Admin access required.', 403);
-            const rows = (await db.prepare(`SELECT * FROM facilitated_sessions ORDER BY day DESC, hour DESC LIMIT 500`).all()).results || [], who = {};
-            for (const n of new Set(rows.map((r) => r.username))) who[n] = await env.DB.prepare(`SELECT * FROM users WHERE username = ?`).bind(n).first().catch(() => null);
+            const rows = (await db.prepare(`SELECT * FROM facilitated_sessions ORDER BY day DESC, hour DESC LIMIT 500`).all()).results || [], who = {}, pays = {};
+            // (each person and each payment asked for together, and the fee with them: one trip's wait, however many sessions)
+            const [fee] = await Promise.all([feeOf(db), ...[...new Set(rows.map((r) => r.username))].map(async (n) => { who[n] = await env.DB.prepare(`SELECT * FROM users WHERE username = ?`).bind(n).first().catch(() => null); }),
+                ...rows.map(async (r) => { pays[r.id] = await paymentOf(db, r.id); })]);
             const sessions = [];
-            for (const s of rows) sessions.push({ ...s, when: whenText(s), past: startsAt(s) < Date.now(), calendar: calendarLink(s), name: buildFullName(who[s.username] || {}) || s.username, email: (who[s.username] || {}).email || '', payment: ((await paymentOf(db, s.id)) || {}).status || '' });
-            return json({ success: true, fee: await feeOf(db), sessions }, 200, noCache);
+            for (const s of rows) sessions.push({ ...s, when: whenText(s), past: startsAt(s) < Date.now(), calendar: calendarLink(s), name: buildFullName(who[s.username] || {}) || s.username, email: (who[s.username] || {}).email || '', payment: (pays[s.id] || {}).status || '' });
+            return json({ success: true, fee, sessions }, 200, noCache);
         }
-        const taken = (await db.prepare(`SELECT day, hour FROM facilitated_sessions WHERE status IN ('Requested', 'Accepted', 'Confirmed')`).all()).results || [];
-        const rows = me.userType === 'Trainee' ? (await db.prepare(`SELECT * FROM facilitated_sessions WHERE username = ? ORDER BY day DESC, hour DESC LIMIT 10`).bind(me.username).all()).results || [] : [];
-        const mine = [];
-        for (const s of rows) { const paid = ((await paymentOf(db, s.id)) || {}).status || '', ok = s.status === 'Confirmed';
+        const list = async (q) => (await q.all()).results || [];
+        const [taken, rows, fee] = await Promise.all([list(db.prepare(`SELECT day, hour FROM facilitated_sessions WHERE status IN ('Requested', 'Accepted', 'Confirmed')`)),
+            me.userType === 'Trainee' ? list(db.prepare(`SELECT * FROM facilitated_sessions WHERE username = ? ORDER BY day DESC, hour DESC LIMIT 10`).bind(me.username)) : [], feeOf(db)]);
+        const mine = [], pays = await Promise.all(rows.map((r) => paymentOf(db, r.id)));
+        for (const [i, s] of rows.entries()) { const paid = (pays[i] || {}).status || '', ok = s.status === 'Confirmed';
             mine.push({ id: s.id, when: whenText(s), topic: s.topic, status: s.status, paying: paid === 'Submitted', payBy: s.status === 'Accepted' ? s.pay_by : null, reason: s.reason || '', past: startsAt(s) + 3600e3 < Date.now(), link: ok ? s.link || '' : '', calendar: ok ? calendarLink(s) : '' }); }
-        return json({ success: true, fee: await feeOf(db), days: openDays(), times: SESSION_TIMES, taken: taken.map((t) => t.day + '|' + t.hour), mine }, 200, noCache);
+        return json({ success: true, fee, days: openDays(), times: SESSION_TIMES, taken: taken.map((t) => t.day + '|' + t.hour), mine }, 200, noCache);
     } catch (e) { return bad(e.message, 500); }
 }
 

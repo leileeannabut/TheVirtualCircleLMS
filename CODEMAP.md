@@ -192,6 +192,7 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/_middleware.js` | 91 | Pages middleware: front-door redirect for signed-in people, server-side gating of admin pages and /simulators/*, call-sim redirect to CMS launch. |
 | `functions/_sim-guard.js` | 56 | Guard for simulator endpoints: requires a Portal session, site-lock check, same-origin check, per-IP rate limit; plus publicIdentity() for self-reported names. |
 | `functions/_utils.js` | 510 | Shared helpers: json(), HMAC session tokens/cookies, heartbeat liveness, requireSession, site state, Master Account credentials, password hashing/normalizing, login throttle, internal batch values, tombstones, activity log, Gemini AI review. |
+| `functions/_lazy-tables.js` | 65 | Table set-up runs after the answer is sent, so no button waits for it; used by `scripts/worker-entry.js` |
 | `functions/access-control.js` | 168 | Server-rendered admin-only Pause/Lock page (HTML inlined in the Function so non-admins never receive the markup). |
 | `functions/api/admin-password-check.js` | 87 | Admin-only GET/POST page that tests the typed admin password against every platform's admin sign-in. |
 | `functions/api/alert.js` | 73 | GET active alert (public); POST set / DELETE stop an alert (admin), logged to env.DB activity_log. |

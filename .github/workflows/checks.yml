@@ -44,6 +44,8 @@ jobs:
         run: node --no-warnings .github/scripts/front-door.mjs
       - name: Administrators' private door (no public Admin sign-up or link; ADMIN_DOOR locks every way of starting an admin session; attempt limits)
         run: node --no-warnings .github/scripts/admin-door.mjs
+      - name: No waiting for table set-up, short addresses, and the member list's search box
+        run: node --no-warnings .github/scripts/lazy-tables.mjs
       - name: Installable app (manifest, service worker, Android asset links)
         run: node --no-warnings .github/scripts/app.mjs
       - name: Lesson locks (single lesson, whole training, Full Suite; only the Master Account gives the Full Suite)
