@@ -1,0 +1,236 @@
+{
+ "title": "Is It Filed?",
+ "skill": "Meetings, plans, discharges and scams",
+ "minutes": 20,
+ "brief": "You’re the assistant at Larkin Bankruptcy Law. Everybody here is made up, and so are the numbers. Ms. Larkin advises and decides.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Check the plan",
+   "prompt": "Dennis is in Chapter 13. Do the sums.",
+   "points": 16,
+   "source": {
+    "title": "Plan summary, practice figures",
+    "text": "Payment: $450 a month for 60 months\nTrustee’s fee: $2,700\nTruck, tax and attorney: $14,300\nCards and hospital, total owed: $20,000"
+   },
+   "fields": [
+    {
+     "label": "How much will he pay altogether?",
+     "kind": "money",
+     "accept": [
+      "27000",
+      "27,000"
+     ],
+     "why": "$450 × 60."
+    },
+    {
+     "label": "How much is left for the cards and the hospital?",
+     "kind": "money",
+     "accept": [
+      "10000",
+      "10,000"
+     ],
+     "why": "$27,000 – $2,700 – $14,300."
+    },
+    {
+     "label": "How many cents is that for every dollar that he owes them?",
+     "kind": "number",
+     "accept": [
+      "50"
+     ],
+     "why": "$10,000 ÷ $20,000."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Real, or a scam?",
+   "prompt": "Who’s calling? Put each one in the right place.",
+   "points": 14,
+   "buckets": [
+    "Looks normal",
+    "Treat it as a scam"
+   ],
+   "items": [
+    {
+     "text": "A letter from the court, with a meeting date",
+     "bucket": 0,
+     "why": "Check it against the court’s list."
+    },
+    {
+     "text": "“This is the court. Pay $980 in gift cards”",
+     "bucket": 1,
+     "why": "The court never does that."
+    },
+    {
+     "text": "The course company asks you to log in and finish",
+     "bucket": 0,
+     "why": "It can be real. Check that it’s the one you signed up with."
+    },
+    {
+     "text": "“It’s your attorney. Wire $600 before 8:00”",
+     "bucket": 1,
+     "why": "Hang up, and call the office."
+    },
+    {
+     "text": "The trustee’s office asks the firm for a tax return",
+     "bucket": 0,
+     "why": "That’s what they need."
+    },
+    {
+     "text": "“We’ll fix your credit. Pay first”",
+     "bucket": 1,
+     "why": "She can dispute mistakes herself, for free."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What comes when?",
+   "prompt": "Match each thing to its usual time in a Chapter 7.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Course 1",
+     "right": "Before filing"
+    },
+    {
+     "left": "Tax return to the trustee",
+     "right": "At least 7 days before the meeting"
+    },
+    {
+     "left": "341 meeting",
+     "right": "21 to 40 days after filing"
+    },
+    {
+     "left": "Course 2 certificate",
+     "right": "60 days after the first meeting date"
+    },
+    {
+     "left": "Discharge",
+     "right": "About four months after filing"
+    }
+   ],
+   "why": "Check the notice, and your court’s own rules."
+  },
+  {
+   "type": "order",
+   "title": "The night before, and after",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Send the trustee the ID and the tax return",
+    "The client reads the forms again",
+    "Test the camera, the sound and the backup number",
+    "The meeting’s held, under oath",
+    "Write down what the trustee asked for, and the date"
+   ],
+   "why": "The last one’s easy to forget."
+  },
+  {
+   "type": "spot",
+   "title": "Is anything missing?",
+   "prompt": "You’re reading the court’s list for a Chapter 7 client. Today’s June 30. The first meeting date was May 4. Mark the problems.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Apr 3: petition and schedules filed",
+     "bad": false,
+     "why": "That’s there."
+    },
+    {
+     "text": "Apr 3: certificate, course 1",
+     "bad": false,
+     "why": "That’s there."
+    },
+    {
+     "text": "May 4: meeting NOT held. Continued to May 18",
+     "bad": true,
+     "why": "Did the client go on May 18? Find out."
+    },
+    {
+     "text": "May 18: meeting held",
+     "bad": false,
+     "why": "Good. So that one’s answered, but you had to look."
+    },
+    {
+     "text": "Certificate, course 2: no entry",
+     "bad": true,
+     "why": "It’s due on July 3: 60 days after May 4. Call today."
+    },
+    {
+     "text": "June 20: “Notice: filing fee balance due”",
+     "bad": true,
+     "why": "An unpaid fee can stop it, too."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "The trustee’s question",
+   "prompt": "Tomorrow’s the meeting. Mrs. Gray asks, “What do I say if they ask about my sister’s money?” What’s best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Just tell the truth. I’ll let Ms. Larkin know now, so that you can talk about it tonight”",
+     "best": true,
+     "feedback": "The truth, and the attorney, before the meeting."
+    },
+    {
+     "text": "“Say that it was a birthday present”",
+     "best": false,
+     "feedback": "You’d be telling her what to say, under oath."
+    },
+    {
+     "text": "“They won’t ask”",
+     "best": false,
+     "feedback": "They nearly always do."
+    },
+    {
+     "text": "“Say that you don’t remember”",
+     "best": false,
+     "feedback": "She does remember. So it’d be a lie."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The second course",
+   "prompt": "Write to Mr. Abbey. He says that he’s “done the course”, but the court’s list only shows the first one. Tell him that there are two courses. Ask for the certificate from the second one. It’s due on Monday, July 31. And tell him how you’ll know that it’s really done.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Explains that there are two, kindly",
+     "points": 7,
+     "keywords": [
+      "two courses",
+      "second",
+      "easy to"
+     ]
+    },
+    {
+     "criterion": "Asks for the certificate, with the date",
+     "points": 7,
+     "keywords": [
+      "certificate",
+      "july 31",
+      "send"
+     ]
+    },
+    {
+     "criterion": "Says that you’ll check the court’s list, and tell him",
+     "points": 6,
+     "keywords": [
+      "court’s list",
+      "court's list",
+      "i’ll tell you",
+      "i'll tell you"
+     ]
+    }
+   ],
+   "model": "Hi Mr. Abbey, thank you for doing the course. There are two courses, and it’s easy to mix them up. The court has your first one. It doesn’t have the second one yet, and that’s called Debtor Education. Have you done that one? If you have, please send me the certificate through the safe link. If you haven’t, I’ll send you the list of approved companies today. It’s due on Monday, July 31. When I can see it on the court’s list, I’ll tell you, and then it’s really done. Mia"
+  }
+ ],
+ "lesson": "bankruptcy-03-meeting-to-discharge",
+ "pass": 80
+}

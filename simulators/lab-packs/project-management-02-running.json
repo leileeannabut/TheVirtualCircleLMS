@@ -1,0 +1,243 @@
+{
+ "title": "Keep It Moving",
+ "skill": "Boards, chasing, meeting notes, status reports, risks and decisions",
+ "minutes": 20,
+ "brief": "You’re at Tiny Windmill Mini Golf. The project’s the roof at the Harbor Hotel: nine holes, open July 9. Saskia runs it, Mungo builds, and Zora draws. Ms. Brandt’s the hotel manager, and she decides. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Clean up the board",
+   "prompt": "Everything’s in “Doing”. Where should each card go?",
+   "points": 14,
+   "buckets": [
+    "Doing",
+    "Waiting",
+    "Done"
+   ],
+   "items": [
+    {
+     "text": "“Draw hole 3.” Zora’s on it this morning",
+     "bucket": 0,
+     "why": "Somebody’s touching it."
+    },
+    {
+     "text": "“Order the lights.” The order number’s in the file",
+     "bucket": 2,
+     "why": "It’s been finished for days. Move it."
+    },
+    {
+     "text": "“Paint the whale.” Ms. Brandt hasn’t chosen a color",
+     "bucket": 1,
+     "why": "Waiting for Ms. Brandt, for a color, since Monday."
+    },
+    {
+     "text": "“Lay the floor.” Mungo’s halfway across",
+     "bucket": 0,
+     "why": "True, and moving."
+    },
+    {
+     "text": "“Lift for the heavy parts.” The hotel has to book it",
+     "bucket": 1,
+     "why": "Waiting for the hotel."
+    },
+    {
+     "text": "“Measure the roof.” The sizes are in the file",
+     "bucket": 2,
+     "why": "Done, and it says so."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What do the numbers say?",
+   "prompt": "Read the notes, and work it out.",
+   "points": 16,
+   "source": {
+    "title": "This week’s notes",
+    "text": "Hole 5: 6 days left on June 7. 6 days left on June 14.\nRisk 1, strong wind: chance 4, harm 4\nRisk 2, lights late: chance 2, harm 5\nRisk 3, a guest complains: chance 3, harm 2\nMonday’s meeting: 5 people, 1 hour, $45 an hour each"
+   },
+   "fields": [
+    {
+     "label": "How many days of work were done on hole 5 in that week?",
+     "kind": "number",
+     "accept": [
+      "0",
+      "zero",
+      "none"
+     ],
+     "why": "6 left, and 6 left. It’s stuck."
+    },
+    {
+     "label": "What’s the highest risk score?",
+     "kind": "number",
+     "accept": [
+      "16"
+     ],
+     "why": "Wind: 4 × 4. Tie things down."
+    },
+    {
+     "label": "What did Monday’s meeting cost?",
+     "kind": "money",
+     "accept": [
+      "225",
+      "$225",
+      "225.00"
+     ],
+     "why": "5 × $45. Was there a question at the top?"
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Fix the notes",
+   "prompt": "Saskia took these notes. Mark every line that nobody could act on.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "DECIDED: rubber floor, gray (Ms. Brandt)",
+     "bad": false,
+     "why": "What, and who."
+    },
+    {
+     "text": "Wind: somebody should look at it",
+     "bad": true,
+     "why": "Who? By when?"
+    },
+    {
+     "text": "TO DO: Mungo, test one hole in the wind, by June 16",
+     "bad": false,
+     "why": "Verb, name, day."
+    },
+    {
+     "text": "The whale will be discussed",
+     "bad": true,
+     "why": "By whom? What’s the question?"
+    },
+    {
+     "text": "STILL OPEN: late music? Ms. Brandt decides. Mia asks, by June 15",
+     "bad": false,
+     "why": "A question with an owner. Lovely."
+    },
+    {
+     "text": "It was good to see everybody!",
+     "bad": true,
+     "why": "It was. But it isn’t a note."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Which color?",
+   "prompt": "Match each piece of news to how you’d report it.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "All of the floor’s down, a day early",
+     "right": "Green"
+    },
+    {
+     "left": "The lights may be 3 days late. We’ve got 8 to spare",
+     "right": "Yellow: it may slip, and here’s our plan"
+    },
+    {
+     "left": "No whale color, and the painter leaves on Friday",
+     "right": "Red: we need your answer by Thursday"
+    },
+    {
+     "left": "The wind’s blown a flag off. Mungo’s fixing it",
+     "right": "An issue, with a name on it"
+    },
+    {
+     "left": "It may rain on the opening",
+     "right": "A risk, with a plan"
+    }
+   ],
+   "why": "The color says how worried to be. The words say what to do."
+  },
+  {
+   "type": "order",
+   "title": "Run the meeting",
+   "prompt": "Put it in order.",
+   "points": 12,
+   "steps": [
+    "Write the question at the top, and check that the decider can come",
+    "Send the agenda a day early",
+    "Ask what’s finished, what’s next, what’s in the way",
+    "Decide the question",
+    "Read back who does what, by when",
+    "Send the notes the same day"
+   ],
+   "why": "Question, agenda, facts, decide, read back, send."
+  },
+  {
+   "type": "choose",
+   "title": "Chase Mungo",
+   "prompt": "The town needs his photos by Thursday. It’s Tuesday. He forgets things. Which message is best?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Hi Mungo, the town needs the 9 floor photos by Thursday noon, or they can’t check us on Friday. Is there anything in the way? I can remind you at 8:00 tomorrow.”",
+     "best": true,
+     "feedback": "What, when, why, and can I help?"
+    },
+    {
+     "text": "“Photos???”",
+     "best": false,
+     "feedback": "Of what?"
+    },
+    {
+     "text": "“As I said in my last email, the photos are still missing.”",
+     "best": false,
+     "feedback": "It’s true. And now he’s cross, and there are no photos."
+    },
+    {
+     "text": "“No rush, but when you get a minute…”",
+     "best": false,
+     "feedback": "There IS a rush. So say so."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Get the whale decided",
+   "prompt": "Write to Ms. Brandt. The whale on hole 9 can be A, blue, or B, white. It costs the same. You suggest A, because white gets dirty on a roof. The painter leaves on Friday. Ask for A or B by Thursday at noon, and say what you’ll do if you don’t hear.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Gives two choices, with letters, and says what you suggest",
+     "points": 8,
+     "keywords": [
+      "a.",
+      "b.",
+      "blue",
+      "white",
+      "suggest"
+     ]
+    },
+    {
+     "criterion": "Says by when, and why",
+     "points": 7,
+     "keywords": [
+      "thursday",
+      "noon",
+      "painter",
+      "friday"
+     ]
+    },
+    {
+     "criterion": "Says what you’ll do if you don’t hear",
+     "points": 5,
+     "keywords": [
+      "don’t hear",
+      "call you",
+      "i’ll call",
+      "i will call"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Brandt, I need one decision from you: the color of the whale on hole 9. A. Blue. B. White. They cost the same. We suggest A, because white gets dirty quickly on a roof. Could you please reply A or B by Thursday at noon? The painter leaves on Friday, and he can’t start until he knows. If I don’t hear from you, I’ll call you at 12:05. Mia"
+  }
+ ],
+ "lesson": "project-management-02-running",
+ "pass": 80
+}

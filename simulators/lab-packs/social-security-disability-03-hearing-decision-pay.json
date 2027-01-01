@@ -1,0 +1,267 @@
+{
+ "title": "Lettie Goes to the Judge",
+ "skill": "Hearing deadlines, client preparation, the expert, back pay, fees, and the next step",
+ "minutes": 30,
+ "brief": "Lettie Crumb’s hearing is on Tuesday, December 12, 2028, at 9:00 AM. She’s 45. She made sugar roses on her feet, six hours a day, and she carried 30-pound cakes. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Count back",
+   "prompt": "There are no holidays in between. Use month and day, like August 5.",
+   "points": 12,
+   "source": {
+    "title": "The hearing",
+    "text": "Tuesday, December 12, 2028.\nPapers: five BUSINESS days before.\nThe notice has to come at least 75 days before."
+   },
+   "fields": [
+    {
+     "label": "Business day 1, counting back",
+     "kind": "text",
+     "accept": [
+      "December 11",
+      "12/11",
+      "Dec 11"
+     ],
+     "why": "The Monday."
+    },
+    {
+     "label": "Business day 2",
+     "kind": "text",
+     "accept": [
+      "December 8",
+      "12/8",
+      "Dec 8"
+     ],
+     "why": "Over the weekend, to the Friday."
+    },
+    {
+     "label": "The last day for papers",
+     "kind": "text",
+     "accept": [
+      "December 5",
+      "12/5",
+      "Dec 5"
+     ],
+     "why": "7 is three, 6 is four, and 5 is five."
+    },
+    {
+     "label": "The notice was dated September 20. How many days before the hearing is that?",
+     "kind": "number",
+     "accept": [
+      "83"
+     ],
+     "why": "10 + 31 + 30 + 12. It’s enough."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the file",
+   "prompt": "It’s Monday, December 4. Mark every line that needs something done today.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Dr. Adeyemi’s notes, up to November 20: in the file",
+     "bad": false,
+     "why": "New, and you can see them."
+    },
+    {
+     "text": "Dr. Bloom’s opinion form: “She can’t work.” No numbers, and no reason",
+     "bad": true,
+     "why": "Ask for minutes and why, today. And tell the judge that it’s coming."
+    },
+    {
+     "text": "Old job, in the agency’s papers: “Florist. Light. Sits.”",
+     "bad": true,
+     "why": "Roses! She made SUGAR roses, standing, with 30-pound cakes."
+    },
+    {
+     "text": "The form that says she got the notice: sent back October 2",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "November 9, emergency room: not asked for yet",
+     "bad": true,
+     "why": "Ask today, and tell the judge by tomorrow."
+    },
+    {
+     "text": "Her sister’s form: in the file",
+     "bad": false,
+     "why": "Somebody who sees her every day."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Get her ready",
+   "prompt": "Lettie says, “I’m so scared that I’ll say the wrong thing. What should I say about my hands?”",
+   "points": 14,
+   "options": [
+    {
+     "text": "“Say that you can’t hold anything, ever.”",
+     "best": false,
+     "feedback": "She’ll be holding a glass of water."
+    },
+    {
+     "text": "“You can’t say a wrong thing if it’s true. What happened when you made tea this morning?”",
+     "best": true,
+     "feedback": "She’s found it herself."
+    },
+    {
+     "text": "“Learn this page by heart.”",
+     "best": false,
+     "feedback": "Then it’s your voice, and not hers."
+    },
+    {
+     "text": "“Don’t worry about it.”",
+     "best": false,
+     "feedback": "She is worried. Tell her what the room’s like."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Listen to the expert",
+   "prompt": "Here’s part of the hearing. Mark every line that the attorney needs to act on.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Expert: “Her past work was as a florist, and that’s light work.”",
+     "bad": true,
+     "why": "Correct it now, with the page."
+    },
+    {
+     "text": "Judge: “Imagine a person of 45 who can lift 10 pounds.”",
+     "bad": false,
+     "why": "That’s a normal question."
+    },
+    {
+     "text": "Judge: “…and who can use her hands all day.”",
+     "bad": true,
+     "why": "The file says five minutes. Ask again with that limit in."
+    },
+    {
+     "text": "Expert: “With hands for only 5 minutes at a time? No jobs.”",
+     "bad": false,
+     "why": "That’s the answer we came for."
+    },
+    {
+     "text": "Judge: “Is there anything that’s still missing?”",
+     "bad": true,
+     "why": "The emergency room notes. Say so, now."
+    },
+    {
+     "text": "Lettie: “I don’t remember the date, Your Honor.”",
+     "bad": false,
+     "why": "A real answer."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "The money",
+   "prompt": "It’s a yes, on January 18, 2029. Use the rules from the lesson.",
+   "points": 16,
+   "source": {
+    "title": "The award",
+    "text": "It started: March 26, 2027.\n$1,400 a month, in this example.\nPaid up to and including December 2028.\nFee: 25%, or $9,200, whichever is smaller."
+   },
+   "fields": [
+    {
+     "label": "How many months are paid, from September 2027 to December 2028?",
+     "kind": "number",
+     "accept": [
+      "16"
+     ],
+     "why": "4 in 2027, and 12 in 2028."
+    },
+    {
+     "label": "The back pay",
+     "kind": "money",
+     "accept": [
+      "22400",
+      "$22,400",
+      "22,400"
+     ],
+     "why": "16 × 1,400."
+    },
+    {
+     "label": "The fee",
+     "kind": "money",
+     "accept": [
+      "5600",
+      "$5,600",
+      "5,600"
+     ],
+     "why": "25% is under the limit."
+    },
+    {
+     "label": "What’s left for Lettie",
+     "kind": "money",
+     "accept": [
+      "16800",
+      "$16,800",
+      "16,800"
+     ],
+     "why": "22,400 − 5,600."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "After the yes",
+   "prompt": "Put the steps in order.",
+   "points": 10,
+   "steps": [
+    "Read the decision: the first page, the last page, and the start date",
+    "Call Lettie the same day",
+    "Put the award letter next to our estimate",
+    "Check that the money’s come, and ask again a month later",
+    "Tell her what she has to report: work, moving, a new bank",
+    "Put in the date for Medicare, and the next call"
+   ],
+   "why": "Read, call, check, chase, warn, and look ahead."
+  },
+  {
+   "type": "write",
+   "title": "The note to the attorney",
+   "prompt": "It’s December 4. Write to Ms. Merriweather. Say what the agency got wrong: “florist”, when she made sugar roses, on her feet, with 30-pound cakes. Say what’s missing: the November 9 emergency notes, and numbers from Dr. Bloom. Give the last day for papers, December 5. And say what you’ve done today.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The wrong job, and the right one",
+     "points": 7,
+     "keywords": [
+      "florist",
+      "sugar",
+      "standing",
+      "30"
+     ]
+    },
+    {
+     "criterion": "What’s missing",
+     "points": 6,
+     "keywords": [
+      "november 9",
+      "emergency",
+      "Bloom"
+     ]
+    },
+    {
+     "criterion": "The last day, and what you’ve done",
+     "points": 7,
+     "keywords": [
+      "december 5",
+      "asked",
+      "judge",
+      "draft"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Merriweather, three things before Lettie’s hearing. 1) The agency calls her a florist who sits. She made sugar roses, standing, for six hours a day, and carried 30 lb cakes. I think somebody read “Roses” on her first form. I’ve drafted a corrected job description for her to check and sign. 2) The November 9 emergency room notes aren’t in. I asked for them this morning. 3) Dr. Bloom’s form says only, “She can’t work.” I’ve asked for numbers, and the reason. The last day for papers is tomorrow, December 5, so there’s a draft letter to the judge in your folder that says what’s still to come. Could you look at it by noon? Mia"
+  }
+ ],
+ "lesson": "social-security-disability-03-hearing-decision-pay",
+ "pass": 80
+}

@@ -1,0 +1,243 @@
+{
+ "title": "The Busiest Saturday",
+ "skill": "Turnovers, work orders, calendars, prices and owner sums",
+ "minutes": 25,
+ "brief": "You’re the VA for Porchlight Stays & Rentals in Tennessee. Opal cleans, Mack fixes things, and Vonda decides. Mr. Fitch owns Owl Cottage. His repair limit’s $250. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "How soon?",
+   "prompt": "Five repairs come in on Saturday morning. New guests arrive at 4:00 PM. When does each one get done?",
+   "points": 14,
+   "buckets": [
+    "Now",
+    "Before 4:00 today",
+    "In the next gap"
+   ],
+   "items": [
+    {
+     "text": "The carbon monoxide alarm’s going off",
+     "bucket": 0,
+     "why": "Everybody gets out. 911, and then Vonda."
+    },
+    {
+     "text": "The front door lock’s battery is at 4%",
+     "bucket": 1,
+     "why": "At midnight, that’s a locked door."
+    },
+    {
+     "text": "A scratch on the kitchen table",
+     "bucket": 2,
+     "why": "Take a photo, and do it when it’s empty."
+    },
+    {
+     "text": "The toilet won’t flush",
+     "bucket": 1,
+     "why": "Nobody can stay without one."
+    },
+    {
+     "text": "The porch swing squeaks",
+     "bucket": 2,
+     "why": "It’s a bit annoying, and it’s nobody’s emergency."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "What did Mr. Fitch get?",
+   "prompt": "Work it out from the booking. The fees are made up for this task.",
+   "points": 16,
+   "source": {
+    "title": "Owl Cottage · July 2 to 5",
+    "text": "3 nights at $320\nCleaning fee: $120\nBooking site’s fee: 3% of everything that the guest pays\nOpal’s clean: $120\nPorchlight’s fee: 20% of the nights\n(Taxes are separate here.)"
+   },
+   "fields": [
+    {
+     "label": "How much are the nights, in all?",
+     "kind": "money",
+     "accept": [
+      "960",
+      "$960"
+     ],
+     "why": "3 × 320."
+    },
+    {
+     "label": "How much does the guest pay, before taxes?",
+     "kind": "money",
+     "accept": [
+      "1080",
+      "1,080",
+      "$1,080"
+     ],
+     "why": "960 + 120."
+    },
+    {
+     "label": "How much is Porchlight’s fee?",
+     "kind": "money",
+     "accept": [
+      "192",
+      "$192"
+     ],
+     "why": "960 × 0.20."
+    },
+    {
+     "label": "How much goes to Mr. Fitch?",
+     "kind": "money",
+     "accept": [
+      "735.60",
+      "$735.60",
+      "735.6"
+     ],
+     "why": "1,080 − 32.40 − 120 − 192."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "A tap’s dripping",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Get a photo, the place, and since when",
+    "Decide how soon it has to be done",
+    "Find a time when the cottage is empty",
+    "Send Mack the job, with the limit",
+    "Get the photo and the bill",
+    "Check that the dates are open on every site"
+   ],
+   "why": "The last step’s the one that cost a holiday weekend."
+  },
+  {
+   "type": "choose",
+   "title": "Plan for Opal",
+   "prompt": "Owl and Heron both empty at 10:00. A clean takes 2½ hours, and the drive’s 30 minutes. Owl fills at 3:00, and Heron at 4:00. Which plan works?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Heron 10:00 to 12:30, then Owl 1:00 to 3:30",
+     "best": false,
+     "feedback": "Owl’s guests come at 3:00."
+    },
+    {
+     "text": "Owl 10:00 to 12:30, then Heron 12:30 to 3:00",
+     "best": false,
+     "feedback": "She can’t be in two places at 12:30."
+    },
+    {
+     "text": "Owl 10:00 to 12:30, then Heron 1:00 to 3:30",
+     "best": true,
+     "feedback": "Both are ready, and there’s half an hour to spare."
+    },
+    {
+     "text": "Owl 11:00 to 1:30, then Heron 2:00 to 4:30",
+     "best": false,
+     "feedback": "Heron’s guests come at 4:00."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read the blocks",
+   "prompt": "It’s Monday, August 9. Mark every block that you need to ask about.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "OWNER - Mr. Fitch’s sister - until Aug 22 - confirmed",
+     "bad": false,
+     "why": "Who, why, and until when."
+    },
+    {
+     "text": "Closed",
+     "bad": true,
+     "why": "By who? Why? Until when?"
+    },
+    {
+     "text": "MACK - new filter - Aug 11, 10:00 to 2:00",
+     "bad": false,
+     "why": "It’s clear, and it’s short."
+    },
+    {
+     "text": "MACK - roof - until Aug 3",
+     "bad": true,
+     "why": "That was last week. Is it done? Open it."
+    },
+    {
+     "text": "Imported",
+     "bad": true,
+     "why": "From where? It could be an echo."
+    },
+    {
+     "text": "HOLD - family moving from Heron - until 5 PM today - Mia",
+     "bad": false,
+     "why": "It’s got a name and an end."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "The words that owners use",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Turnover",
+     "right": "Everything between one guest and the next"
+    },
+    {
+     "left": "Occupancy",
+     "right": "How many of the nights were sold"
+    },
+    {
+     "left": "Minimum stay",
+     "right": "The fewest nights that you can book"
+    },
+    {
+     "left": "Work order",
+     "right": "A job, with a place, a day and a limit"
+    },
+    {
+     "left": "Channel",
+     "right": "A website where people can book your place"
+    }
+   ],
+   "why": "You’ll hear all of these in your first call with an owner."
+  },
+  {
+   "type": "write",
+   "title": "Send Mack",
+   "prompt": "At Owl Cottage, water’s coming out from under the dishwasher. It’s been about a cup since this morning. It’s empty from Tuesday 10:00 AM to Thursday 3:00 PM. The limit’s $250. Write the work order.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "Where it is, and what’s wrong",
+     "points": 7,
+     "keywords": [
+      "owl",
+      "dishwasher",
+      "water"
+     ]
+    },
+    {
+     "criterion": "When it’s empty",
+     "points": 6,
+     "keywords": [
+      "tuesday",
+      "thursday"
+     ]
+    },
+    {
+     "criterion": "The limit, and what to do if it’s more",
+     "points": 7,
+     "keywords": [
+      "250",
+      "vonda",
+      "photo"
+     ]
+    }
+   ],
+   "model": "Hi Mack, at Owl Cottage, there’s water coming out from under the dishwasher in the kitchen. It’s about a cup since this morning, and I’ve attached a photo. The cottage is empty from Tuesday at 10:00 AM to Thursday at 3:00 PM. Could you go on Tuesday? It’s up to $250. If it’s going to be more, please stop and call Vonda. Send me a photo when it’s done, and the bill. Thank you!"
+  }
+ ],
+ "lesson": "property-management-02-cleaning-calendar",
+ "pass": 80
+}

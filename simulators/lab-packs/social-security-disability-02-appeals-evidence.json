@@ -1,0 +1,248 @@
+{
+ "title": "Lettie’s Long Winter",
+ "skill": "Denial letters, appeal deadlines, chase logs, copied notes, and doctor’s opinions",
+ "minutes": 30,
+ "brief": "Lettie Crumb, 44, made sugar roses. SSA’s said no. Her letter’s dated January 24, 2028, and it’s now Thursday, February 3, 2028. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "fields",
+   "title": "Count the last day",
+   "prompt": "Use the rule from the lesson.",
+   "points": 14,
+   "source": {
+    "title": "The letter",
+    "text": "Dated: January 24, 2028\n5 days for the mail, and then 60 days.\n2028’s a leap year, so February has 29 days."
+   },
+   "fields": [
+    {
+     "label": "January 24 + 5 days is January…?",
+     "kind": "number",
+     "accept": [
+      "29"
+     ],
+     "why": "That’s the day that they think it came."
+    },
+    {
+     "label": "The last day to appeal (month and day)",
+     "kind": "text",
+     "accept": [
+      "March 29",
+      "3/29",
+      "Mar 29"
+     ],
+     "why": "2 days left in January, 29 in February, and 29 in March."
+    },
+    {
+     "label": "How many days old is the letter today?",
+     "kind": "number",
+     "accept": [
+      "10"
+     ],
+     "why": "January 24 to February 3."
+    },
+    {
+     "label": "What’s the next step called?",
+     "kind": "text",
+     "accept": [
+      "reconsideration",
+      "a reconsideration",
+      "request for reconsideration"
+     ],
+     "why": "Somebody new looks at it."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Read the “no”",
+   "prompt": "The letter says: “You can’t make cakes, but you can do work that uses your hands less, such as office work.” What should you collect first?",
+   "points": 14,
+   "options": [
+    {
+     "text": "More proof that making cakes was hard.",
+     "best": false,
+     "feedback": "They’ve agreed with you on that one. It’s step 4."
+    },
+    {
+     "text": "How long she can type, hold a pen, and focus, from her doctor and her sister.",
+     "best": true,
+     "feedback": "It’s step 5. Office work’s all hands."
+    },
+    {
+     "text": "A letter that says, “Lettie is disabled.”",
+     "best": false,
+     "feedback": "That’s the question, and not the evidence."
+    },
+    {
+     "text": "A new application, with better handwriting.",
+     "best": false,
+     "feedback": "Up the ladder, and not round it."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Read the chase log",
+   "prompt": "Today’s February 3. Mark every line that needs something done today.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Dr. Adeyemi: asked Jan 26, in Feb 1, 31 pages, checked",
+     "bad": false,
+     "why": "Lovely."
+    },
+    {
+     "text": "Dr. Bloom: asked January 12. Not in. Nobody’s called",
+     "bad": true,
+     "why": "Three weeks. Call today, and get a name."
+    },
+    {
+     "text": "The lab: in Jan 30. The name on page 4 is “Letitia Crumm”",
+     "bad": true,
+     "why": "Is it her? Check the date of birth."
+    },
+    {
+     "text": "Emergency room: in Jan 28, 12 pages. Shows in SSA’s file",
+     "bad": false,
+     "why": "In, and seen."
+    },
+    {
+     "text": "Dr. Adeyemi’s notes: nothing between August and December",
+     "bad": true,
+     "why": "A hole. Ask her why."
+    },
+    {
+     "text": "Monthly call: done on February 1",
+     "bad": false,
+     "why": "Same questions, same day."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Still true, or just copied?",
+   "prompt": "Here are lines from Dr. Adeyemi’s last six notes. Sort them.",
+   "points": 14,
+   "buckets": [
+    "Real, from that day",
+    "Probably copied forward",
+    "Ask about it"
+   ],
+   "items": [
+    {
+     "text": "“Grip 8 lb on the right, and it was 14 in October”",
+     "bucket": 0,
+     "why": "A number that changes."
+    },
+    {
+     "text": "“Works full time as a baker” (January 2028)",
+     "bucket": 1,
+     "why": "She stopped in March 2027."
+    },
+    {
+     "text": "“Hands: no swellling,” with three L’s, in all six",
+     "bucket": 1,
+     "why": "The same typo, six times."
+    },
+    {
+     "text": "“Sister came with her, and did her coat buttons”",
+     "bucket": 0,
+     "why": "Nobody copies that."
+    },
+    {
+     "text": "“Plays the harp at weekends”",
+     "bucket": 2,
+     "why": "It’s only in one. Did she play? When?"
+    },
+    {
+     "text": "“Knuckles red and warm today”",
+     "bucket": 0,
+     "why": "“Today” is a good word."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "Ask the doctor",
+   "prompt": "“Works full time as a baker” is in all six notes. What do you write to Dr. Adeyemi?",
+   "points": 12,
+   "options": [
+    {
+     "text": "“Please take it out of the old notes.”",
+     "best": false,
+     "feedback": "Nobody changes an old page."
+    },
+    {
+     "text": "“Is this still right? She told us that she stopped on March 26, 2027. If it isn’t, please could you add a dated note?”",
+     "best": true,
+     "feedback": "You ask, and the doctor says what’s true."
+    },
+    {
+     "text": "“Please write that she’s never been able to work.”",
+     "best": false,
+     "feedback": "She worked for 15 years. And you can’t tell a doctor what to write."
+    },
+    {
+     "text": "Nothing. Hope that nobody reads it.",
+     "best": false,
+     "feedback": "They read all six."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "The opinion form",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Make it one page: sitting, hands, lifting, days missed, and WHY",
+    "Send it with her latest notes and tests",
+    "Offer a five-minute call to go through it",
+    "The doctor fills it in, and signs it",
+    "Check that it fits the notes",
+    "Send it in, and look for it in SSA’s file"
+   ],
+   "why": "One page, with the notes, and the doctor’s own answers."
+  },
+  {
+   "type": "write",
+   "title": "The note to the attorney",
+   "prompt": "Write to Ms. Merriweather. Give the last day, March 29. Say which step they’ve said no at, and what you’re collecting. Say that “works full time” has been copied into six notes, and that she stopped in March 2027. And say that you’ve asked for a dated note, and nothing’s being deleted.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "The last day, and our plan to file",
+     "points": 6,
+     "keywords": [
+      "March 29",
+      "file",
+      "reconsideration"
+     ]
+    },
+    {
+     "criterion": "The step, and the evidence for it",
+     "points": 7,
+     "keywords": [
+      "step 5",
+      "hands",
+      "type",
+      "pen"
+     ]
+    },
+    {
+     "criterion": "The copied line, and the right fix",
+     "points": 7,
+     "keywords": [
+      "copied",
+      "2027",
+      "dated",
+      "deleted"
+     ]
+    }
+   ],
+   "model": "Hi Ms. Merriweather, Lettie’s letter is dated January 24, so the last day for reconsideration is March 29. I’d like to file by February 10. They’ve agreed that she can’t make cakes, and they’ve said no at step 5: they think that she can do office work. So I’m collecting what her hands can do: how long she can type, and hold a pen. One problem: “Works full time as a baker” has been copied into six of Dr. Adeyemi’s notes, and she stopped on March 26, 2027. I’ve asked the doctor if it’s right, and for a dated note if it isn’t. Nothing’s being deleted. I’m calling Dr. Bloom’s office today. Mia"
+  }
+ ],
+ "lesson": "social-security-disability-02-appeals-evidence",
+ "pass": 80
+}

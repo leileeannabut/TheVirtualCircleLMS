@@ -1,0 +1,251 @@
+{
+ "title": "Moving Out of Mill Lane",
+ "skill": "Fair applications, rent ledgers, repairs, deposits and owner reports",
+ "minutes": 25,
+ "brief": "You’re the VA for Porchlight Stays & Rentals in Tennessee. Vonda’s the manager, and Mack fixes things. Mr. Fitch owns two rental homes. The rules in these tasks are made up for practice. Everybody here is made up.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Who does it?",
+   "prompt": "Five things are on the desk on Monday morning. Who does each one?",
+   "points": 14,
+   "buckets": [
+    "You",
+    "Vonda, or the attorney"
+   ],
+   "items": [
+    {
+     "text": "Put today’s rent payments in the ledger",
+     "bucket": 0,
+     "why": "It’s a record, and it’s yours."
+    },
+    {
+     "text": "Decide which applicant gets Quarry Road",
+     "bucket": 1,
+     "why": "She decides, from the written list."
+    },
+    {
+     "text": "Send a tenant the notice that Mack’s coming on Thursday",
+     "bucket": 0,
+     "why": "You use her wording and her number of days."
+    },
+    {
+     "text": "Start a legal notice for unpaid rent",
+     "bucket": 1,
+     "why": "It has its own words and its own days."
+    },
+    {
+     "text": "Scan the signed move-in list, and file it",
+     "bucket": 0,
+     "why": "Today. Not under the coffee machine."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Work out the deposit",
+   "prompt": "Read the two lists. Work out what goes back.",
+   "points": 16,
+   "source": {
+    "title": "Creek House · Ms. Ortega-Lane",
+    "text": "Deposit: $1,300. Moved out: August 14.\nVonda’s deadline for the deposit: 30 days after moving out.\n\nFIRST DAY: Kitchen window OK (photo 04). Hall paint has marks (photo 11). Carpet OK.\nLAST DAY: Kitchen window cracked (photo 24, receipt $95). Hall paint has marks (photo 31). Carpet a bit thin by the door (photo 33).\n\nLease: tenant pays water. Last water bill: $48.20."
+   },
+   "fields": [
+    {
+     "label": "Which one thing is damage that she can be charged for?",
+     "kind": "text",
+     "accept": [
+      "kitchen window",
+      "window",
+      "the kitchen window",
+      "cracked window",
+      "the window",
+      "cracked kitchen window"
+     ],
+     "why": "It was fine on the first day, and it’s cracked on the last."
+    },
+    {
+     "label": "How much is charged in all, with the water bill?",
+     "kind": "money",
+     "accept": [
+      "143.20",
+      "$143.20",
+      "143.2"
+     ],
+     "why": "95 + 48.20."
+    },
+    {
+     "label": "How much goes back to her?",
+     "kind": "money",
+     "accept": [
+      "1156.80",
+      "1,156.80",
+      "$1,156.80",
+      "1156.8"
+     ],
+     "why": "1,300 − 143.20."
+    },
+    {
+     "label": "What’s the last date for sending it?",
+     "kind": "text",
+     "accept": [
+      "September 13",
+      "Sept 13",
+      "Sep 13",
+      "9/13",
+      "13 September"
+     ],
+     "why": "August 14 + 30 days."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Somebody’s moving out",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Get the notice in writing, and confirm the date",
+    "Send the tenant the move-out list and what to expect",
+    "Get the keys and the new address",
+    "Take photos, next to the first-day photos",
+    "Get real prices, and Vonda decides",
+    "Send the list and the money before the deadline"
+   ],
+   "why": "The new address is the step that everybody forgets."
+  },
+  {
+   "type": "choose",
+   "title": "Who’s first on the list?",
+   "prompt": "Rent’s $1,450. The list: a complete form, income of at least $4,350, a good word from the last landlord. The first complete form that fits is offered the home. Who’s first?",
+   "points": 12,
+   "options": [
+    {
+     "text": "Applied July 4. The form’s missing a page. Income $6,000.",
+     "best": false,
+     "feedback": "It isn’t complete yet. Ask for the page."
+    },
+    {
+     "text": "Complete July 5. Income $4,600. Good landlord. Has twins.",
+     "best": true,
+     "feedback": "It’s the first one that fits. The twins aren’t on the list."
+    },
+    {
+     "text": "Complete July 5, later. Income $5,200. Good landlord. Very friendly.",
+     "best": false,
+     "feedback": "Friendly isn’t on the list. They’re second."
+    },
+    {
+     "text": "Complete July 3. Income $4,000. Good landlord.",
+     "best": false,
+     "feedback": "It’s less than $4,350. Everybody gets the same number."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the messages",
+   "prompt": "Mia’s helper wrote these to tenants. Mark every line that mustn’t be sent.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "“$450 of July’s rent is still open. Did something go wrong?”",
+     "bad": false,
+     "why": "It’s clear, and it’s kind."
+    },
+    {
+     "text": "“If it isn’t here by 5:00, we’ll change your locks.”",
+     "bad": true,
+     "why": "Nobody can do that without a court."
+    },
+    {
+     "text": "“Mack will check the alarm on Thursday, 2:00 to 4:00. Is that okay?”",
+     "bad": false,
+     "why": "A reason, a day and a time."
+    },
+    {
+     "text": "“You’ve complained twice, so your rent’s going up.”",
+     "bad": true,
+     "why": "You can’t punish somebody for asking for a repair."
+    },
+    {
+     "text": "“The law says that you have to pay for the boiler.”",
+     "bad": true,
+     "why": "Don’t tell tenants what the law is. Ask Vonda."
+    },
+    {
+     "text": "“Thank you for telling us about the leak. Mack will be there at 2:00.”",
+     "bad": false,
+     "why": "Fast, and it goes in the record."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "Say it in plain words",
+   "prompt": "Match each word to what it means.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "Ledger",
+     "right": "Every payment and every charge, line by line"
+    },
+    {
+     "left": "Ordinary wear",
+     "right": "What happens to a house when people live in it"
+    },
+    {
+     "left": "Deposit",
+     "right": "The tenant’s money, which the owner looks after"
+    },
+    {
+     "left": "Renewal",
+     "right": "The same tenant, with a new lease"
+    },
+    {
+     "left": "Reasonable accommodation",
+     "right": "A change to a rule, because of a disability"
+    }
+   ],
+   "why": "You’ll use the first one every day, and the last one when it matters most."
+  },
+  {
+   "type": "write",
+   "title": "The kind late message",
+   "prompt": "Renata still owes $450 of July’s rent. It was due on July 1. Vonda’s free to talk today at 2:00 PM. Write to Renata.",
+   "points": 20,
+   "rubric": [
+    {
+     "criterion": "How much, and for when",
+     "points": 7,
+     "keywords": [
+      "450",
+      "july"
+     ]
+    },
+    {
+     "criterion": "Asks if something went wrong",
+     "points": 6,
+     "keywords": [
+      "?",
+      "go wrong",
+      "everything",
+      "happen"
+     ]
+    },
+    {
+     "criterion": "A person to talk to, with a time",
+     "points": 7,
+     "keywords": [
+      "vonda",
+      "2:00",
+      "2 pm"
+     ]
+    }
+   ],
+   "model": "Hi Renata, it’s Mia at Porchlight. $450 of July’s rent is still open. It was due on July 1. Did something go wrong with the payment? If you’d like to talk about it, Vonda’s free today at 2:00 PM. You can pay in the usual way, and I’ll send you a receipt as soon as it’s here. Thank you!"
+  }
+ ],
+ "lesson": "property-management-03-tenants-owners",
+ "pass": 80
+}

@@ -1,0 +1,283 @@
+{
+ "title": "Fix the Ten-Second Video",
+ "skill": "Hooks, tall video, on-screen words, graphs and reports",
+ "minutes": 25,
+ "brief": "You edit short videos for Second Wind, a bicycle shop in Wisconsin. There’s a free class about chains, on Saturday, June 5, 2027. Everything here is made up.",
+ "tasks": [
+  {
+   "type": "choose",
+   "title": "Choose the hook",
+   "prompt": "Which first two seconds do you use for the chain class?",
+   "points": 12,
+   "options": [
+    {
+     "text": "A horrible grinding noise, close up. Words: “Does yours sound like this?”",
+     "best": true,
+     "feedback": "You can hear the problem, and it might be yours."
+    },
+    {
+     "text": "Gideon: “Hi, I’m Gideon, and this is my tie”",
+     "best": false,
+     "feedback": "It’s a lovely tie."
+    },
+    {
+     "text": "The logo, and the words “Chain Class”",
+     "best": false,
+     "feedback": "Nobody knows yet why they’d want one."
+    },
+    {
+     "text": "“You won’t believe what’s in this chain!”, and it’s only oil",
+     "best": false,
+     "feedback": "They’ll believe it. And they’ll go."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "Build the short video",
+   "prompt": "Put the parts in order.",
+   "points": 12,
+   "steps": [
+    "The noise: “Does yours sound like this?”",
+    "Close up: a dry, rusty chain",
+    "Marnie puts on six drops of oil",
+    "The same wheel, and it’s silent",
+    "“Free class. This Saturday, 10 AM”",
+    "“212 Canal Street”"
+   ],
+   "why": "Hook, problem, fix, it works, and then what to do, and where."
+  },
+  {
+   "type": "fields",
+   "title": "The sums",
+   "prompt": "Work out the numbers for the chain video.",
+   "points": 14,
+   "source": {
+    "title": "Notes",
+    "text": "Film: 4K, 3840 wide and 2160 high\nTall shape: 9 wide for every 16 high\nCard 1: “Free class. This Saturday, 10 AM” (6 words, with a time)\nRule: words ÷ 3, plus 1 second, plus 2 if there are numbers\nFrame rate: 30 frames a second"
+   },
+   "fields": [
+    {
+     "label": "How many px wide is the tall piece, cut from the 4K film?",
+     "kind": "number",
+     "accept": [
+      "1215"
+     ],
+     "why": "2160 × 9 ÷ 16."
+    },
+    {
+     "label": "Is that enough for a video that’s 1080 px wide? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "yes",
+      "Yes",
+      "y"
+     ],
+     "why": "1215 is more than 1080, so nothing’s blown up."
+    },
+    {
+     "label": "How many seconds should card 1 stay?",
+     "kind": "number",
+     "accept": [
+      "5"
+     ],
+     "why": "6 ÷ 3 = 2, plus 1, plus 2."
+    },
+    {
+     "label": "How many frames is that?",
+     "kind": "number",
+     "accept": [
+      "150"
+     ],
+     "why": "5 × 30."
+    }
+   ]
+  },
+  {
+   "type": "sort",
+   "title": "Whose part of the screen is it?",
+   "prompt": "Where can you put words on a tall video?",
+   "points": 12,
+   "buckets": [
+    "Put words here",
+    "Keep out"
+   ],
+   "items": [
+    {
+     "text": "The middle, a little above the center",
+     "bucket": 0,
+     "why": "It’s yours."
+    },
+    {
+     "text": "The bottom, where the caption and the page name are",
+     "bucket": 1,
+     "why": "They sit on top of your words."
+    },
+    {
+     "text": "Down the right side",
+     "bucket": 1,
+     "why": "Heart, comments and share."
+    },
+    {
+     "text": "The very top",
+     "bucket": 1,
+     "why": "Names and tabs."
+    },
+    {
+     "text": "Under her face, above the caption area",
+     "bucket": 0,
+     "why": "A good place for your captions."
+    }
+   ]
+  },
+  {
+   "type": "spot",
+   "title": "Check the draft",
+   "prompt": "Here’s what’s in the draft of the chain video. Mark every line that needs fixing.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "0 to 2 s: the noise, and “Does yours sound like this?”",
+     "bad": false,
+     "why": "That’s a hook."
+    },
+    {
+     "text": "2 to 4 s: captions, a label, and a spinning logo, all at once",
+     "bad": true,
+     "why": "One set of words at a time. And stop the logo."
+    },
+    {
+     "text": "4 to 9 s: Marnie’s hands, close, in the middle",
+     "bad": false,
+     "why": "You can see what she’s doing."
+    },
+    {
+     "text": "9 to 12 s: the real sound of a quiet chain",
+     "bad": false,
+     "why": "Lovely."
+    },
+    {
+     "text": "12 to 12.6 s: “Free class. This Saturday, 10 AM”",
+     "bad": true,
+     "why": "0.6 seconds. Birdie’s getting her pencil."
+    },
+    {
+     "text": "13 to 17 s: “212 Canal Street”, at the very bottom",
+     "bad": true,
+     "why": "It’s under the page name."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "title": "What does the line mean?",
+   "prompt": "Match each shape on the graph to what you do next.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A cliff at second 1",
+     "right": "Try a new hook"
+    },
+    {
+     "left": "A sudden drop at second 9",
+     "right": "Watch second 9, and see what’s there"
+    },
+    {
+     "left": "A hill at the last card",
+     "right": "Find out if they can’t read it"
+    },
+    {
+     "left": "A slow, gentle slide",
+     "right": "Nothing. It’s normal"
+    },
+    {
+     "left": "High all the way, and no visits",
+     "right": "Look at what you’re asking them to do"
+    }
+   ],
+   "why": "The graph says where. You find out why."
+  },
+  {
+   "type": "fields",
+   "title": "Read the report",
+   "prompt": "Here are the numbers for the new video, with the longer cards.",
+   "points": 12,
+   "source": {
+    "title": "Week of May 31",
+    "text": "Length: 17 seconds\nViews: 12,000\nAverage watch time: 15.3 seconds\nPeople who came and said “I saw the video”: 24\nPlaces in the class: 20 (4 came back the next week)"
+   },
+   "fields": [
+    {
+     "label": "What’s the average watch time, in percent?",
+     "kind": "number",
+     "accept": [
+      "90"
+     ],
+     "why": "15.3 ÷ 17 = 0.9."
+    },
+    {
+     "label": "How many views were there for each person who came?",
+     "kind": "number",
+     "accept": [
+      "500"
+     ],
+     "why": "12,000 ÷ 24."
+    },
+    {
+     "label": "The old one: 31,000 views, 4 people. The new one: 12,000 views, 24 people. Which is better for the shop? (old or new)",
+     "kind": "text",
+     "accept": [
+      "new",
+      "New",
+      "the new one"
+     ],
+     "why": "Fewer people watched, and six times more came."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "The report for Gideon",
+   "prompt": "Write three or four lines to Gideon about the new video. Say that the views are lower. Say how many people came. Say what made the difference. And say what you’d like to try next.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says the views are lower",
+     "points": 3,
+     "keywords": [
+      "12,000",
+      "lower",
+      "fewer"
+     ]
+    },
+    {
+     "criterion": "Says how many came",
+     "points": 3,
+     "keywords": [
+      "24"
+     ]
+    },
+    {
+     "criterion": "Says what made the difference",
+     "points": 3,
+     "keywords": [
+      "4 seconds",
+      "longer",
+      "read"
+     ]
+    },
+    {
+     "criterion": "Says what’s next",
+     "points": 3,
+     "keywords": [
+      "next",
+      "try"
+     ]
+    }
+   ],
+   "model": "Hi Gideon, here’s the chain video. The views are lower: 12,000, and the last one had 31,000. But 24 people came, and last time it was four. The difference is the two cards at the end. They’re up for longer, so people can read them. Next, I’d like to try the same video with a different hook, and see if more people stop. Shall I make it for next Tuesday? Mia"
+  }
+ ],
+ "lesson": "video-editing-02-shorts-hooks-graphics",
+ "pass": 80
+}

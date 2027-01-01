@@ -1,0 +1,301 @@
+{
+ "title": "Get Marnie’s Film Ready",
+ "skill": "Reviews, versions, exports, rights and claims",
+ "minutes": 25,
+ "brief": "You edit for Second Wind, a bicycle shop in Wisconsin. There’s a new film, “Marnie’s Bench”. Everything here is made up. You don’t decide legal questions: you find the papers, and the client or the attorney decides.",
+ "tasks": [
+  {
+   "type": "sort",
+   "title": "Sort the notes",
+   "prompt": "Here are the notes for round two. Put each one in the right place.",
+   "points": 12,
+   "buckets": [
+    "Do it",
+    "Ask first",
+    "New work: say how long it’ll take"
+   ],
+   "items": [
+    {
+     "text": "“00:14. Her name’s spelled Marney.”",
+     "bucket": 0,
+     "why": "It’s a fact, with a time. It’s Marnie."
+    },
+    {
+     "text": "“Something feels sad in the middle.”",
+     "bucket": 1,
+     "why": "Ask when, and what it feels like."
+    },
+    {
+     "text": "“Could we have one in Spanish, too?”",
+     "bucket": 2,
+     "why": "That’s a new version, with new captions."
+    },
+    {
+     "text": "“00:41. You can see Hollis in the mirror.”",
+     "bucket": 0,
+     "why": "Move in, or use another shot."
+    },
+    {
+     "text": "“Can we film the shop at night, and add it?”",
+     "bucket": 2,
+     "why": "New film, and new time."
+    },
+    {
+     "text": "“Gideon’s brother doesn’t like the song.”",
+     "bucket": 1,
+     "why": "Ask Gideon. He says yes or no."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Plan the exports",
+   "prompt": "Here’s the plan for the film. Do the sums.",
+   "points": 16,
+   "source": {
+    "title": "Export plan: Marnie’s Bench",
+    "text": "Length: 2 minutes\nFilmed at: 25 frames a second, 3840 × 2160\nWebsite: 1920 × 1080, 12 megabits a second\nLibrary screen: 3840 × 2160, 40 megabits a second\nEmail limit: 25 MB\nSum: megabits × seconds ÷ 8 = MB"
+   },
+   "fields": [
+    {
+     "label": "What frame rate do you export at?",
+     "kind": "number",
+     "accept": [
+      "25"
+     ],
+     "why": "The same as the film."
+    },
+    {
+     "label": "How many MB is the website file?",
+     "kind": "number",
+     "accept": [
+      "180"
+     ],
+     "why": "12 × 120 ÷ 8."
+    },
+    {
+     "label": "How many MB is the library file?",
+     "kind": "number",
+     "accept": [
+      "600"
+     ],
+     "why": "40 × 120 ÷ 8."
+    },
+    {
+     "label": "Can you email the website file? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "No",
+      "n"
+     ],
+     "why": "180 is a lot more than 25. Send a link."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "title": "From cut to online",
+   "prompt": "Put the steps in order.",
+   "points": 12,
+   "steps": [
+    "Send the fine cut, and ask for notes with times",
+    "Make the changes, and send v05",
+    "Gideon says yes, in writing",
+    "Check the rights sheet: song, people, pictures",
+    "Export, and watch every file to the end",
+    "Put it online, and put everything in the folder"
+   ],
+   "why": "The rights are checked before it goes out, and not after it’s gone quiet."
+  },
+  {
+   "type": "match",
+   "title": "Which yes do you need?",
+   "prompt": "Match each thing in the film to the yes that it needs.",
+   "points": 12,
+   "pairs": [
+    {
+     "left": "A tune that somebody wrote",
+     "right": "A license from the writer’s side (sync)"
+    },
+    {
+     "left": "A recording of that tune",
+     "right": "A license from whoever owns the recording (master)"
+    },
+    {
+     "left": "Marnie’s face and voice",
+     "right": "A release, signed by her"
+    },
+    {
+     "left": "Her nephew, who’s seven",
+     "right": "A release, signed by a parent"
+    },
+    {
+     "left": "A clip of a lake from a library",
+     "right": "The library’s license, saved with the date"
+    }
+   ],
+   "why": "Five yeses, and every one’s on paper."
+  },
+  {
+   "type": "spot",
+   "title": "Which of these isn’t really a yes?",
+   "prompt": "Here’s the rights sheet for the film. Mark every line that’s a problem.",
+   "points": 14,
+   "segments": [
+    {
+     "text": "Song: “Blue Bench”. License from a music library: business, ads and events. Saved June 20",
+     "bad": false,
+     "why": "It covers all of it."
+    },
+    {
+     "text": "Song under the end card: a hit from the radio. “Only 8 seconds”",
+     "bad": true,
+     "why": "There’s no safe number of seconds."
+    },
+    {
+     "text": "Marnie: release signed June 18",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "Customer at 00:33, face clear: “He won’t mind”",
+     "bad": true,
+     "why": "Ask him, or blur him."
+    },
+    {
+     "text": "Lake clip: free library, page saved, business use allowed",
+     "bad": false,
+     "why": "Good."
+    },
+    {
+     "text": "Poster behind the bench: a superhero, in every shot",
+     "bad": true,
+     "why": "Somebody owns him. Blur it, or ask the attorney."
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "title": "Read the claim",
+   "prompt": "There’s a claim on the film. Read it, and fill in the facts.",
+   "points": 12,
+   "source": {
+    "title": "Claim details",
+    "text": "Video: Marnie’s Bench (website version)\nSong: Blue Bench\nPart: 00:10 to 01:50\nClaimed by: Larkspur Music, for the artist\nType: automatic match\nWhat it did: blocked in 2 countries\nStrike on the account: none"
+   },
+   "fields": [
+    {
+     "label": "Which song is it about?",
+     "kind": "text",
+     "accept": [
+      "Blue Bench",
+      "blue bench",
+      "“Blue Bench”"
+     ],
+     "why": "It’s the one that we’ve got a license for."
+    },
+    {
+     "label": "How many seconds of the film does it cover?",
+     "kind": "number",
+     "accept": [
+      "100"
+     ],
+     "why": "00:10 to 01:50."
+    },
+    {
+     "label": "Is there a strike on the account? (yes or no)",
+     "kind": "text",
+     "accept": [
+      "no",
+      "No",
+      "none",
+      "n"
+     ],
+     "why": "So the account’s safe."
+    },
+    {
+     "label": "Did a person find it, or was it automatic? (person or automatic)",
+     "kind": "text",
+     "accept": [
+      "automatic",
+      "Automatic"
+     ],
+     "why": "It was a match."
+    }
+   ]
+  },
+  {
+   "type": "choose",
+   "title": "What do you do about the claim?",
+   "prompt": "You’ve got the license for “Blue Bench”, and it covers a business, online. What’s the right next step?",
+   "points": 10,
+   "options": [
+    {
+     "text": "Send Gideon the claim, the license and the license number, and ask him to answer it, or to let you do it in his name",
+     "best": true,
+     "feedback": "It’s his right, and you’ve made it a two-minute job."
+    },
+    {
+     "text": "Delete the film, and put it up again with a new title",
+     "best": false,
+     "feedback": "It’ll be found again tonight."
+    },
+    {
+     "text": "Change the speed of the song",
+     "best": false,
+     "feedback": "Now it looks like you’re hiding, when you had a license all along."
+    },
+    {
+     "text": "Do nothing. It’s only two countries",
+     "best": false,
+     "feedback": "It might be all of them next week. And you’ve paid for it."
+    }
+   ]
+  },
+  {
+   "type": "write",
+   "title": "Write to Gideon",
+   "prompt": "Write a short message to Gideon about the claim. Say what’s happened. Say that the account’s safe. Say that you’ve got the license. And ask him for one clear decision.",
+   "points": 12,
+   "rubric": [
+    {
+     "criterion": "Says what’s happened",
+     "points": 3,
+     "keywords": [
+      "claim",
+      "blocked",
+      "match"
+     ]
+    },
+    {
+     "criterion": "Says the account’s safe",
+     "points": 3,
+     "keywords": [
+      "no strike",
+      "account’s safe",
+      "account is safe"
+     ]
+    },
+    {
+     "criterion": "Says there’s a license",
+     "points": 3,
+     "keywords": [
+      "license"
+     ]
+    },
+    {
+     "criterion": "Asks for a decision",
+     "points": 3,
+     "keywords": [
+      "can i",
+      "shall i"
+     ]
+    }
+   ],
+   "model": "Hi Gideon, there’s a claim on “Marnie’s Bench”. A system matched our song, and it’s blocked the film in two countries. It’s only this video. There’s no strike, and the account’s safe. We’ve got a license for the song, and it covers a business, online. It’s attached, with the number. Can I send the answer in your name today? If you’d rather do it yourself, it takes about two minutes, and I’ll show you where. Mia"
+  }
+ ],
+ "lesson": "video-editing-03-clients-exports-rights",
+ "pass": 80
+}

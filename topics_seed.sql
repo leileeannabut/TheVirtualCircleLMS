@@ -34,6 +34,13 @@ INSERT INTO topics (key, name, sort_order) VALUES
 ('WORKERS COMPENSATION', 'Workers’ Compensation Suite', 0),
 ('INSURANCE VA', 'Insurance VA Suite', 0),
 ('CRIMINAL DEFENSE', 'Criminal Defense Suite', 0),
+('PROPERTY MANAGEMENT', 'Property & Airbnb Management Suite', 0),
+('PROJECT MANAGEMENT', 'Project Management Suite', 0),
+('VIDEO EDITING', 'Video Editing Suite', 0),
+('PODCAST MANAGEMENT', 'Podcast Management Suite', 0),
+('EMPLOYMENT LAW', 'Employment Law Suite', 0),
+('SOCIAL SECURITY DISABILITY', 'Social Security Disability Suite', 0),
+('BANKRUPTCY', 'Bankruptcy Law Suite', 0),
 ('LEAN SIX SIGMA', 'Lean Six Sigma Suite', 0),
 ('SYSTEMS INTEGRATION', 'Business Systems Integrator Suite', 0),
 ('FUNNELS SEO GEO', 'Funnels, SEO & GEO Suite', 0),
@@ -129,3 +136,14 @@ SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
 ('topic:INSURANCE VA', 39900, 700),
 ('topic:CRIMINAL DEFENSE', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_9');
 INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_9', 'done', 'deploy', datetime('now'));
+-- Property & Airbnb Management Suite, Project Management Suite, Video Editing Suite, Podcast Management Suite, Employment Law Suite, Social Security Disability Suite, Bankruptcy Law Suite: ₱399 or $7, set once in the same way.
+INSERT INTO prices (item, php, usd, updated_by, updated_at)
+SELECT column1, column2, column3, 'first prices', datetime('now') FROM (VALUES
+('topic:PROPERTY MANAGEMENT', 39900, 700),
+('topic:PROJECT MANAGEMENT', 39900, 700),
+('topic:VIDEO EDITING', 39900, 700),
+('topic:PODCAST MANAGEMENT', 39900, 700),
+('topic:EMPLOYMENT LAW', 39900, 700),
+('topic:SOCIAL SECURITY DISABILITY', 39900, 700),
+('topic:BANKRUPTCY', 39900, 700)) WHERE NOT EXISTS (SELECT 1 FROM site_settings WHERE key = 'seed_prices_10');
+INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES ('seed_prices_10', 'done', 'deploy', datetime('now'));

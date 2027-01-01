@@ -127,6 +127,41 @@
         pilar: { name: 'Pilar', skin: '#d3a077', shade: '#b6825b', hair: '#5a3a2c', top: '#b0506a', long: 1, day: 1 },
         ruben: { name: 'Ruben', skin: '#a86f4a', shade: '#8b5838', hair: '#8f9098', top: '#5f7a52', long: 0, crop: 1, day: 1 },
         tully: { name: 'Mr. Tully', skin: '#eec7a6', shade: '#d2a683', hair: '#dadbe0', top: '#6b5a48', long: 0, crop: 1, glasses: 1, day: 1 },
+        // Property & Airbnb Management: Porchlight Stays & Rentals
+        vonda: { name: 'Vonda', skin: '#d9a07a', shade: '#bb815c', hair: '#b8481f', top: '#1f7a6d', long: 1, glasses: 1, day: 1 },
+        opal: { name: 'Opal', skin: '#6f432c', shade: '#573320', hair: '#2a1a14', top: '#e0a526', long: 0, day: 1 },
+        mack: { name: 'Mack', skin: '#f0c8a8', shade: '#d2a682', hair: '#c9a35a', top: '#7a3b2e', long: 0, day: 1 },
+        mrfitch: { name: 'Mr. Fitch', skin: '#f3d6bf', shade: '#d8b598', hair: '#9a9a9f', top: '#2f4a7a', long: 0, glasses: 1, blazer: 1, day: 1 },
+        eustace: { name: 'Eustace', skin: '#a66e48', shade: '#895637', hair: '#dedbd3', top: '#8a2f4d', long: 0, day: 1 },
+        // Project Management: Tiny Windmill Mini Golf
+        saskia: { name: 'Saskia', skin: '#e3b594', shade: '#c7977a', hair: '#8a4b2a', top: '#3e8e7e', long: 1, day: 1 },
+        mungo: { name: 'Mungo', skin: '#eac4a6', shade: '#cfa587', hair: '#b9a48c', top: '#c9542f', long: 0, crop: 1, day: 1 },
+        zora: { name: 'Zora', skin: '#7d4f35', shade: '#643d28', hair: '#1a1210', top: '#f0c33c', long: 0, glasses: 1, day: 1 },
+        tolliver: { name: 'Mr. Tolliver', skin: '#f0cfb8', shade: '#d6b097', hair: '#dad8d4', top: '#35558c', long: 0, crop: 1, glasses: 1, blazer: 1, day: 1 },
+        // Video Editing: Second Wind, a bicycle repair shop
+        marnie: { name: 'Marnie', skin: '#b67a51', shade: '#99603a', hair: '#2a1a14', top: '#e0592f', long: 0, crop: 1, day: 1 },
+        hollis: { name: 'Hollis', skin: '#6f4630', shade: '#573422', hair: '#17110f', top: '#4aa6a0', long: 0, glasses: 1, day: 1 },
+        birdie: { name: 'Birdie', skin: '#f2d0b5', shade: '#d8b193', hair: '#e9eaf0', top: '#d94f86', long: 0, glasses: 1, day: 1 },
+        gideon: { name: 'Gideon', skin: '#e4b48e', shade: '#c79570', hair: '#4a3222', top: '#4b5f8c', long: 0, blazer: 1, day: 1 },
+        // Podcast Management: Tuttle and Daughter, clock repairs
+        augusta: { name: 'Augusta', skin: '#7a4c33', shade: '#613a25', hair: '#cdd0d8', top: '#a63f4f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        clive: { name: 'Clive', skin: '#f1ceb3', shade: '#d6af91', hair: '#c9a064', top: '#5f8a63', long: 0, glasses: 1, day: 1 },
+        lorna: { name: 'Lorna', skin: '#d9a67f', shade: '#bc8862', hair: '#3a231a', top: '#3f74b0', long: 1, day: 1 },
+        // Employment Law: Lockhart Law, and Warmly Cards
+        lockhart: { name: 'Ms. Lockhart', skin: '#7d4f34', shade: '#643d27', hair: '#1b1412', top: '#7a2f4f', long: 0, blazer: 1, glasses: 1, day: 1 },
+        cordelia: { name: 'Cordelia', skin: '#f1cfb3', shade: '#d7af92', hair: '#b9bac2', top: '#8a6bb0', long: 1, day: 1 },
+        chipperfield: { name: 'Mr. Chipperfield', skin: '#efc4a2', shade: '#d3a380', hair: '#a8652f', top: '#e0785a', long: 0, crop: 1, day: 1 },
+        tamsin: { name: 'Tamsin', skin: '#c08a61', shade: '#a2704b', hair: '#3a2218', top: '#3f8f86', long: 1, glasses: 1, day: 1 },
+        // Social Security Disability: Merriweather Law, and Osgood the piano mover
+        merriweather: { name: 'Ms. Merriweather', skin: '#e9bd98', shade: '#cc9b74', hair: '#8a3b22', top: '#2f6f6a', long: 1, blazer: 1, glasses: 1, day: 1 },
+        osgood: { name: 'Osgood', skin: '#8a5a3c', shade: '#6f462d', hair: '#6d6a68', top: '#c98a2b', long: 0, crop: 1, day: 1 },
+        clementine: { name: 'Clementine', skin: '#9b6846', shade: '#7e5236', hair: '#241815', top: '#e06f8b', long: 1, day: 1 },
+        galloway: { name: 'Dr. Galloway', skin: '#f2cdb0', shade: '#d8ab8b', hair: '#c9c4bb', top: '#e8eef2', long: 0, crop: 1, blazer: 1, glasses: 1, day: 1 },
+        // Bankruptcy: Larkin Bankruptcy Law
+        larkin: { name: 'Ms. Larkin', skin: '#eec6a4', shade: '#d2a581', hair: '#7d3f28', top: '#2f6672', long: 1, blazer: 1, day: 1 },
+        winnie: { name: 'Winnie', skin: '#7e5036', shade: '#653e28', hair: '#1c1411', top: '#5f9ea0', long: 0, day: 1 },
+        cyrus: { name: 'Cyrus', skin: '#c9956b', shade: '#ac7951', hair: '#77787f', top: '#a8623a', long: 0, crop: 1, day: 1 },
+        josephine: { name: 'Josephine', skin: '#f0ceb0', shade: '#d5ae8d', hair: '#c8cad2', top: '#7b5f9e', long: 0, glasses: 1, day: 1 },
         // Property Damage
         sol: { name: 'Sol', skin: '#6f4630', shade: '#583523', hair: '#17110f', top: '#4f7fc0', long: 0, crop: 1, day: 1 },
         joyb: { name: 'Joy', skin: '#d9a47e', shade: '#bd8762', hair: '#231712', top: '#e0a23c', long: 1, day: 1 },
